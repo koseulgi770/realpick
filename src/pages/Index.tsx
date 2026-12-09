@@ -3,6 +3,7 @@ import { Baby, ArrowRight, ArrowLeft } from 'lucide-react';
 import StepIndicator from '@/components/StepIndicator';
 import OptionButton from '@/components/OptionButton';
 import BenefitResults from '@/components/BenefitResults';
+import content from '@/content/posts.json';
 import { calculateBenefits, regions, type UserInput } from '@/lib/benefits-data';
 
 const stepLabels = ['지역', '자녀', '태아', '고용', '소득', '주거', '특이사항'];
@@ -70,34 +71,96 @@ const Index = () => {
 
   const results = showResults ? calculateBenefits(input) : null;
 
-  // Intro
+  // Intro: calculator start + info/column sections
   if (step === 0 && !showResults) {
+    const info = content.posts.filter(p => p.category === 'info').slice(0, 4);
+    const columns = content.posts.filter(p => p.category === 'column').slice(0, 3);
     return (
-      <div className="min-h-screen flex items-center justify-center p-4">
-        <div className="max-w-md w-full text-center space-y-8">
-          <div className="w-20 h-20 bg-primary/10 rounded-full flex items-center justify-center mx-auto">
-            <Baby className="w-10 h-10 text-primary" />
+      <div className="min-h-screen">
+        <header className="border-b bg-card">
+          <div className="max-w-3xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-2">
+            <a href="/" className="font-bold text-foreground">{content.site.siteName}</a>
+            <nav className="flex gap-4 text-sm text-muted-foreground">
+              <a href="/" className="hover:text-primary">혜택 계산기</a>
+              <a href="/info/" className="hover:text-primary">육아 정보</a>
+              <a href="/column/" className="hover:text-primary">육아 칼럼</a>
+              <a href="/column/naming-5-checks/" className="hover:text-primary">이름 짓기</a>
+              <a href="/about/" className="hover:text-primary">소개</a>
+            </nav>
           </div>
-          <div>
-            <h1 className="text-3xl font-bold text-foreground mb-3">
-              임신·출산 혜택 계산기
-            </h1>
-            <p className="text-muted-foreground leading-relaxed">
-              2026년 최신 정책 기준으로<br />
-              받을 수 있는 모든 혜택을 계산해 드립니다
-            </p>
+        </header>
+
+        <main className="max-w-3xl mx-auto px-4 py-8 space-y-10">
+          <section className="text-center space-y-5 bg-card border rounded-2xl p-8">
+            <div className="w-14 h-14 bg-primary/10 rounded-full flex items-center justify-center mx-auto">
+              <Baby className="w-7 h-7 text-primary" />
+            </div>
+            <div>
+              <h1 className="text-2xl font-bold text-foreground mb-2">임신·출산 혜택 계산기</h1>
+              <p className="text-muted-foreground">2026년 최신 정책 기준으로 받을 수 있는 혜택을 2분 만에 확인하세요</p>
+            </div>
+            <button
+              onClick={() => setStep(1)}
+              className="bg-primary text-primary-foreground px-6 py-3 rounded-xl font-semibold hover:opacity-90 transition-opacity inline-flex items-center gap-2"
+            >
+              혜택 계산 시작하기
+              <ArrowRight className="w-5 h-5" />
+            </button>
+            <p className="text-xs text-muted-foreground">약 2분 소요 · 7가지 간단한 질문</p>
+          </section>
+
+          {info.length > 0 && (
+            <section>
+              <div className="flex items-baseline justify-between mb-3">
+                <h2 className="text-lg font-bold">육아 정보</h2>
+                <a href="/info/" className="text-sm text-muted-foreground hover:text-primary">더 보기</a>
+              </div>
+              <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
+                {info.map(p => (
+                  <a key={p.slug} href={p.url} className="bg-card border rounded-xl p-3 hover:border-primary transition-colors">
+                    <div className="h-16 rounded-lg bg-secondary mb-2" />
+                    <p className="text-sm font-medium leading-snug">{p.title}</p>
+                  </a>
+                ))}
+              </div>
+            </section>
+          )}
+
+          {columns.length > 0 && (
+            <section>
+              <div className="flex items-baseline justify-between mb-3">
+                <h2 className="text-lg font-bold">육아 칼럼</h2>
+                <a href="/column/" className="text-sm text-muted-foreground hover:text-primary">더 보기</a>
+              </div>
+              <div className="bg-card border rounded-xl divide-y">
+                {columns.map(p => (
+                  <a key={p.slug} href={p.url} className="flex gap-3 items-center p-3 hover:bg-secondary/50">
+                    <div className="w-20 h-14 rounded-lg bg-secondary shrink-0" />
+                    <div>
+                      <p className="font-medium">{p.title}</p>
+                      <p className="text-sm text-muted-foreground">{p.summary}</p>
+                    </div>
+                  </a>
+                ))}
+              </div>
+            </section>
+          )}
+
+          {content.site.agilabUrl && (
+            <a href={content.site.agilabUrl} rel="noopener" className="flex justify-between items-center rounded-xl bg-primary/10 text-primary font-semibold px-5 py-4">
+              <span>아기 이름이 아직 고민이라면</span>
+              <span className="inline-flex items-center gap-1">아기연구소 작명 <ArrowRight className="w-4 h-4" /></span>
+            </a>
+          )}
+        </main>
+
+        <footer className="border-t">
+          <div className="max-w-3xl mx-auto px-4 py-5 text-sm text-muted-foreground flex gap-4">
+            <a href="/about/">소개</a>
+            <a href="/contact/">연락처</a>
+            <a href="/privacy/">개인정보처리방침</a>
           </div>
-          <button
-            onClick={() => setStep(1)}
-            className="bg-primary text-primary-foreground px-8 py-4 rounded-xl font-semibold text-lg hover:opacity-90 transition-opacity inline-flex items-center gap-2"
-          >
-            혜택 계산 시작하기
-            <ArrowRight className="w-5 h-5" />
-          </button>
-          <p className="text-xs text-muted-foreground">
-            약 2분 소요 · 7가지 간단한 질문
-          </p>
-        </div>
+        </footer>
       </div>
     );
   }
