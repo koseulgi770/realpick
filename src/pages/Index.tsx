@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Baby, ArrowRight, ArrowLeft } from 'lucide-react';
+import { ArrowRight, ArrowLeft } from 'lucide-react';
 import StepIndicator from '@/components/StepIndicator';
 import OptionButton from '@/components/OptionButton';
 import BenefitResults from '@/components/BenefitResults';
@@ -77,37 +77,41 @@ const Index = () => {
     const columns = content.posts.filter(p => p.category === 'column').slice(0, 3);
     return (
       <div className="min-h-screen">
-        <header className="border-b bg-card">
-          <div className="max-w-3xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-2">
-            <a href="/" className="font-bold text-foreground">{content.site.siteName}</a>
-            <nav className="flex gap-4 text-sm text-muted-foreground">
+        <header style={{ background: 'rgba(232,112,79,.12)' }}>
+          <div className="max-w-3xl mx-auto px-4 py-4 flex flex-wrap items-center justify-between gap-2">
+            <a href="/" className="font-bold text-lg text-foreground"><span className="text-primary">●</span> 더리얼픽 <span className="font-normal text-muted-foreground">육아정보</span></a>
+            <nav className="flex flex-wrap gap-x-4 gap-y-1 text-sm text-muted-foreground">
               <a href="/" className="hover:text-primary">혜택 계산기</a>
               <a href="/info/" className="hover:text-primary">육아 정보</a>
               <a href="/column/" className="hover:text-primary">육아 칼럼</a>
               <a href="/column/naming-5-checks/" className="hover:text-primary">이름 짓기</a>
-              <a href="/about/" className="hover:text-primary">소개</a>
             </nav>
           </div>
         </header>
 
-        <main className="max-w-3xl mx-auto px-4 py-8 space-y-10">
-          <section className="text-center space-y-5 bg-card border rounded-2xl p-8">
-            <div className="w-14 h-14 bg-primary/10 rounded-full flex items-center justify-center mx-auto">
-              <Baby className="w-7 h-7 text-primary" />
+        <main className="max-w-3xl mx-auto px-4 py-6 space-y-10">
+          <section className="text-center bg-card border rounded-[20px] p-6 md:p-9">
+            <p className="text-sm text-primary">임신부터 첫돌까지</p>
+            <h1 className="text-2xl md:text-3xl font-bold text-foreground leading-snug mt-1 mb-2">우리 아기 맞이,<br />챙길 것만 쉽게</h1>
+            <p className="text-muted-foreground">혜택 계산부터 출생신고, 이름 짓기까지</p>
+            <div className="max-w-[420px] mx-auto mt-6 bg-background rounded-2xl p-5">
+              <h2 className="font-bold text-lg">임신·출산 혜택 계산기</h2>
+              <p className="text-xs text-muted-foreground mb-3">7가지 질문 · 약 2분</p>
+              <button
+                onClick={() => setStep(1)}
+                className="w-full bg-primary text-primary-foreground py-3 rounded-full font-semibold hover:opacity-90 transition-opacity inline-flex items-center justify-center gap-2"
+              >
+                내 혜택 계산하기
+                <ArrowRight className="w-5 h-5" />
+              </button>
             </div>
-            <div>
-              <h1 className="text-2xl font-bold text-foreground mb-2">임신·출산 혜택 계산기</h1>
-              <p className="text-muted-foreground">2026년 최신 정책 기준으로 받을 수 있는 혜택을 2분 만에 확인하세요</p>
-            </div>
-            <button
-              onClick={() => setStep(1)}
-              className="bg-primary text-primary-foreground px-6 py-3 rounded-xl font-semibold hover:opacity-90 transition-opacity inline-flex items-center gap-2"
-            >
-              혜택 계산 시작하기
-              <ArrowRight className="w-5 h-5" />
-            </button>
-            <p className="text-xs text-muted-foreground">약 2분 소요 · 7가지 간단한 질문</p>
           </section>
+
+          <div className="flex flex-wrap gap-2 -mt-4">
+            {[['출생신고','/info/'],['이름 짓기','/column/'],['신생아 준비','/info/'],['검진·접종','/info/'],['산후조리','/info/']].map(([t,u]) => (
+              <a key={t} href={u} className="border border-primary/40 text-primary rounded-full px-4 py-1 text-sm hover:bg-primary/10">{t}</a>
+            ))}
+          </div>
 
           {info.length > 0 && (
             <section>
@@ -147,7 +151,7 @@ const Index = () => {
           )}
 
           {content.site.agilabUrl && (
-            <a href={content.site.agilabUrl} rel="noopener" className="flex justify-between items-center rounded-xl bg-primary/10 text-primary font-semibold px-5 py-4">
+            <a href={content.site.agilabUrl} rel="noopener" className="flex justify-between items-center rounded-2xl bg-primary text-primary-foreground font-semibold px-6 py-5">
               <span>아기 이름이 아직 고민이라면</span>
               <span className="inline-flex items-center gap-1">아기연구소 작명 <ArrowRight className="w-4 h-4" /></span>
             </a>
