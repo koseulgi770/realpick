@@ -132,7 +132,7 @@ ${others.length ? `<h2>같이 보면 좋은 글</h2>${cards(others)}` : ""}`,
   }
 
   const contact = site.contactEmail
-    ? `<p>사이트 내용, 글 오류 제보, 제휴 문의는 아래 메일로 보내 주세요. 보통 2~3일 안에 답장드려요.</p><p><a href="mailto:${esc(site.contactEmail)}">${esc(site.contactEmail)}</a></p>`
+    ? `<p>사이트 내용, 글 오류 제보, 제휴 문의는 아래 메일로 보내 주세요. 보통 2~3일 안에 답장드려요.</p><ul><li>이메일: <a href="mailto:${esc(site.contactEmail)}">${esc(site.contactEmail)}</a></li>${site.contactPhone ? `<li>전화: ${esc(site.contactPhone)}</li>` : ""}${site.contactAddress ? `<li>주소: ${esc(site.contactAddress)}</li>` : ""}</ul>`
     : `<p>사이트 내용, 글 오류 제보, 제휴 문의를 받고 있어요.</p>`;
   const required = {
     about: ["소개", `<h1>${esc(site.siteName)} 소개</h1>
