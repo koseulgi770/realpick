@@ -1,7 +1,7 @@
 // Builds the info/column content.
 //   node scripts/content.mjs pre   -> src/content/posts.json (list for the React home page)
 //   node scripts/content.mjs post  -> static HTML pages in dist/ (posts, lists, required pages, sitemap)
-// Posts with `published: false` are left out unless SHOW_DRAFTS=1.
+// Posts go live when `published: true` or their `date:` (KST) has come; SHOW_DRAFTS=1 shows all.
 import fs from "node:fs";
 import path from "node:path";
 
@@ -26,6 +26,7 @@ function parse(file) {
     summary: meta.summary || "",
     order: Number(meta.order || 0),
     published: meta.published === "true",
+    date: meta.date || "",
     body: m[2].trim(),
   };
 }
@@ -63,7 +64,9 @@ const all = fs.readdirSync(path.join(root, "content/posts"))
   .filter((f) => f.endsWith(".md"))
   .map((f) => parse(path.join(root, "content/posts", f)))
   .sort((a, b) => a.order - b.order);
-const posts = all.filter((p) => p.published || showDrafts);
+// A post goes live when published is true or its date (KST) has come.
+const todayKst = new Date(Date.now() + 9 * 3600 * 1000).toISOString().slice(0, 10);
+const posts = all.filter((p) => p.published || (p.date && p.date <= todayKst) || showDrafts);
 const url = (p) => `/${p.category}/${p.slug}/`;
 
 const mode = process.argv[2];

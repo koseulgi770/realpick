@@ -5,6 +5,7 @@ category: info
 summary: 출생신고에 쓸 수 있는 한자 확인하는 법
 order: 3
 published: false
+date: 2026-12-13
 ---
 한자 이름을 지을 때 가장 많이 막히는 부분이 인명용 한자예요.
 

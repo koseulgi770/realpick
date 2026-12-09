@@ -5,6 +5,7 @@ category: column
 summary: 임신 후기 후보, 출산 후 2주 안 결정
 order: 6
 published: false
+date: 2026-12-12
 ---
 출생신고는 아이가 태어나고 1개월 안에 해야 해요. 이름이 정해져 있어야 신고할 수 있어서, 이름은 생각보다 빨리 정해야 해요.
 

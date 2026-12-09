@@ -5,6 +5,7 @@ category: column
 summary: 소리를 먼저 정하면 고민이 줄어요
 order: 5
 published: false
+date: 2026-12-11
 ---
 아기 이름을 정할 때 한글 이름으로 할지, 한자를 붙일지부터 고민하는 집이 많아요.
 

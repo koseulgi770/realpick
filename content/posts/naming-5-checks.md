@@ -5,6 +5,7 @@ category: column
 summary: 소리, 별명, 한자, 영문, 가족 이름까지
 order: 2
 published: false
+date: 2026-12-11
 ---
 이름은 아이가 평생 쓰는 첫 선물이에요. 마음에 드는 후보가 생기면 아래 다섯 가지를 차례로 확인해 보세요.
 

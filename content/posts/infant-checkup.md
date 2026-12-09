@@ -5,6 +5,7 @@ category: info
 summary: 무엇을 보고, 어디서, 놓치지 않는 법
 order: 11
 published: false
+date: 2026-12-14
 ---
 영유아 건강검진은 아이가 잘 자라고 있는지 정해진 시기마다 확인하는 무료 검진이에요.
 

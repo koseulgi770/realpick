@@ -5,6 +5,7 @@ category: info
 summary: 출생신고부터 통장, 여권까지
 order: 8
 published: false
+date: 2026-12-13
 ---
 출생신고를 마치면 아이 서류가 하나씩 생겨요. 순서를 알면 헛걸음을 줄일 수 있어요.
 

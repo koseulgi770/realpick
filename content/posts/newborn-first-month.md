@@ -5,6 +5,7 @@ category: info
 summary: 수유, 기저귀, 옷, 외출 순서로
 order: 10
 published: false
+date: 2026-12-12
 ---
 처음 한 달은 아기가 먹고 자는 게 대부분이라 꼭 필요한 것부터 챙기면 돼요.
 

@@ -5,6 +5,7 @@ category: column
 summary: 집안 전통과 요즘 이름 사이에서 고르는 법
 order: 4
 published: false
+date: 2026-12-11
 ---
 예전에는 집안 항렬에 따라 돌림자를 쓰는 게 당연했지만, 요즘은 집마다 생각이 많이 달라요.
 

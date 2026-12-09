@@ -5,6 +5,7 @@ category: column
 summary: 신생아실·비용·환불 규정 체크
 order: 9
 published: false
+date: 2026-12-12
 ---
 산후조리원은 2주 정도 지내는 곳이라 고르는 기준을 미리 정해 두면 비교가 쉬워요.
 
