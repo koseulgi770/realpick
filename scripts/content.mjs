@@ -27,6 +27,7 @@ function parse(file) {
     order: Number(meta.order || 0),
     published: meta.published === "true",
     date: meta.date || "",
+    image: fs.existsSync(path.join(root, "public/images/posts", `${meta.slug}.jpg`)) ? `/images/posts/${meta.slug}.jpg` : "",
     body: m[2].trim(),
   };
 }
@@ -85,7 +86,7 @@ a{color:inherit}header{background:rgba(232,112,79,.12)}
 .logo{font-weight:700;text-decoration:none}nav{display:flex;flex-wrap:wrap;gap:4px 14px}nav a{font-size:14px;color:#7a6658;text-decoration:none}nav a:hover{color:#e0704f}
 main{padding:28px 0 48px}h1{font-size:26px;line-height:1.4;margin:6px 0 18px}h2{font-size:20px;margin:32px 0 8px}h3{font-size:17px;margin:24px 0 6px}
 .cat{font-size:13px;color:#e0704f;text-decoration:none}.cards{list-style:none;padding:0;display:grid;gap:12px}
-.cards li{background:#fff;border:1px solid #eadfd5;border-radius:12px;padding:14px 16px}.cards a{text-decoration:none;font-weight:600}
+.cards li{background:#fff;border:1px solid #eadfd5;border-radius:12px;padding:14px 16px}.cards img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:8px;margin-bottom:10px}.hero-img{display:block;width:100%;height:auto;border-radius:14px;margin:0 0 20px}.cards a{text-decoration:none;font-weight:600}
 .cards p{margin:4px 0 0;font-size:14px;color:#7a6658}.banner{display:block;margin:36px 0 0;padding:16px 18px;border-radius:12px;background:#e8704f;color:#fff;text-decoration:none;font-weight:600}
 .calc{display:block;margin:28px 0 0;padding:14px 18px;border-radius:12px;border:1px solid #eadfd5;background:#fff;text-decoration:none}
 footer{border-top:1px solid #eadfd5;padding:20px 0;font-size:13px;color:#7a6658}footer a{margin-right:14px}`;
@@ -115,13 +116,13 @@ footer{border-top:1px solid #eadfd5;padding:20px 0;font-size:13px;color:#7a6658}
     fs.mkdirSync(path.dirname(file), { recursive: true });
     fs.writeFileSync(file, html);
   };
-  const cards = (list) => `<ul class="cards">${list.map((p) => `<li><a href="${url(p)}">${esc(p.title)}</a><p>${esc(p.summary)}</p></li>`).join("")}</ul>`;
+  const cards = (list) => `<ul class="cards">${list.map((p) => `<li>${p.image ? `<img src="${p.image}" alt="" loading="lazy">` : ""}<a href="${url(p)}">${esc(p.title)}</a><p>${esc(p.summary)}</p></li>`).join("")}</ul>`;
 
   for (const p of posts) {
     const others = posts.filter((o) => o.category === p.category && o.slug !== p.slug).slice(0, 3);
     write(url(p), page({
       title: p.title, description: p.summary || p.title, pathName: url(p), withAds: true,
-      body: `<a class="cat" href="/${p.category}/">${CATEGORY[p.category]}</a><h1>${esc(p.title)}</h1>${md(p.body)}
+      body: `<a class="cat" href="/${p.category}/">${CATEGORY[p.category]}</a><h1>${esc(p.title)}</h1>${p.image ? `<img class="hero-img" src="${p.image}" alt="${esc(p.title)}" width="1200" height="670">` : ""}${md(p.body)}
 <a class="calc" href="/">받을 수 있는 임신·출산 혜택이 궁금하다면 → 혜택 계산기</a>${banner}
 ${others.length ? `<h2>같이 보면 좋은 글</h2>${cards(others)}` : ""}`,
     }));

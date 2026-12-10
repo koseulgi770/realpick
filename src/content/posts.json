@@ -17,6 +17,7 @@
       "order": 2,
       "published": false,
       "date": "2026-12-11",
+      "image": "/images/posts/naming-5-checks.jpg",
       "url": "/column/naming-5-checks/"
     },
     {
@@ -27,6 +28,7 @@
       "order": 4,
       "published": false,
       "date": "2026-12-11",
+      "image": "/images/posts/dollimja.jpg",
       "url": "/column/dollimja/"
     },
     {
@@ -37,6 +39,7 @@
       "order": 5,
       "published": false,
       "date": "2026-12-11",
+      "image": "/images/posts/hangul-vs-hanja.jpg",
       "url": "/column/hangul-vs-hanja/"
     }
   ]

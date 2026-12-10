@@ -122,7 +122,7 @@ const Index = () => {
               <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
                 {info.map(p => (
                   <a key={p.slug} href={p.url} className="bg-card border rounded-xl p-3 hover:border-primary transition-colors">
-                    <div className="h-16 rounded-lg bg-secondary mb-2" />
+                    {p.image ? <img src={p.image} alt="" loading="lazy" className="w-full aspect-video object-cover rounded-lg mb-2" /> : <div className="h-16 rounded-lg bg-secondary mb-2" />}
                     <p className="text-sm font-medium leading-snug">{p.title}</p>
                   </a>
                 ))}
@@ -139,7 +139,7 @@ const Index = () => {
               <div className="bg-card border rounded-xl divide-y">
                 {columns.map(p => (
                   <a key={p.slug} href={p.url} className="flex gap-3 items-center p-3 hover:bg-secondary/50">
-                    <div className="w-20 h-14 rounded-lg bg-secondary shrink-0" />
+                    {p.image ? <img src={p.image} alt="" loading="lazy" className="w-20 h-14 object-cover rounded-lg shrink-0" /> : <div className="w-20 h-14 rounded-lg bg-secondary shrink-0" />}
                     <div>
                       <p className="font-medium">{p.title}</p>
                       <p className="text-sm text-muted-foreground">{p.summary}</p>
