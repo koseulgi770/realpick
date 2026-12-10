@@ -8,5 +8,36 @@
     "contactPhone": "010-8284-0779",
     "contactAddress": "서울 송파구 송파대로 345 18층"
   },
-  "posts": []
+  "posts": [
+    {
+      "slug": "naming-5-checks",
+      "title": "아기 이름 지을 때 먼저 볼 5가지",
+      "category": "column",
+      "summary": "소리, 별명, 한자, 영문, 가족 이름까지",
+      "order": 2,
+      "published": false,
+      "date": "2026-12-11",
+      "url": "/column/naming-5-checks/"
+    },
+    {
+      "slug": "dollimja",
+      "title": "돌림자, 꼭 따라야 할까",
+      "category": "column",
+      "summary": "집안 전통과 요즘 이름 사이에서 고르는 법",
+      "order": 4,
+      "published": false,
+      "date": "2026-12-11",
+      "url": "/column/dollimja/"
+    },
+    {
+      "slug": "hangul-vs-hanja",
+      "title": "한글 이름과 한자 이름, 장단점",
+      "category": "column",
+      "summary": "소리를 먼저 정하면 고민이 줄어요",
+      "order": 5,
+      "published": false,
+      "date": "2026-12-11",
+      "url": "/column/hangul-vs-hanja/"
+    }
+  ]
 }
