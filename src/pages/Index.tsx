@@ -75,12 +75,12 @@ const Index = () => {
 
   // Intro: calculator start + info/column sections
   if (step === 0 && !showResults) {
-    const info = content.posts.filter(p => p.category === 'info').slice(0, 4);
+    const info = content.posts.filter(p => p.category === 'info').slice(0, 3);
     const columns = content.posts.filter(p => p.category === 'column').slice(0, 3);
     return (
       <div className="min-h-screen bg-[#f3efe6]">
         <header className="border-b-[1.5px] border-[#1c1c1c] bg-[#f3efe6]">
-          <div className="max-w-3xl mx-auto px-4 py-4 flex flex-wrap items-center justify-between gap-2">
+          <div className="max-w-6xl mx-auto px-4 py-4 flex flex-wrap items-center justify-between gap-2">
             <a href="/" className="font-black text-2xl text-[#1c1c1c]">더리얼픽 <span className="font-normal text-xs">육아정보</span></a>
             <nav className="flex flex-wrap gap-x-4 gap-y-1 text-sm font-semibold text-[#1c1c1c]">
               <a href="/" className="border-b-[1.5px] border-[#1c1c1c]">혜택 계산기</a>
@@ -92,27 +92,28 @@ const Index = () => {
           </div>
         </header>
 
-        <main className="max-w-3xl mx-auto px-4 py-6 space-y-10">
+        <main className="max-w-6xl mx-auto px-4 py-6 space-y-8">
           <HomeTools onStart={() => setStep(1)} namingUrl={content.site.agilabUrl || '/column/naming-5-checks/'} />
           <h1 className="sr-only">우리 아기 맞이, 챙길 것만 쉽게 - 임신·출산 혜택 계산기</h1>
 
-          <div className="flex flex-wrap gap-2 -mt-4">
+          <div className="flex flex-wrap gap-2">
             {[['출생신고','/info/'],['이름 짓기','/column/'],['신생아 준비','/info/'],['검진·접종','/info/'],['산후조리','/info/']].map(([t,u]) => (
-              <a key={t} href={u} className="border border-primary/40 text-primary rounded-full px-4 py-1 text-sm hover:bg-primary/10">{t}</a>
+              <a key={t} href={u} className="border border-[#1c1c1c] bg-white rounded-full px-4 py-1 text-sm hover:bg-[#f4e294]">{t}</a>
             ))}
           </div>
 
           {info.length > 0 && (
             <section>
               <div className="flex items-baseline justify-between mb-3">
-                <h2 className="text-lg font-bold">육아 정보</h2>
-                <a href="/info/" className="text-sm text-muted-foreground hover:text-primary">더 보기</a>
+                <h2 className="text-lg font-extrabold">육아 정보</h2>
+                <a href="/info/" className="text-sm">더 보기 →</a>
               </div>
-              <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
                 {info.map(p => (
-                  <a key={p.slug} href={p.url} className="bg-card border rounded-xl p-3 hover:border-primary transition-colors">
-                    {p.image ? <img src={p.image} alt="" loading="lazy" className="w-full aspect-video object-cover rounded-lg mb-2" /> : <div className="h-16 rounded-lg bg-secondary mb-2" />}
-                    <p className="text-sm font-medium leading-snug">{p.title}</p>
+                  <a key={p.slug} href={p.url} className="bg-[#faf8f2] border-[1.5px] border-[#1c1c1c] rounded-xl overflow-hidden">
+                    {p.image ? <img src={p.image} alt="" loading="lazy" className="w-full aspect-[16/10] object-cover border-b-[1.5px] border-[#1c1c1c]" /> : <div className="h-16 bg-secondary" />}
+                    <p className="px-4 pt-3 font-semibold leading-snug">{p.title}</p>
+                    <p className="px-4 pb-4 pt-1 text-xs text-[#0f6b45]">육아 정보</p>
                   </a>
                 ))}
               </div>
@@ -142,8 +143,8 @@ const Index = () => {
           <HomeExtras namingUrl={content.site.agilabUrl || '/column/naming-5-checks/'} />
         </main>
 
-        <footer className="border-t">
-          <div className="max-w-3xl mx-auto px-4 py-5 text-sm text-muted-foreground flex gap-4">
+        <footer className="border-t-[1.5px] border-[#1c1c1c]">
+          <div className="max-w-6xl mx-auto px-4 py-5 text-sm flex gap-4 justify-center">
             <a href="/about/">소개</a>
             <a href="/contact/">연락처</a>
             <a href="/privacy/">개인정보처리방침</a>

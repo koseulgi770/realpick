@@ -6,13 +6,13 @@ const toDate = (s: string) => (s ? new Date(s + 'T00:00:00') : null);
 const fmt = (d: Date) => `${d.getFullYear()}년 ${d.getMonth() + 1}월 ${d.getDate()}일`;
 const today = () => { const t = new Date(); t.setHours(0, 0, 0, 0); return t; };
 
-type Slide = { id: string; bg: string; tag: string; tagC: string; btn: string; title: string; sub: string; cta: string };
+type Slide = { id: string; bg: string; dark?: boolean; img: string; tag: string; tab: string; title: string; sub: string; cta: string };
 const slides: Slide[] = [
-  { id: 'benefit', bg: 'from-[#f6e8a6] to-[#f4e294]', tag: '임신·출산', tagC: 'text-[#1c1c1c] border-[#1c1c1c]', btn: 'bg-[#0f6b45]', title: '우리 집 혜택\n2분 계산기', sub: '7가지 질문으로 알아보는\n정부·지자체 지원금', cta: '내 혜택 계산하기' },
-  { id: 'due', bg: 'from-[#c3d7e3] to-[#a9c4d6]', tag: '일정', tagC: 'text-[#1c1c1c] border-[#1c1c1c]', btn: 'bg-[#d2602f]', title: '출산 예정일\n계산기', sub: '마지막 생리일만 넣으면\n예정일과 임신 주수까지', cta: '확인하기' },
-  { id: 'age', bg: 'from-[#f7f3ea] to-[#ebe4d4]', tag: '성장', tagC: 'text-[#1c1c1c] border-[#1c1c1c]', btn: 'bg-[#0f6b45]', title: '우리 아기\n월령 계산기', sub: '몇 개월 며칠인지,\n100일·첫돌 날짜까지', cta: '계산하기' },
-  { id: 'gender', bg: 'from-[#f7d2bd] to-[#f2b394]', tag: '재미', tagC: 'text-[#1c1c1c] border-[#1c1c1c]', btn: 'bg-[#1c1c1c]', title: '재미로 보는\n아들·딸 예측', sub: '엄마 나이와 임신한 달로\n가볍게 보는 옛 속설', cta: '예측하기' },
-  { id: 'naming', bg: 'from-[#cfe3d6] to-[#b9d7c4]', tag: '작명', tagC: 'text-[#1c1c1c] border-[#1c1c1c]', btn: 'bg-[#d2602f]', title: '아기 이름\n짓기', sub: '뜻·발음·한자까지\n꼭 보는 5가지', cta: '보러가기' },
+  { id: 'benefit', bg: 'linear-gradient(#0f6b45 62%,#d2602f 62%)', dark: true, img: 'slide-blocks', tag: '임신부터 출산까지', tab: '혜택 계산기', title: '임신·출산 혜택 계산기', sub: '7가지 질문, 약 2분이면 우리 집이 받을 수 있는 혜택이 나와요', cta: '내 혜택 계산하기' },
+  { id: 'due', bg: '#a9c4d6', img: 'slide-due', tag: '일정', tab: '출산 예정일', title: '출산 예정일 계산기', sub: '마지막 생리일만 넣으면 예정일과 임신 주수까지', cta: '확인하기' },
+  { id: 'age', bg: '#f4e294', img: 'slide-age', tag: '성장', tab: '아기 월령', title: '우리 아기 월령 계산기', sub: '몇 개월 며칠인지, 100일·첫돌 날짜까지', cta: '계산하기' },
+  { id: 'gender', bg: '#f2b394', img: 'slide-gender', tag: '재미', tab: '아들·딸 예측', title: '재미로 보는 아들·딸 예측', sub: '엄마 나이와 임신한 달로 가볍게 보는 옛 속설', cta: '예측하기' },
+  { id: 'naming', bg: '#cfe3d6', img: 'slide-naming', tag: '작명', tab: '이름 짓기', title: '아기 이름 짓기', sub: '뜻·발음·한자까지 꼭 보는 5가지', cta: '보러가기' },
 ];
 
 type Links = { onStart: () => void; namingUrl: string; mapUrl?: string };
@@ -25,30 +25,34 @@ const open = (id: string, l: Links) => {
 function Carousel({ l }: { l: Links }) {
   const ref = useRef<HTMLDivElement>(null);
   const [i, setI] = useState(0);
-  const to = (n: number) => { const el = ref.current; if (!el) return; const k = (n + slides.length) % slides.length; const c = el.children[k] as HTMLElement; el.scrollTo({ left: c.offsetLeft - 16, behavior: 'smooth' }); };
+  const to = (n: number) => { const el = ref.current; if (!el) return; const k = (n + slides.length) % slides.length; const c = el.children[k] as HTMLElement; el.scrollTo({ left: c.offsetLeft, behavior: 'smooth' }); };
   useEffect(() => {
     const el = ref.current; if (!el) return;
-    const on = () => { const w = (el.firstElementChild as HTMLElement)?.offsetWidth + 12 || el.clientWidth; setI(Math.min(slides.length - 1, Math.round(el.scrollLeft / w))); };
+    const on = () => { const w = (el.firstElementChild as HTMLElement)?.offsetWidth || el.clientWidth; setI(Math.min(slides.length - 1, Math.round(el.scrollLeft / w))); };
     el.addEventListener('scroll', on, { passive: true });
     return () => el.removeEventListener('scroll', on);
   }, []);
   return (
-    <div>
-      <div ref={ref} className="flex gap-3 overflow-x-auto snap-x snap-mandatory -mx-4 px-4 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
-        {slides.map(s => (
-          <div key={s.id} className={`snap-center shrink-0 w-[88%] relative overflow-hidden rounded-3xl bg-gradient-to-br ${s.bg} border-[1.5px] border-[#1c1c1c] px-5 py-6 min-h-[250px]`}>
-            <img src={`/images/ui/slide-${s.id}.jpg`} alt="" className="absolute right-0 top-1/2 -translate-y-1/2 w-[46%] mix-blend-multiply" loading="lazy" />
-            <div className="relative w-[62%]">
-              <span className={`inline-block bg-white/70 border rounded-full px-3 py-0.5 text-xs font-bold ${s.tagC}`}>{s.tag}</span>
-              <h2 className="mt-3 text-[21px] leading-snug font-extrabold text-[#191f28] whitespace-pre-line">{s.title}</h2>
-              <p className="mt-2 text-[13px] text-[#6b7684] whitespace-pre-line">{s.sub}</p>
-              <button onClick={() => open(s.id, l)} className={`mt-4 ${s.btn} text-white rounded-xl px-4 py-2.5 text-sm font-bold shadow`}>{s.cta} →</button>
+    <div className="border-[1.5px] border-[#1c1c1c] rounded-xl overflow-hidden bg-[#f3efe6]">
+      <div className="relative">
+        <div ref={ref} className="flex overflow-x-auto snap-x snap-mandatory [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+          {slides.map(s => (
+            <div key={s.id} style={{ background: s.bg }} className="snap-start shrink-0 w-[88%] md:w-[86%] relative overflow-hidden border-r-[1.5px] border-[#1c1c1c] min-h-[230px] md:min-h-[300px] px-6 md:px-12 py-7 md:py-12">
+              <img src={`/images/ui/${s.img}.jpg`} alt="" className={`absolute right-2 bottom-0 w-[44%] md:w-[38%] ${s.dark ? '' : 'mix-blend-multiply'}`} loading="lazy" />
+              <div className="relative w-[62%] md:w-[58%]">
+                <span className="inline-block bg-white border border-[#1c1c1c] rounded-full px-3 py-0.5 text-xs font-bold text-[#1c1c1c]">{s.tag}</span>
+                <h2 className={`mt-3 text-[22px] md:text-[30px] leading-tight font-black ${s.dark ? 'text-white' : 'text-[#1c1c1c]'}`}>{s.title}</h2>
+                <p className={`mt-2 text-[13px] md:text-[15px] ${s.dark ? 'text-white/90' : 'text-[#333]'}`}>{s.sub}</p>
+                <button onClick={() => open(s.id, l)} className="mt-5 bg-[#f4e294] border-[1.5px] border-[#1c1c1c] text-[#1c1c1c] rounded-md px-4 py-2 text-sm md:text-base font-extrabold">{s.cta} →</button>
+              </div>
             </div>
-          </div>
-        ))}
+          ))}
+        </div>
+        <button aria-label="이전" onClick={() => to(i - 1)} className="hidden md:flex absolute left-2 top-1/2 -translate-y-1/2 w-8 h-8 items-center justify-center bg-white border border-[#1c1c1c] rounded"><ChevronLeft size={18} /></button>
+        <button aria-label="다음" onClick={() => to(i + 1)} className="hidden md:flex absolute right-[15%] top-1/2 -translate-y-1/2 w-8 h-8 items-center justify-center bg-white border border-[#1c1c1c] rounded"><ChevronRight size={18} /></button>
       </div>
-      <div className="flex justify-center gap-2 mt-3">
-        {slides.map((s, k) => <button key={s.id} aria-label={`${k + 1}번`} onClick={() => to(k)} className={`w-2 h-2 rounded-full ${k === i ? 'bg-[#0f6b45]' : 'bg-[#d1d6db]'}`} />)}
+      <div className="grid grid-cols-5 border-t-[1.5px] border-[#1c1c1c] text-[11px] md:text-sm">
+        {slides.map((s, k) => <button key={s.id} onClick={() => to(k)} className={`py-2.5 ${k ? 'border-l-[1.5px] border-[#1c1c1c]' : ''} ${k === i ? 'bg-[#f4e294] font-extrabold' : 'bg-white'}`}><span className="hidden md:inline">0{k + 1} </span>{s.tab}</button>)}
       </div>
     </div>
   );
@@ -134,24 +138,24 @@ export default function HomeTools(l: Links) {
   return (
     <div className="space-y-4">
       <Carousel l={l} />
-      <section className="bg-white rounded-2xl border-[1.5px] border-[#1c1c1c] px-4 py-5">
-        <h2 className="text-lg font-bold text-[#191f28] mb-4 px-1">도구 모음</h2>
-        <div className="grid grid-cols-3 gap-y-5">
-          {tools.map(([t, id]) => (
-            <button key={id} onClick={() => open(id, l)} className="flex flex-col items-center">
-              <img src={`/images/ui/icon-${id}.jpg`} alt="" className="w-[72px] h-[72px] rounded-full object-cover bg-[#f4f5f7]" loading="lazy" />
-              <span className="mt-2 text-[13px] font-semibold text-[#333d4b]">{t}</span>
+      <section>
+        <h2 className="text-lg font-extrabold mb-3">도구 모음</h2>
+        <div className="grid grid-cols-3 md:grid-cols-6 border-[1.5px] border-[#1c1c1c] rounded-xl overflow-hidden">
+          {tools.map(([t, id], k) => (
+            <button key={id} onClick={() => open(id, l)} style={{ background: ['#a9c4d6', '#f4e294', '#f3efe6', '#a9c4d6', '#f4e294', '#d2602f'][k] }} className={`flex flex-col items-center justify-center gap-2 py-5 border-[#1c1c1c] ${k % 3 ? 'border-l-[1.5px]' : ''} ${k > 2 ? 'border-t-[1.5px] md:border-t-0' : ''} md:border-l-[1.5px] md:first:border-l-0`}>
+              <img src={`/images/ui/icon-${id}.jpg`} alt="" className="w-14 h-14 object-cover mix-blend-multiply rounded" loading="lazy" />
+              <span className={`text-[13px] font-bold ${id === 'naming' ? 'text-[#f4e294]' : 'text-[#1c1c1c]'}`}>{t}</span>
             </button>
           ))}
         </div>
       </section>
-      <a href={l.mapUrl || l.namingUrl} className="flex items-center gap-3 rounded-2xl bg-[#a9c4d6] border-[1.5px] border-[#1c1c1c] p-5">
+      <a href={l.mapUrl || l.namingUrl} className="flex items-center gap-3 rounded-xl bg-[#a9c4d6] border-[1.5px] border-[#1c1c1c] p-5 md:px-10 md:py-8">
         <span className="flex-1">
-          <span className="block text-[17px] font-extrabold text-[#191f28]">아기연구소 · 우리 가족 관계지도 만들기</span>
-          <span className="block text-[13px] text-[#6b7684] mt-1">가족 관계를 한눈에 그리는 우리 집 지도</span>
-          <span className="inline-block mt-3 border border-[#e8b9a0] rounded-full px-3 py-1 text-sm font-bold text-[#8a5a44] bg-white/70">참여하기 →</span>
+          <span className="inline-block bg-white border border-[#1c1c1c] rounded-full px-3 py-0.5 text-xs font-bold">아기연구소 연동</span>
+          <span className="block mt-2 text-[20px] md:text-[28px] font-black text-[#1c1c1c]">우리 아기, 누구 닮았을까?</span>
+          <span className="inline-block mt-3 bg-[#d2602f] text-white border-[1.5px] border-[#1c1c1c] rounded-md px-4 py-2 text-sm font-bold">관계지도 만들기 →</span>
         </span>
-        <img src="/images/ui/map.jpg" alt="" className="w-[110px] mix-blend-multiply" loading="lazy" />
+        <img src="/images/ui/map.jpg" alt="" className="w-[110px] md:w-[220px]" loading="lazy" />
       </a>
     </div>
   );
