@@ -3,6 +3,7 @@ import { ArrowRight, ArrowLeft } from 'lucide-react';
 import StepIndicator from '@/components/StepIndicator';
 import OptionButton from '@/components/OptionButton';
 import BenefitResults from '@/components/BenefitResults';
+import HomeExtras from '@/components/HomeExtras';
 import content from '@/content/posts.json';
 import { calculateBenefits, regions, type UserInput } from '@/lib/benefits-data';
 
@@ -150,12 +151,7 @@ const Index = () => {
             </section>
           )}
 
-          {content.site.agilabUrl && (
-            <a href={content.site.agilabUrl} rel="noopener" className="flex justify-between items-center rounded-2xl bg-primary text-primary-foreground font-semibold px-6 py-5">
-              <span>아기 이름이 아직 고민이라면</span>
-              <span className="inline-flex items-center gap-1">아기연구소 작명 <ArrowRight className="w-4 h-4" /></span>
-            </a>
-          )}
+          <HomeExtras namingUrl={content.site.agilabUrl || '/column/naming-5-checks/'} />
         </main>
 
         <footer className="border-t">
