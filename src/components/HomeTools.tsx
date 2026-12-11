@@ -32,8 +32,14 @@ function Carousel({ l }: { l: Links }) {
     el.addEventListener('scroll', on, { passive: true });
     return () => el.removeEventListener('scroll', on);
   }, []);
+  const [hold, setHold] = useState(false);
+  useEffect(() => {
+    if (hold || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const t = setTimeout(() => to(i + 1), 3000);
+    return () => clearTimeout(t);
+  }, [i, hold]);
   return (
-    <div className="border border-[#1E1E1E] rounded-xl overflow-hidden bg-[#F3EFE7]">
+    <div className="border border-[#1E1E1E] rounded-xl overflow-hidden bg-[#F3EFE7]" onMouseEnter={() => setHold(true)} onMouseLeave={() => setHold(false)} onTouchStart={() => setHold(true)} onTouchEnd={() => setTimeout(() => setHold(false), 3000)}>
       <div className="relative">
         <div ref={ref} className="flex overflow-x-auto snap-x snap-mandatory [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
           {slides.map(s => (
