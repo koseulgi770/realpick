@@ -52,6 +52,8 @@ const HomeExtras = ({ namingUrl }: { namingUrl: string }) => {
           ))}
         </div>
         <div className="bg-card border rounded-xl p-4 space-y-3 mt-1">
+          <img src={`/images/months/m${mi}.jpg`} alt={`${cur.m} 아기 그림`} className="w-40 h-40 mx-auto rounded-2xl object-cover" />
+          <p className="text-center"><span className="inline-block rounded-full bg-[#f6dfe3] text-[#c9506a] text-sm font-semibold px-3 py-1">{cur.m}이면</span></p>
           <div><p className="text-xs text-primary font-semibold">이만큼 자라요</p><p>{cur.grow}</p></div>
           <div><p className="text-xs text-primary font-semibold">수유·수면</p><p>{cur.care}</p></div>
           <div><p className="text-xs text-primary font-semibold">이 달에 챙길 것</p><p>{cur.todo}</p></div>
