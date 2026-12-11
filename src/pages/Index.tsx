@@ -78,16 +78,16 @@ const Index = () => {
     const info = content.posts.filter(p => p.category === 'info').slice(0, 4);
     const columns = content.posts.filter(p => p.category === 'column').slice(0, 3);
     return (
-      <div className="min-h-screen">
-        <header style={{ background: 'rgba(232,112,79,.12)' }}>
+      <div className="min-h-screen bg-[#f3efe6]">
+        <header className="border-b-[1.5px] border-[#1c1c1c] bg-[#f3efe6]">
           <div className="max-w-3xl mx-auto px-4 py-4 flex flex-wrap items-center justify-between gap-2">
-            <a href="/" className="font-bold text-lg text-foreground"><span className="text-primary">●</span> 더리얼픽 <span className="font-normal text-muted-foreground">육아정보</span></a>
-            <nav className="flex flex-wrap gap-x-4 gap-y-1 text-sm text-muted-foreground">
-              <a href="/" className="hover:text-primary">혜택 계산기</a>
+            <a href="/" className="font-black text-2xl text-[#1c1c1c]">더리얼픽 <span className="font-normal text-xs">육아정보</span></a>
+            <nav className="flex flex-wrap gap-x-4 gap-y-1 text-sm font-semibold text-[#1c1c1c]">
+              <a href="/" className="border-b-[1.5px] border-[#1c1c1c]">혜택 계산기</a>
               <a href="/info/" className="hover:text-primary">육아 정보</a>
               <a href="/column/" className="hover:text-primary">육아 칼럼</a>
               <a href="/item/" className="hover:text-primary">육아템</a>
-              <a href="/column/naming-5-checks/" className="hover:text-primary">이름 짓기</a>
+              <a href="/naming/" className="hover:text-primary">이름 짓기</a>
             </nav>
           </div>
         </header>

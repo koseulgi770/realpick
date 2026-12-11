@@ -8,11 +8,11 @@ const today = () => { const t = new Date(); t.setHours(0, 0, 0, 0); return t; };
 
 type Slide = { id: string; bg: string; tag: string; tagC: string; btn: string; title: string; sub: string; cta: string };
 const slides: Slide[] = [
-  { id: 'benefit', bg: 'from-[#fde3da] to-[#fbd0c2]', tag: '임신·출산', tagC: 'text-[#e2603f] border-[#f2a48d]', btn: 'bg-[#f26b4f]', title: '우리 집 혜택\n2분 계산기', sub: '7가지 질문으로 알아보는\n정부·지자체 지원금', cta: '내 혜택 계산하기' },
-  { id: 'due', bg: 'from-[#efeafc] to-[#e2d9fa]', tag: '일정', tagC: 'text-[#7c5ce0] border-[#c4b3f2]', btn: 'bg-[#9a7be8]', title: '출산 예정일\n계산기', sub: '마지막 생리일만 넣으면\n예정일과 임신 주수까지', cta: '확인하기' },
-  { id: 'age', bg: 'from-[#e3f6f2] to-[#cfeee7]', tag: '성장', tagC: 'text-[#2b9b85] border-[#9ad8ca]', btn: 'bg-[#4fb7a2]', title: '우리 아기\n월령 계산기', sub: '몇 개월 며칠인지,\n100일·첫돌 날짜까지', cta: '계산하기' },
-  { id: 'gender', bg: 'from-[#fde3ec] to-[#dfe8fa]', tag: '재미', tagC: 'text-[#e0567f] border-[#f3a9c0]', btn: 'bg-[#f07a9d]', title: '재미로 보는\n아들·딸 예측', sub: '엄마 나이와 임신한 달로\n가볍게 보는 옛 속설', cta: '예측하기' },
-  { id: 'naming', bg: 'from-[#fdf0dc] to-[#fbe3c4]', tag: '작명', tagC: 'text-[#d9822b] border-[#f0c38e]', btn: 'bg-[#ee9a4d]', title: '아기 이름\n짓기', sub: '뜻·발음·한자까지\n꼭 보는 5가지', cta: '보러가기' },
+  { id: 'benefit', bg: 'from-[#f6e8a6] to-[#f4e294]', tag: '임신·출산', tagC: 'text-[#1c1c1c] border-[#1c1c1c]', btn: 'bg-[#0f6b45]', title: '우리 집 혜택\n2분 계산기', sub: '7가지 질문으로 알아보는\n정부·지자체 지원금', cta: '내 혜택 계산하기' },
+  { id: 'due', bg: 'from-[#c3d7e3] to-[#a9c4d6]', tag: '일정', tagC: 'text-[#1c1c1c] border-[#1c1c1c]', btn: 'bg-[#d2602f]', title: '출산 예정일\n계산기', sub: '마지막 생리일만 넣으면\n예정일과 임신 주수까지', cta: '확인하기' },
+  { id: 'age', bg: 'from-[#f7f3ea] to-[#ebe4d4]', tag: '성장', tagC: 'text-[#1c1c1c] border-[#1c1c1c]', btn: 'bg-[#0f6b45]', title: '우리 아기\n월령 계산기', sub: '몇 개월 며칠인지,\n100일·첫돌 날짜까지', cta: '계산하기' },
+  { id: 'gender', bg: 'from-[#f7d2bd] to-[#f2b394]', tag: '재미', tagC: 'text-[#1c1c1c] border-[#1c1c1c]', btn: 'bg-[#1c1c1c]', title: '재미로 보는\n아들·딸 예측', sub: '엄마 나이와 임신한 달로\n가볍게 보는 옛 속설', cta: '예측하기' },
+  { id: 'naming', bg: 'from-[#cfe3d6] to-[#b9d7c4]', tag: '작명', tagC: 'text-[#1c1c1c] border-[#1c1c1c]', btn: 'bg-[#d2602f]', title: '아기 이름\n짓기', sub: '뜻·발음·한자까지\n꼭 보는 5가지', cta: '보러가기' },
 ];
 
 type Links = { onStart: () => void; namingUrl: string; mapUrl?: string };
@@ -36,7 +36,7 @@ function Carousel({ l }: { l: Links }) {
     <div>
       <div ref={ref} className="flex gap-3 overflow-x-auto snap-x snap-mandatory -mx-4 px-4 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
         {slides.map(s => (
-          <div key={s.id} className={`snap-center shrink-0 w-[88%] relative overflow-hidden rounded-3xl bg-gradient-to-br ${s.bg} border border-white shadow-sm px-5 py-6 min-h-[250px]`}>
+          <div key={s.id} className={`snap-center shrink-0 w-[88%] relative overflow-hidden rounded-3xl bg-gradient-to-br ${s.bg} border-[1.5px] border-[#1c1c1c] px-5 py-6 min-h-[250px]`}>
             <img src={`/images/ui/slide-${s.id}.jpg`} alt="" className="absolute right-0 top-1/2 -translate-y-1/2 w-[46%] mix-blend-multiply" loading="lazy" />
             <div className="relative w-[62%]">
               <span className={`inline-block bg-white/70 border rounded-full px-3 py-0.5 text-xs font-bold ${s.tagC}`}>{s.tag}</span>
@@ -48,7 +48,7 @@ function Carousel({ l }: { l: Links }) {
         ))}
       </div>
       <div className="flex justify-center gap-2 mt-3">
-        {slides.map((s, k) => <button key={s.id} aria-label={`${k + 1}번`} onClick={() => to(k)} className={`w-2 h-2 rounded-full ${k === i ? 'bg-[#f26b4f]' : 'bg-[#d1d6db]'}`} />)}
+        {slides.map((s, k) => <button key={s.id} aria-label={`${k + 1}번`} onClick={() => to(k)} className={`w-2 h-2 rounded-full ${k === i ? 'bg-[#0f6b45]' : 'bg-[#d1d6db]'}`} />)}
       </div>
     </div>
   );
@@ -134,7 +134,7 @@ export default function HomeTools(l: Links) {
   return (
     <div className="space-y-4">
       <Carousel l={l} />
-      <section className="bg-white rounded-3xl shadow-sm px-4 py-5">
+      <section className="bg-white rounded-2xl border-[1.5px] border-[#1c1c1c] px-4 py-5">
         <h2 className="text-lg font-bold text-[#191f28] mb-4 px-1">도구 모음</h2>
         <div className="grid grid-cols-3 gap-y-5">
           {tools.map(([t, id]) => (
@@ -145,7 +145,7 @@ export default function HomeTools(l: Links) {
           ))}
         </div>
       </section>
-      <a href={l.mapUrl || l.namingUrl} className="flex items-center gap-3 rounded-3xl bg-gradient-to-r from-[#fff6e3] to-[#fde4dc] p-5 shadow-sm">
+      <a href={l.mapUrl || l.namingUrl} className="flex items-center gap-3 rounded-2xl bg-[#a9c4d6] border-[1.5px] border-[#1c1c1c] p-5">
         <span className="flex-1">
           <span className="block text-[17px] font-extrabold text-[#191f28]">아기연구소 · 우리 가족 관계지도 만들기</span>
           <span className="block text-[13px] text-[#6b7684] mt-1">가족 관계를 한눈에 그리는 우리 집 지도</span>
