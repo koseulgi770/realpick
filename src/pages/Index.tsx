@@ -85,6 +85,7 @@ const Index = () => {
               <a href="/" className="hover:text-primary">혜택 계산기</a>
               <a href="/info/" className="hover:text-primary">육아 정보</a>
               <a href="/column/" className="hover:text-primary">육아 칼럼</a>
+              <a href="/item/" className="hover:text-primary">육아템</a>
               <a href="/column/naming-5-checks/" className="hover:text-primary">이름 짓기</a>
             </nav>
           </div>

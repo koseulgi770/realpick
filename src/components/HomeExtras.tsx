@@ -23,10 +23,21 @@ const checklist: [string, string[]][] = [
   ['없어도 되는 것', ['비싼 신생아 신발', '많은 양의 신생아 옷', '젖병 워머(전자레인지로 대체)']],
 ];
 
+const careTag = ['16시간', '수유 간격', '밤잠', '낮잠 3~4번', '침 많아짐', '수면 패턴', '이유식 시작', '하루 1~2번', '중기 이유식', '하루 2~3번', '후기 이유식', '식사 시간', '완료기'];
+const todoTag: string[][] = [['필수', '생후 1개월 내'], ['검진', '14~35일'], ['접종'], ['놀이'], ['접종', '검진'], ['준비'], ['접종'], ['안전'], ['안전'], ['검진'], ['연습'], ['첫돌'], ['접종']];
+
 const KEY = 'realpick-prep-check';
+const Pill = ({ on, children, onClick }: { on: boolean; children: React.ReactNode; onClick: () => void }) => (
+  <button onClick={onClick} className={`shrink-0 rounded-full px-4 py-2 text-sm font-medium transition-colors ${on ? 'bg-[#f0643c] text-white' : 'bg-[#eceef1] text-[#4e5968]'}`}>{children}</button>
+);
+const Badge = ({ c, children }: { c?: boolean; children: React.ReactNode }) => (
+  <span className={`rounded-full px-2 py-0.5 text-xs font-medium ${c ? 'bg-[#fde8e1] text-[#f0643c]' : 'bg-[#eceef1] text-[#4e5968]'}`}>{children}</span>
+);
 
 const HomeExtras = ({ namingUrl }: { namingUrl: string }) => {
   const [mi, setMi] = useState(0);
+  const [tab, setTab] = useState(0);
+  const [more, setMore] = useState(false);
   const [done, setDone] = useState<string[]>([]);
   useEffect(() => {
     try { setDone(JSON.parse(localStorage.getItem(KEY) || '[]')); } catch { /* 무시 */ }
@@ -38,49 +49,57 @@ const HomeExtras = ({ namingUrl }: { namingUrl: string }) => {
   };
   const cur = months[mi];
   const total = checklist.reduce((n, [, items]) => n + items.length, 0);
+  const items = checklist[tab][1];
+  const shown = more ? items : items.slice(0, 6);
+  const rows: [React.ReactNode, string, string, React.ReactNode][] = [
+    [<img src={`/images/months/m${mi}.jpg`} alt={`${cur.m} 아기 그림`} className="w-full h-full object-cover" />, 'bg-[#fdf0d9]', '이만큼 자라요', null],
+    ['🍼', 'bg-[#fbe9e1]', '수유·수면', <Badge c>{careTag[mi]}</Badge>],
+    ['📋', 'bg-[#e1f2f2]', '이 달에 챙길 것', <>{todoTag[mi].map((t, i) => <Badge key={t} c={i === 0}>{t}</Badge>)}</>],
+  ];
+  const texts = [cur.grow, cur.care, cur.todo];
 
   return (
     <>
-      <section>
-        <h2 className="text-lg font-bold mb-3">월령별 발달</h2>
-        <div className="flex gap-2 overflow-x-auto pb-2">
-          {months.map((x, i) => (
-            <button key={x.m} onClick={() => setMi(i)}
-              className={`shrink-0 rounded-full px-3 py-1 text-sm border ${i === mi ? 'bg-primary text-primary-foreground border-primary' : 'border-primary/40 text-primary'}`}>
-              {x.m}
-            </button>
-          ))}
-        </div>
-        <div className="bg-card border rounded-xl p-4 space-y-3 mt-1">
-          <img src={`/images/months/m${mi}.jpg`} alt={`${cur.m} 아기 그림`} className="w-40 h-40 mx-auto rounded-2xl object-cover" />
-          <p className="text-center"><span className="inline-block rounded-full bg-[#f6dfe3] text-[#c9506a] text-sm font-semibold px-3 py-1">{cur.m}이면</span></p>
-          <div><p className="text-xs text-primary font-semibold">이만큼 자라요</p><p>{cur.grow}</p></div>
-          <div><p className="text-xs text-primary font-semibold">수유·수면</p><p>{cur.care}</p></div>
-          <div><p className="text-xs text-primary font-semibold">이 달에 챙길 것</p><p>{cur.todo}</p></div>
-          <p className="text-xs text-muted-foreground">아기마다 빠르고 늦을 수 있어요. 걱정되면 영유아검진 때 소아과에 물어보세요.</p>
-        </div>
-      </section>
-
-      <section>
-        <div className="flex items-baseline justify-between mb-3">
-          <h2 className="text-lg font-bold">출산 준비물 체크리스트</h2>
-          <span className="text-sm text-muted-foreground">{done.length}/{total}</span>
-        </div>
-        <div className="bg-card border rounded-xl p-4 space-y-4">
-          {checklist.map(([title, items]) => (
-            <div key={title}>
-              <p className="text-sm font-semibold text-primary mb-2">{title}</p>
-              <div className="grid grid-cols-2 gap-2">
-                {items.map(t => (
-                  <label key={t} className="flex items-center gap-2 text-sm cursor-pointer">
-                    <input type="checkbox" checked={done.includes(t)} onChange={() => toggle(t)} className="accent-[#e8704f] w-4 h-4" />
-                    <span className={done.includes(t) ? 'line-through text-muted-foreground' : ''}>{t}</span>
-                  </label>
-                ))}
+      <section className="-mx-4 px-4 py-6 bg-[#f4f5f7] space-y-8">
+        <div>
+          <h2 className="text-xl font-bold mb-3 text-[#191f28]">월령별 발달</h2>
+          <div className="flex gap-2 overflow-x-auto pb-3 -mx-4 px-4">
+            {months.map((x, i) => <Pill key={x.m} on={i === mi} onClick={() => setMi(i)}>{x.m}</Pill>)}
+          </div>
+          <div className="bg-white rounded-3xl shadow-sm p-5 md:p-6">
+            {rows.map(([icon, bg, title, badge], i) => (
+              <div key={title} className={`flex gap-4 py-4 ${i ? 'border-t border-[#f2f3f5]' : 'pt-0'}`}>
+                <div className={`w-14 h-14 rounded-full ${bg} shrink-0 flex items-center justify-center text-2xl overflow-hidden`}>{icon}</div>
+                <div>
+                  <p className="flex flex-wrap items-center gap-2 font-bold text-[#191f28]">{title}{badge}</p>
+                  <p className="text-[15px] text-[#4e5968] mt-1 leading-relaxed">{texts[i]}</p>
+                </div>
               </div>
-            </div>
-          ))}
-          <p className="text-xs text-muted-foreground">체크한 내용은 이 기기에만 저장돼요.</p>
+            ))}
+            <p className="border-t border-[#f2f3f5] pt-3 text-xs text-[#8b95a1]">ⓘ 아기마다 빠르고 늦을 수 있어요. 걱정되면 소아과에 물어보세요.</p>
+          </div>
+        </div>
+
+        <div>
+          <h2 className="text-xl font-bold mb-3 text-[#191f28]">출산 준비물 체크리스트</h2>
+          <div className="flex justify-between text-sm mb-2"><span className="text-[#4e5968]">준비 진행도</span><span><b className="text-[#f0643c]">{done.length}</b> / {total}</span></div>
+          <div className="h-2.5 rounded-full bg-[#e5e8eb] overflow-hidden mb-4"><div className="h-full bg-[#f0643c] rounded-full transition-all" style={{ width: `${(done.length / total) * 100}%` }} /></div>
+          <div className="flex gap-2 overflow-x-auto mb-4">
+            {checklist.map(([t], i) => <Pill key={t} on={i === tab} onClick={() => { setTab(i); setMore(false); }}>{i === tab ? '✓ ' : ''}{t}</Pill>)}
+          </div>
+          <div className="flex flex-col gap-2.5">
+            {shown.map(t => {
+              const on = done.includes(t);
+              return (
+                <button key={t} onClick={() => toggle(t)} className={`flex items-center gap-3 rounded-2xl p-4 text-left shadow-sm transition-colors ${on ? 'bg-[#fdeee6]' : 'bg-white'}`}>
+                  <span className={`w-7 h-7 rounded-full shrink-0 flex items-center justify-center text-white text-sm ${on ? 'bg-[#f0643c]' : 'border-2 border-[#d1d6db]'}`}>{on ? '✓' : ''}</span>
+                  <span className="text-[16px] text-[#191f28]">{t}</span>
+                </button>
+              );
+            })}
+          </div>
+          {items.length > 6 && !more && <button onClick={() => setMore(true)} className="w-full mt-3 py-3 text-sm text-[#4e5968]">더 보기 ∨</button>}
+          <p className="text-xs text-[#8b95a1] mt-3">체크한 내용은 이 기기에만 저장돼요.</p>
         </div>
       </section>
 

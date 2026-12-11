@@ -8,7 +8,7 @@ import path from "node:path";
 const root = path.resolve(path.dirname(new URL(import.meta.url).pathname.replace(/^\/(\w:)/, "$1")), "..");
 const site = JSON.parse(fs.readFileSync(path.join(root, "content/site.json"), "utf8"));
 const showDrafts = process.env.SHOW_DRAFTS === "1";
-const CATEGORY = { info: "육아 정보", column: "육아 칼럼" };
+const CATEGORY = { info: "육아 정보", column: "육아 칼럼", item: "육아템" };
 
 function parse(file) {
   const raw = fs.readFileSync(file, "utf8").replace(/\r\n/g, "\n");
@@ -106,7 +106,7 @@ footer{border-top:1px solid #eadfd5;padding:20px 0;font-size:13px;color:#7a6658}
 <style>${css}</style>${withAds ? "\n" + ads : ""}
 </head><body>
 <header><div class="wrap top"><a class="logo" href="/">${esc(site.siteName)}</a>
-<nav><a href="/">혜택 계산기</a><a href="/info/">육아 정보</a><a href="/column/">육아 칼럼</a><a href="/column/naming-5-checks/">이름 짓기</a><a href="/about/">소개</a></nav></div></header>
+<nav><a href="/">혜택 계산기</a><a href="/info/">육아 정보</a><a href="/column/">육아 칼럼</a><a href="/item/">육아템</a><a href="/column/naming-5-checks/">이름 짓기</a><a href="/about/">소개</a></nav></div></header>
 <main><div class="wrap">${body}</div></main>
 <footer><div class="wrap"><a href="/about/">소개</a><a href="/contact/">연락처</a><a href="/privacy/">개인정보처리방침</a><br>© ${new Date().getFullYear()} ${esc(site.siteName)}</div></footer>
 </body></html>`;
@@ -163,11 +163,11 @@ ${others.length ? `<h2>같이 보면 좋은 글</h2>${cards(others)}` : ""}`,
     const list = posts.filter((p) => p.category === cat).slice(0, 4);
     return list.length ? `<h2>${CATEGORY[cat]}</h2><ul>${list.map((p) => `<li><a href="${url(p)}">${esc(p.title)}</a> - ${esc(p.summary)}</li>`).join("")}</ul>` : "";
   };
-  const staticHome = `<div id="root"><h1>임신·출산 혜택 계산기</h1><p>2026년 최신 정책 기준으로 받을 수 있는 혜택을 계산해 드립니다.</p>${listBlock("info")}${listBlock("column")}<p><a href="/about/">소개</a> <a href="/contact/">연락처</a> <a href="/privacy/">개인정보처리방침</a></p></div>`;
+  const staticHome = `<div id="root"><h1>임신·출산 혜택 계산기</h1><p>2026년 최신 정책 기준으로 받을 수 있는 혜택을 계산해 드립니다.</p>${listBlock("info")}${listBlock("column")}${listBlock("item")}<p><a href="/about/">소개</a> <a href="/contact/">연락처</a> <a href="/privacy/">개인정보처리방침</a></p></div>`;
   index = index.replace('<div id="root"></div>', staticHome);
   fs.writeFileSync(indexFile, index);
 
-  const urls = ["/", "/info/", "/column/", "/about/", "/contact/", "/privacy/", ...posts.map(url)];
+  const urls = ["/", "/info/", "/column/", "/item/", "/about/", "/contact/", "/privacy/", ...posts.map(url)];
   fs.writeFileSync(path.join(dist, "sitemap.xml"), `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 ${urls.map((u) => `<url><loc>${site.siteUrl}${u}</loc></url>`).join("\n")}
