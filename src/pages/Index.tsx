@@ -4,6 +4,7 @@ import StepIndicator from '@/components/StepIndicator';
 import OptionButton from '@/components/OptionButton';
 import BenefitResults from '@/components/BenefitResults';
 import HomeExtras from '@/components/HomeExtras';
+import HomeTools from '@/components/HomeTools';
 import content from '@/content/posts.json';
 import { calculateBenefits, regions, type UserInput } from '@/lib/benefits-data';
 
@@ -92,22 +93,8 @@ const Index = () => {
         </header>
 
         <main className="max-w-3xl mx-auto px-4 py-6 space-y-10">
-          <section className="text-center bg-card border rounded-[20px] p-6 md:p-9">
-            <p className="text-sm text-primary">임신부터 첫돌까지</p>
-            <h1 className="text-2xl md:text-3xl font-bold text-foreground leading-snug mt-1 mb-2">우리 아기 맞이,<br />챙길 것만 쉽게</h1>
-            <p className="text-muted-foreground">혜택 계산부터 출생신고, 이름 짓기까지</p>
-            <div className="max-w-[420px] mx-auto mt-6 bg-background rounded-2xl p-5">
-              <h2 className="font-bold text-lg">임신·출산 혜택 계산기</h2>
-              <p className="text-xs text-muted-foreground mb-3">7가지 질문 · 약 2분</p>
-              <button
-                onClick={() => setStep(1)}
-                className="w-full bg-primary text-primary-foreground py-3 rounded-full font-semibold hover:opacity-90 transition-opacity inline-flex items-center justify-center gap-2"
-              >
-                내 혜택 계산하기
-                <ArrowRight className="w-5 h-5" />
-              </button>
-            </div>
-          </section>
+          <HomeTools onStart={() => setStep(1)} namingUrl={content.site.agilabUrl || '/column/naming-5-checks/'} />
+          <h1 className="sr-only">우리 아기 맞이, 챙길 것만 쉽게 - 임신·출산 혜택 계산기</h1>
 
           <div className="flex flex-wrap gap-2 -mt-4">
             {[['출생신고','/info/'],['이름 짓기','/column/'],['신생아 준비','/info/'],['검진·접종','/info/'],['산후조리','/info/']].map(([t,u]) => (

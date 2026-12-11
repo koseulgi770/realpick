@@ -164,10 +164,17 @@ ${others.length ? `<h2>같이 보면 좋은 글</h2>${cards(others)}` : ""}`,
     return list.length ? `<h2>${CATEGORY[cat]}</h2><ul>${list.map((p) => `<li><a href="${url(p)}">${esc(p.title)}</a> - ${esc(p.summary)}</li>`).join("")}</ul>` : "";
   };
   const staticHome = `<div id="root"><h1>임신·출산 혜택 계산기</h1><p>2026년 최신 정책 기준으로 받을 수 있는 혜택을 계산해 드립니다.</p>${listBlock("info")}${listBlock("column")}${listBlock("item")}<p><a href="/about/">소개</a> <a href="/contact/">연락처</a> <a href="/privacy/">개인정보처리방침</a></p></div>`;
+  // Tool pages: SPA shell at their own URL (React Router renders the tool).
+  const TOOLS = { "/tools/due-date/": ["출산 예정일 계산기", "마지막 생리 시작일로 출산 예정일과 임신 주수를 계산합니다."], "/tools/baby-age/": ["아기 월령 계산기", "아기 생일로 오늘 몇 개월 며칠인지, 100일과 첫돌 날짜를 계산합니다."], "/tools/gender/": ["재미로 보는 아들·딸", "엄마 나이와 임신한 달로 보는 옛 속설, 재미로 보는 아들·딸 예측입니다."] };
+  for (const [rel, [t, d]] of Object.entries(TOOLS)) {
+    const f = path.join(dist, rel, "index.html");
+    fs.mkdirSync(path.dirname(f), { recursive: true });
+    fs.writeFileSync(f, index.replace(/<title>[^<]*<\/title>/, `<title>${t} | 더리얼픽</title>`).replace(/(<meta name="description" content=")[^"]*/, `$1${d}`).replace('<div id="root"></div>', `<div id="root"><h1>${t}</h1><p>${d}</p></div>`));
+  }
   index = index.replace('<div id="root"></div>', staticHome);
   fs.writeFileSync(indexFile, index);
 
-  const urls = ["/", "/info/", "/column/", "/item/", "/about/", "/contact/", "/privacy/", ...posts.map(url)];
+  const urls = ["/", "/info/", "/column/", "/item/", "/about/", "/contact/", "/privacy/", "/tools/due-date/", "/tools/baby-age/", "/tools/gender/", ...posts.map(url)];
   fs.writeFileSync(path.join(dist, "sitemap.xml"), `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 ${urls.map((u) => `<url><loc>${site.siteUrl}${u}</loc></url>`).join("\n")}

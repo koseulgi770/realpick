@@ -61,7 +61,7 @@ const HomeExtras = ({ namingUrl }: { namingUrl: string }) => {
   return (
     <>
       <section className="-mx-4 px-4 py-6 bg-[#f4f5f7] space-y-8">
-        <div>
+        <div id="month-guide" className="scroll-mt-4">
           <h2 className="text-xl font-bold mb-3 text-[#191f28]">월령별 발달</h2>
           <div className="flex gap-2 overflow-x-auto pb-3 -mx-4 px-4">
             {months.map((x, i) => <Pill key={x.m} on={i === mi} onClick={() => setMi(i)}>{x.m}</Pill>)}
@@ -80,7 +80,7 @@ const HomeExtras = ({ namingUrl }: { namingUrl: string }) => {
           </div>
         </div>
 
-        <div>
+        <div id="prep-check" className="scroll-mt-4">
           <h2 className="text-xl font-bold mb-3 text-[#191f28]">출산 준비물 체크리스트</h2>
           <div className="flex justify-between text-sm mb-2"><span className="text-[#4e5968]">준비 진행도</span><span><b className="text-[#f0643c]">{done.length}</b> / {total}</span></div>
           <div className="h-2.5 rounded-full bg-[#e5e8eb] overflow-hidden mb-4"><div className="h-full bg-[#f0643c] rounded-full transition-all" style={{ width: `${(done.length / total) * 100}%` }} /></div>
