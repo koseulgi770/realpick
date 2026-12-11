@@ -41,6 +41,17 @@
       "date": "2026-12-11",
       "image": "/images/posts/hangul-vs-hanja.jpg",
       "url": "/column/hangul-vs-hanja/"
+    },
+    {
+      "slug": "snack-10month",
+      "title": "10개월 아기 간식, 질감 올리는 순서와 손가락 음식",
+      "category": "info",
+      "summary": "덩어리 질감, 새 재료 간격, 마실 것까지",
+      "order": 20,
+      "published": true,
+      "date": "2026-12-11",
+      "image": "/images/posts/snack-10month.jpg",
+      "url": "/info/snack-10month/"
     }
   ]
 }
