@@ -52,6 +52,28 @@
       "date": "2026-12-11",
       "image": "/images/posts/snack-10month.jpg",
       "url": "/info/snack-10month/"
+    },
+    {
+      "slug": "saypen-generations",
+      "title": "세이펜 4세대와 5세대, 돌 무렵엔 무엇을 고를까",
+      "category": "item",
+      "summary": "세대 구분법, 아기 손에 맞는 펜, 중고 확인 3가지",
+      "order": 21,
+      "published": true,
+      "date": "2026-12-11",
+      "image": "/images/posts/saypen-generations.jpg",
+      "url": "/item/saypen-generations/"
+    },
+    {
+      "slug": "baby-heat-rash",
+      "title": "아기 얼굴·몸 붉은 발진, 땀띠·신생아 여드름·아토피 구분",
+      "category": "info",
+      "summary": "생기는 곳으로 구분하고, 집 관리와 병원 갈 때까지",
+      "order": 22,
+      "published": true,
+      "date": "2026-12-11",
+      "image": "/images/posts/baby-heat-rash.jpg",
+      "url": "/info/baby-heat-rash/"
     }
   ]
 }
