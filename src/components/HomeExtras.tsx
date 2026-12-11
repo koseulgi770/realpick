@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { ArrowRight } from 'lucide-react';
+import { ArrowRight, Milk, ClipboardList } from 'lucide-react';
 
 const months: { m: string; grow: string; care: string; todo: string }[] = [
   { m: '0개월', grow: '밝고 어두운 것을 구분하고 큰 소리에 놀라요. 하루 대부분을 자요.', care: '2~3시간마다 수유, 하루 16시간 안팎 수면', todo: '출생신고(1개월 안), B형간염 2차·BCG 접종' },
@@ -28,10 +28,10 @@ const todoTag: string[][] = [['필수', '생후 1개월 내'], ['검진', '14~35
 
 const KEY = 'realpick-prep-check';
 const Pill = ({ on, children, onClick }: { on: boolean; children: React.ReactNode; onClick: () => void }) => (
-  <button onClick={onClick} className={`shrink-0 rounded-full px-4 py-2 text-sm font-medium transition-colors ${on ? 'bg-[#f0643c] text-white' : 'bg-[#eceef1] text-[#4e5968]'}`}>{children}</button>
+  <button onClick={onClick} className={`shrink-0 rounded-md border border-[#1E1E1E] px-4 py-2 text-sm font-medium ${on ? 'bg-[#00704A] text-white' : 'bg-[#FAF8F3] text-[#1E1E1E]'}`}>{children}</button>
 );
 const Badge = ({ c, children }: { c?: boolean; children: React.ReactNode }) => (
-  <span className={`rounded-full px-2 py-0.5 text-xs font-medium ${c ? 'bg-[#fde8e1] text-[#f0643c]' : 'bg-[#eceef1] text-[#4e5968]'}`}>{children}</span>
+  <span className={`rounded-md border border-[#1E1E1E] px-2 py-0.5 text-xs font-medium text-[#1E1E1E] ${c ? 'bg-[#F6E596]' : 'bg-[#FAF8F3]'}`}>{children}</span>
 );
 
 const HomeExtras = ({ namingUrl }: { namingUrl: string }) => {
@@ -52,38 +52,38 @@ const HomeExtras = ({ namingUrl }: { namingUrl: string }) => {
   const items = checklist[tab][1];
   const shown = more ? items : items.slice(0, 6);
   const rows: [React.ReactNode, string, string, React.ReactNode][] = [
-    [<img src={`/images/months/m${mi}.jpg`} alt={`${cur.m} 아기 그림`} className="w-full h-full object-cover" />, 'bg-[#fdf0d9]', '이만큼 자라요', null],
-    ['🍼', 'bg-[#fbe9e1]', '수유·수면', <Badge c>{careTag[mi]}</Badge>],
-    ['📋', 'bg-[#e1f2f2]', '이 달에 챙길 것', <>{todoTag[mi].map((t, i) => <Badge key={t} c={i === 0}>{t}</Badge>)}</>],
+    [<img src={`/images/months/m${mi}.jpg`} alt={`${cur.m} 아기 그림`} className="w-full h-full object-cover" />, 'bg-[#F6E596]', '이만큼 자라요', null],
+    [<Milk size={26} strokeWidth={1} />, 'bg-[#A9C2D1]', '수유·수면', <Badge c>{careTag[mi]}</Badge>],
+    [<ClipboardList size={26} strokeWidth={1} />, 'bg-[#FAF8F3]', '이 달에 챙길 것', <>{todoTag[mi].map((t, i) => <Badge key={t} c={i === 0}>{t}</Badge>)}</>],
   ];
   const texts = [cur.grow, cur.care, cur.todo];
 
   return (
     <>
-      <section className="-mx-4 px-4 py-6 bg-[#f4f5f7] space-y-8">
+      <section className="space-y-8">
         <div id="month-guide" className="scroll-mt-4">
-          <h2 className="text-xl font-bold mb-3 text-[#191f28]">월령별 발달</h2>
+          <h2 className="text-lg font-bold [word-break:keep-all] mb-3 text-[#1E1E1E]">월령별 발달</h2>
           <div className="flex gap-2 overflow-x-auto pb-3 -mx-4 px-4">
             {months.map((x, i) => <Pill key={x.m} on={i === mi} onClick={() => setMi(i)}>{x.m}</Pill>)}
           </div>
-          <div className="bg-white rounded-3xl shadow-sm p-5 md:p-6">
+          <div className="bg-[#FAF8F3] border border-[#1E1E1E] rounded-lg p-5 md:p-6">
             {rows.map(([icon, bg, title, badge], i) => (
-              <div key={title} className={`flex gap-4 py-4 ${i ? 'border-t border-[#f2f3f5]' : 'pt-0'}`}>
-                <div className={`w-14 h-14 rounded-full ${bg} shrink-0 flex items-center justify-center text-2xl overflow-hidden`}>{icon}</div>
+              <div key={title} className={`flex gap-4 py-4 ${i ? 'border-t border-[#1E1E1E]' : 'pt-0'}`}>
+                <div className={`w-14 h-14 rounded-md border border-[#1E1E1E] ${bg} shrink-0 flex items-center justify-center text-2xl overflow-hidden`}>{icon}</div>
                 <div>
-                  <p className="flex flex-wrap items-center gap-2 font-bold text-[#191f28]">{title}{badge}</p>
-                  <p className="text-[15px] text-[#4e5968] mt-1 leading-relaxed">{texts[i]}</p>
+                  <p className="flex flex-wrap items-center gap-2 font-bold text-[#1E1E1E]">{title}{badge}</p>
+                  <p className="text-[15px] text-[#333333] mt-1 leading-relaxed">{texts[i]}</p>
                 </div>
               </div>
             ))}
-            <p className="border-t border-[#f2f3f5] pt-3 text-xs text-[#8b95a1]">ⓘ 아기마다 빠르고 늦을 수 있어요. 걱정되면 소아과에 물어보세요.</p>
+            <p className="border-t border-[#1E1E1E] pt-3 text-xs text-[#555555]">ⓘ 아기마다 빠르고 늦을 수 있어요. 걱정되면 소아과에 물어보세요.</p>
           </div>
         </div>
 
         <div id="prep-check" className="scroll-mt-4">
-          <h2 className="text-xl font-bold mb-3 text-[#191f28]">출산 준비물 체크리스트</h2>
-          <div className="flex justify-between text-sm mb-2"><span className="text-[#4e5968]">준비 진행도</span><span><b className="text-[#f0643c]">{done.length}</b> / {total}</span></div>
-          <div className="h-2.5 rounded-full bg-[#e5e8eb] overflow-hidden mb-4"><div className="h-full bg-[#f0643c] rounded-full transition-all" style={{ width: `${(done.length / total) * 100}%` }} /></div>
+          <h2 className="text-lg font-bold [word-break:keep-all] mb-3 text-[#1E1E1E]">출산 준비물 체크리스트</h2>
+          <div className="flex justify-between text-sm mb-2"><span className="text-[#333333]">준비 진행도</span><span><b className="text-[#00704A]">{done.length}</b> / {total}</span></div>
+          <div className="h-2.5 border border-[#1E1E1E] bg-[#FAF8F3] overflow-hidden mb-4"><div className="h-full bg-[#00704A] transition-all" style={{ width: `${(done.length / total) * 100}%` }} /></div>
           <div className="flex gap-2 overflow-x-auto mb-4">
             {checklist.map(([t], i) => <Pill key={t} on={i === tab} onClick={() => { setTab(i); setMore(false); }}>{i === tab ? '✓ ' : ''}{t}</Pill>)}
           </div>
@@ -91,19 +91,19 @@ const HomeExtras = ({ namingUrl }: { namingUrl: string }) => {
             {shown.map(t => {
               const on = done.includes(t);
               return (
-                <button key={t} onClick={() => toggle(t)} className={`flex items-center gap-3 rounded-2xl p-4 text-left shadow-sm transition-colors ${on ? 'bg-[#fdeee6]' : 'bg-white'}`}>
-                  <span className={`w-7 h-7 rounded-full shrink-0 flex items-center justify-center text-white text-sm ${on ? 'bg-[#f0643c]' : 'border-2 border-[#d1d6db]'}`}>{on ? '✓' : ''}</span>
-                  <span className="text-[16px] text-[#191f28]">{t}</span>
+                <button key={t} onClick={() => toggle(t)} className={`flex items-center gap-3 rounded-md border border-[#1E1E1E] p-4 text-left ${on ? 'bg-[#F6E596]' : 'bg-[#FAF8F3]'}`}>
+                  <span className={`w-7 h-7 rounded-full shrink-0 flex items-center justify-center text-white text-sm border border-[#1E1E1E] ${on ? 'bg-[#00704A]' : 'bg-[#FAF8F3]'}`}>{on ? '✓' : ''}</span>
+                  <span className="text-[16px] text-[#1E1E1E]">{t}</span>
                 </button>
               );
             })}
           </div>
-          {items.length > 6 && !more && <button onClick={() => setMore(true)} className="w-full mt-3 py-3 text-sm text-[#4e5968]">더 보기 ∨</button>}
-          <p className="text-xs text-[#8b95a1] mt-3">체크한 내용은 이 기기에만 저장돼요.</p>
+          {items.length > 6 && !more && <button onClick={() => setMore(true)} className="w-full mt-3 py-3 text-sm border border-[#1E1E1E] rounded-md bg-[#FAF8F3]">더 보기 →</button>}
+          <p className="text-xs text-[#555555] mt-3">체크한 내용은 이 기기에만 저장돼요.</p>
         </div>
       </section>
 
-      <a href={namingUrl} rel="noopener" className="flex justify-between items-center rounded-2xl bg-primary text-primary-foreground font-semibold px-6 py-5">
+      <a href={namingUrl} rel="noopener" className="flex justify-between items-center rounded-lg border border-[#1E1E1E] bg-[#00704A] text-white font-bold px-6 py-5">
         <span>아기 이름, 아직 고민 중이라면</span>
         <span className="inline-flex items-center gap-1">이름 짓기 <ArrowRight className="w-4 h-4" /></span>
       </a>

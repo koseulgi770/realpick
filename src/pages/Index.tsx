@@ -97,7 +97,7 @@ const Index = () => {
 
           <div className="flex flex-wrap gap-2">
             {[['출생신고','/info/'],['이름 짓기','/column/'],['신생아 준비','/info/'],['검진·접종','/info/'],['산후조리','/info/']].map(([t,u]) => (
-              <a key={t} href={u} className="border border-[#1E1E1E] bg-white rounded-full px-4 py-1 text-sm hover:bg-[#F6E596]">{t}</a>
+              <a key={t} href={u} className="border border-[#1E1E1E] bg-[#FAF8F3] rounded-md px-4 py-1 text-sm hover:bg-[#F6E596]">{t}</a>
             ))}
           </div>
 
@@ -109,7 +109,7 @@ const Index = () => {
               </div>
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
                 {info.map(p => (
-                  <a key={p.slug} href={p.url} className="bg-[#faf8f2] border border-[#1E1E1E] rounded-xl overflow-hidden">
+                  <a key={p.slug} href={p.url} className="bg-[#FAF8F3] border border-[#1E1E1E] rounded-lg overflow-hidden">
                     {p.image ? <img src={p.image} alt="" loading="lazy" className="w-full aspect-[16/10] object-cover border-b border-[#1E1E1E]" /> : <div className="h-16 bg-secondary" />}
                     <p className="px-4 pt-3 font-semibold leading-snug">{p.title}</p>
                     <p className="px-4 pb-4 pt-1 text-xs text-[#00704A]">육아 정보</p>
@@ -123,15 +123,15 @@ const Index = () => {
             <section>
               <div className="flex items-baseline justify-between mb-3">
                 <h2 className="text-lg font-bold">육아 칼럼</h2>
-                <a href="/column/" className="text-sm text-muted-foreground hover:text-primary">더 보기</a>
+                <a href="/column/" className="text-sm">더 보기 →</a>
               </div>
-              <div className="bg-card border rounded-xl divide-y">
+              <div className="bg-[#FAF8F3] border border-[#1E1E1E] rounded-lg divide-y divide-[#1E1E1E]">
                 {columns.map(p => (
-                  <a key={p.slug} href={p.url} className="flex gap-3 items-center p-3 hover:bg-secondary/50">
-                    {p.image ? <img src={p.image} alt="" loading="lazy" className="w-20 h-14 object-cover rounded-lg shrink-0" /> : <div className="w-20 h-14 rounded-lg bg-secondary shrink-0" />}
+                  <a key={p.slug} href={p.url} className="flex gap-3 items-center p-3 hover:bg-[#F6E596]">
+                    {p.image ? <img src={p.image} alt="" loading="lazy" className="w-20 h-14 object-cover rounded-md border border-[#1E1E1E] shrink-0" /> : <div className="w-20 h-14 rounded-lg bg-secondary shrink-0" />}
                     <div>
                       <p className="font-medium">{p.title}</p>
-                      <p className="text-sm text-muted-foreground">{p.summary}</p>
+                      <p className="text-sm text-[#555555]">{p.summary}</p>
                     </div>
                   </a>
                 ))}
@@ -143,11 +143,12 @@ const Index = () => {
         </main>
 
         <footer className="border-t border-[#1E1E1E]">
-          <div className="max-w-6xl mx-auto px-4 py-5 text-sm flex gap-4 justify-center">
+          <div className="max-w-6xl mx-auto px-4 pt-5 pb-2 text-sm flex gap-4 justify-center">
             <a href="/about/">소개</a>
             <a href="/contact/">연락처</a>
             <a href="/privacy/">개인정보처리방침</a>
           </div>
+          <p className="pb-6 text-center text-sm">더리얼픽 © therealpick.com</p>
         </footer>
       </div>
     );

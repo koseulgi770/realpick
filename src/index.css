@@ -60,6 +60,8 @@
   body {
     @apply bg-background text-foreground;
     font-family: Pretendard, 'Noto Sans KR', sans-serif;
+    word-break: keep-all;
+    background: #F3EFE7;
   }
 }
 
