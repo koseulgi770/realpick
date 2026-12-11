@@ -78,16 +78,15 @@ const Index = () => {
     const info = content.posts.filter(p => p.category === 'info').slice(0, 3);
     const columns = content.posts.filter(p => p.category === 'column').slice(0, 3);
     return (
-      <div className="min-h-screen bg-[#f3efe6]">
-        <header className="border-b-[1.5px] border-[#1c1c1c] bg-[#f3efe6]">
-          <div className="max-w-6xl mx-auto px-4 py-4 flex flex-wrap items-center justify-between gap-2">
-            <a href="/" className="font-black text-2xl text-[#1c1c1c]">더리얼픽 <span className="font-normal text-xs">육아정보</span></a>
-            <nav className="flex flex-wrap gap-x-4 gap-y-1 text-sm font-semibold text-[#1c1c1c]">
-              <a href="/" className="border-b-[1.5px] border-[#1c1c1c]">혜택 계산기</a>
-              <a href="/info/" className="hover:text-primary">육아 정보</a>
-              <a href="/column/" className="hover:text-primary">육아 칼럼</a>
-              <a href="/item/" className="hover:text-primary">육아템</a>
-              <a href="/naming/" className="hover:text-primary">이름 짓기</a>
+      <div className="min-h-screen bg-[#F3EFE7]">
+        <header className="border-b border-[#1E1E1E] bg-[#F3EFE7]">
+          <div className="max-w-6xl mx-auto px-5 pt-4 md:py-4 flex flex-wrap items-center justify-between gap-y-0 gap-x-7">
+            <a href="/" className="font-black text-[28px] md:text-[26px] text-[#1E1E1E]">더리얼픽<span className="font-normal text-xs ml-1.5">육아정보</span></a>
+            <span className="md:order-3 text-xl tracking-[10px]">⌕ ☰</span>
+            <nav className="order-3 md:order-2 w-[calc(100%+40px)] md:w-auto -mx-5 md:mx-0 mt-3 md:mt-0 px-5 md:px-0 py-3 md:py-0 border-t md:border-t-0 border-[#1E1E1E] flex overflow-x-auto whitespace-nowrap text-[15px] [scrollbar-width:none]">
+              {[['/','혜택 계산기'],['/info/','육아 정보'],['/column/','육아 칼럼'],['/item/','육아템'],['/naming/','이름 짓기']].map(([h,t],k) => (
+                <a key={h} href={h} className={k === 0 ? 'font-extrabold underline underline-offset-[6px] decoration-2' : ''}>{k > 0 && <span className="mx-2.5 font-bold no-underline">·</span>}{t}</a>
+              ))}
             </nav>
           </div>
         </header>
@@ -98,7 +97,7 @@ const Index = () => {
 
           <div className="flex flex-wrap gap-2">
             {[['출생신고','/info/'],['이름 짓기','/column/'],['신생아 준비','/info/'],['검진·접종','/info/'],['산후조리','/info/']].map(([t,u]) => (
-              <a key={t} href={u} className="border border-[#1c1c1c] bg-white rounded-full px-4 py-1 text-sm hover:bg-[#f4e294]">{t}</a>
+              <a key={t} href={u} className="border border-[#1E1E1E] bg-white rounded-full px-4 py-1 text-sm hover:bg-[#F6E596]">{t}</a>
             ))}
           </div>
 
@@ -110,10 +109,10 @@ const Index = () => {
               </div>
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
                 {info.map(p => (
-                  <a key={p.slug} href={p.url} className="bg-[#faf8f2] border-[1.5px] border-[#1c1c1c] rounded-xl overflow-hidden">
-                    {p.image ? <img src={p.image} alt="" loading="lazy" className="w-full aspect-[16/10] object-cover border-b-[1.5px] border-[#1c1c1c]" /> : <div className="h-16 bg-secondary" />}
+                  <a key={p.slug} href={p.url} className="bg-[#faf8f2] border border-[#1E1E1E] rounded-xl overflow-hidden">
+                    {p.image ? <img src={p.image} alt="" loading="lazy" className="w-full aspect-[16/10] object-cover border-b border-[#1E1E1E]" /> : <div className="h-16 bg-secondary" />}
                     <p className="px-4 pt-3 font-semibold leading-snug">{p.title}</p>
-                    <p className="px-4 pb-4 pt-1 text-xs text-[#0f6b45]">육아 정보</p>
+                    <p className="px-4 pb-4 pt-1 text-xs text-[#00704A]">육아 정보</p>
                   </a>
                 ))}
               </div>
@@ -143,7 +142,7 @@ const Index = () => {
           <HomeExtras namingUrl={content.site.agilabUrl || '/column/naming-5-checks/'} />
         </main>
 
-        <footer className="border-t-[1.5px] border-[#1c1c1c]">
+        <footer className="border-t border-[#1E1E1E]">
           <div className="max-w-6xl mx-auto px-4 py-5 text-sm flex gap-4 justify-center">
             <a href="/about/">소개</a>
             <a href="/contact/">연락처</a>

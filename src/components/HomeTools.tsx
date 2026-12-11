@@ -8,9 +8,9 @@ const today = () => { const t = new Date(); t.setHours(0, 0, 0, 0); return t; };
 
 type Slide = { id: string; bg: string; dark?: boolean; img: string; tag: string; tab: string; title: string; sub: string; cta: string };
 const slides: Slide[] = [
-  { id: 'benefit', bg: 'linear-gradient(#0f6b45 62%,#d2602f 62%)', dark: true, img: 'slide-blocks', tag: '임신부터 출산까지', tab: '혜택 계산기', title: '임신·출산 혜택 계산기', sub: '7가지 질문, 약 2분이면 우리 집이 받을 수 있는 혜택이 나와요', cta: '내 혜택 계산하기' },
-  { id: 'due', bg: '#a9c4d6', img: 'slide-due', tag: '일정', tab: '출산 예정일', title: '출산 예정일 계산기', sub: '마지막 생리일만 넣으면 예정일과 임신 주수까지', cta: '확인하기' },
-  { id: 'age', bg: '#f4e294', img: 'slide-age', tag: '성장', tab: '아기 월령', title: '우리 아기 월령 계산기', sub: '몇 개월 며칠인지, 100일·첫돌 날짜까지', cta: '계산하기' },
+  { id: 'benefit', bg: 'linear-gradient(#00704A 62%,#D15B2E 62%)', dark: true, img: 'slide-blocks', tag: '임신부터 출산까지', tab: '혜택 계산기', title: '임신·출산\n혜택 계산기', sub: '7가지 질문, 약 2분이면\n우리 집 혜택이 나와요', cta: '내 혜택 계산하기' },
+  { id: 'due', bg: '#A9C2D1', img: 'slide-due', tag: '일정', tab: '출산 예정일', title: '출산 예정일 계산기', sub: '마지막 생리일만 넣으면 예정일과 임신 주수까지', cta: '확인하기' },
+  { id: 'age', bg: '#F6E596', img: 'slide-age', tag: '성장', tab: '아기 월령', title: '우리 아기 월령 계산기', sub: '몇 개월 며칠인지, 100일·첫돌 날짜까지', cta: '계산하기' },
   { id: 'gender', bg: '#f2b394', img: 'slide-gender', tag: '재미', tab: '아들·딸 예측', title: '재미로 보는 아들·딸 예측', sub: '엄마 나이와 임신한 달로 가볍게 보는 옛 속설', cta: '예측하기' },
   { id: 'naming', bg: '#cfe3d6', img: 'slide-naming', tag: '작명', tab: '이름 짓기', title: '아기 이름 짓기', sub: '뜻·발음·한자까지 꼭 보는 5가지', cta: '보러가기' },
 ];
@@ -33,26 +33,26 @@ function Carousel({ l }: { l: Links }) {
     return () => el.removeEventListener('scroll', on);
   }, []);
   return (
-    <div className="border-[1.5px] border-[#1c1c1c] rounded-xl overflow-hidden bg-[#f3efe6]">
+    <div className="border border-[#1E1E1E] rounded-xl overflow-hidden bg-[#F3EFE7]">
       <div className="relative">
         <div ref={ref} className="flex overflow-x-auto snap-x snap-mandatory [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
           {slides.map(s => (
-            <div key={s.id} style={{ background: s.bg }} className="snap-start shrink-0 w-[88%] md:w-[86%] relative overflow-hidden border-r-[1.5px] border-[#1c1c1c] min-h-[230px] md:min-h-[300px] px-6 md:px-12 py-7 md:py-12">
-              <img src={`/images/ui/${s.img}.jpg`} alt="" className={`absolute right-2 bottom-0 w-[44%] md:w-[38%] ${s.dark ? '' : 'mix-blend-multiply'}`} loading="lazy" />
+            <div key={s.id} style={{ background: s.bg }} className="snap-start shrink-0 w-[88%] md:w-[86%] relative overflow-hidden border-r border-[#1E1E1E] min-h-[220px] md:min-h-[300px] px-5 md:px-12 py-7 md:py-12">
+              <img src={`/images/ui/${s.img}.jpg`} alt="" className={`absolute right-0 bottom-0 w-[40%] md:w-[38%] ${s.dark ? '' : 'mix-blend-multiply'}`} />
               <div className="relative w-[62%] md:w-[58%]">
-                <span className="inline-block bg-white border border-[#1c1c1c] rounded-full px-3 py-0.5 text-xs font-bold text-[#1c1c1c]">{s.tag}</span>
-                <h2 className={`mt-3 text-[22px] md:text-[30px] leading-tight font-black ${s.dark ? 'text-white' : 'text-[#1c1c1c]'}`}>{s.title}</h2>
-                <p className={`mt-2 text-[13px] md:text-[15px] ${s.dark ? 'text-white/90' : 'text-[#333]'}`}>{s.sub}</p>
-                <button onClick={() => open(s.id, l)} className="mt-5 bg-[#f4e294] border-[1.5px] border-[#1c1c1c] text-[#1c1c1c] rounded-md px-4 py-2 text-sm md:text-base font-extrabold">{s.cta} →</button>
+                <span className="inline-block bg-white border border-[#1E1E1E] rounded-full px-3 py-0.5 text-xs font-bold text-[#1E1E1E]">{s.tag}</span>
+                <h2 className={`mt-3 text-[22px] md:text-[30px] leading-tight font-black whitespace-pre-line ${s.dark ? 'text-white' : 'text-[#1E1E1E]'}`}>{s.title}</h2>
+                <p className={`mt-2 text-[13px] md:text-[15px] whitespace-pre-line ${s.dark ? 'text-white/90' : 'text-[#333]'}`}>{s.sub}</p>
+                <button onClick={() => open(s.id, l)} className="mt-5 bg-[#F6E596] border border-[#1E1E1E] text-[#1E1E1E] rounded-md px-4 py-2 text-sm md:text-base font-extrabold">{s.cta} →</button>
               </div>
             </div>
           ))}
         </div>
-        <button aria-label="이전" onClick={() => to(i - 1)} className="hidden md:flex absolute left-2 top-1/2 -translate-y-1/2 w-8 h-8 items-center justify-center bg-white border border-[#1c1c1c] rounded"><ChevronLeft size={18} /></button>
-        <button aria-label="다음" onClick={() => to(i + 1)} className="hidden md:flex absolute right-[15%] top-1/2 -translate-y-1/2 w-8 h-8 items-center justify-center bg-white border border-[#1c1c1c] rounded"><ChevronRight size={18} /></button>
+        <button aria-label="이전" onClick={() => to(i - 1)} className="hidden md:flex absolute left-2 top-1/2 -translate-y-1/2 w-8 h-8 items-center justify-center bg-white border border-[#1E1E1E] rounded"><ChevronLeft size={18} /></button>
+        <button aria-label="다음" onClick={() => to(i + 1)} className="hidden md:flex absolute right-[15%] top-1/2 -translate-y-1/2 w-8 h-8 items-center justify-center bg-white border border-[#1E1E1E] rounded"><ChevronRight size={18} /></button>
       </div>
-      <div className="grid grid-cols-5 border-t-[1.5px] border-[#1c1c1c] text-[11px] md:text-sm">
-        {slides.map((s, k) => <button key={s.id} onClick={() => to(k)} className={`py-2.5 ${k ? 'border-l-[1.5px] border-[#1c1c1c]' : ''} ${k === i ? 'bg-[#f4e294] font-extrabold' : 'bg-white'}`}><span className="hidden md:inline">0{k + 1} </span>{s.tab}</button>)}
+      <div className="grid grid-cols-5 border-t border-[#1E1E1E] text-[11px] md:text-sm">
+        {slides.map((s, k) => <button key={s.id} onClick={() => to(k)} className={`py-2.5 ${k ? 'border-l border-[#1E1E1E]' : ''} ${k === i ? 'bg-[#F6E596] font-extrabold' : 'bg-white'}`}><span className="hidden md:inline">0{k + 1} </span>{s.tab}</button>)}
       </div>
     </div>
   );
@@ -140,20 +140,20 @@ export default function HomeTools(l: Links) {
       <Carousel l={l} />
       <section>
         <h2 className="text-lg font-extrabold mb-3">도구 모음</h2>
-        <div className="grid grid-cols-3 md:grid-cols-6 border-[1.5px] border-[#1c1c1c] rounded-xl overflow-hidden">
+        <div className="grid grid-cols-3 md:grid-cols-6 border border-[#1E1E1E] rounded-xl overflow-hidden">
           {tools.map(([t, id], k) => (
-            <button key={id} onClick={() => open(id, l)} style={{ background: ['#a9c4d6', '#f4e294', '#f3efe6', '#a9c4d6', '#f4e294', '#d2602f'][k] }} className={`flex flex-col items-center justify-center gap-2 py-5 border-[#1c1c1c] ${k % 3 ? 'border-l-[1.5px]' : ''} ${k > 2 ? 'border-t-[1.5px] md:border-t-0' : ''} md:border-l-[1.5px] md:first:border-l-0`}>
-              <img src={`/images/ui/icon-${id}.jpg`} alt="" className="w-14 h-14 object-cover mix-blend-multiply rounded" loading="lazy" />
-              <span className={`text-[13px] font-bold ${id === 'naming' ? 'text-[#f4e294]' : 'text-[#1c1c1c]'}`}>{t}</span>
+            <button key={id} onClick={() => open(id, l)} style={{ background: ['#A9C2D1', '#F6E596', '#F3EFE7', '#A9C2D1', '#F6E596', '#D15B2E'][k] }} className={`flex flex-col items-center justify-center gap-1.5 py-3 md:py-5 border-[#1E1E1E] ${k % 3 ? 'border-l' : ''} ${k > 2 ? 'border-t md:border-t-0' : ''} md:border-l md:first:border-l-0`}>
+              <img src={`/images/ui/icon-${id}.jpg`} alt="" className="w-11 h-11 md:w-14 md:h-14 object-cover mix-blend-multiply rounded" />
+              <span className={`text-[13px] font-bold ${id === 'naming' ? 'text-[#F6E596]' : 'text-[#1E1E1E]'}`}>{t}</span>
             </button>
           ))}
         </div>
       </section>
-      <a href={l.mapUrl || l.namingUrl} className="flex items-center gap-3 rounded-xl bg-[#a9c4d6] border-[1.5px] border-[#1c1c1c] p-5 md:px-10 md:py-8">
+      <a href={l.mapUrl || l.namingUrl} className="flex items-center gap-3 rounded-xl bg-[#A9C2D1] border border-[#1E1E1E] p-5 md:px-10 md:py-8">
         <span className="flex-1">
-          <span className="inline-block bg-white border border-[#1c1c1c] rounded-full px-3 py-0.5 text-xs font-bold">아기연구소 연동</span>
-          <span className="block mt-2 text-[20px] md:text-[28px] font-black text-[#1c1c1c]">우리 아기, 누구 닮았을까?</span>
-          <span className="inline-block mt-3 bg-[#d2602f] text-white border-[1.5px] border-[#1c1c1c] rounded-md px-4 py-2 text-sm font-bold">관계지도 만들기 →</span>
+          <span className="inline-block bg-white border border-[#1E1E1E] rounded-full px-3 py-0.5 text-xs font-bold">아기연구소 연동</span>
+          <span className="block mt-2 text-[20px] md:text-[28px] font-black text-[#1E1E1E]">우리 아기, 누구 닮았을까?</span>
+          <span className="inline-block mt-3 bg-[#D15B2E] text-white border border-[#1E1E1E] rounded-md px-4 py-2 text-sm font-bold">관계지도 만들기 →</span>
         </span>
         <img src="/images/ui/map.jpg" alt="" className="w-[110px] md:w-[220px]" loading="lazy" />
       </a>
