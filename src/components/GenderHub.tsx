@@ -207,14 +207,29 @@ const GenderHub = () => {
   };
   const Panel = [Chinese, Quiz, Dream, Nub][tab];
   const pick = (v: string, set: (s: string) => void) => (
-    <div className="grid grid-cols-2 gap-1.5 mt-2">
-      {['아들', '딸'].map(x => <button key={x} className={`relative ${opt(v === x)}`} onClick={() => set(x)}>{x}
-        {v === x && <span className="rp-stamp absolute -top-2 -right-1 rotate-[-12deg] rounded-full border-2 border-[#D15B2E] bg-[#FAF8F3] px-1.5 text-[10px] font-extrabold text-[#D15B2E]">PICK</span>}</button>)}
+    <div className="rp-bet-btns">
+      {['아들', '딸'].map(x => <button key={x} type="button" className={`rp-keycap ${x === '아들' ? 'rp-boy' : 'rp-girl'} ${v === x ? 'is-selected' : ''}`} onClick={() => set(x)}>
+        <span>{x}</span>{v === x && <span className="rp-pick-stamp rp-stamp">PICK</span>}</button>)}
     </div>
   );
   return (
     <div className="space-y-4">
-      <style>{`@keyframes rpStamp{0%{transform:scale(2.2) rotate(-12deg);opacity:0}60%{transform:scale(.9) rotate(-12deg);opacity:1}100%{transform:scale(1) rotate(-12deg)}}.rp-stamp{animation:rpStamp .35s ease-out}`}</style>
+      <style>{`@keyframes rpStamp{0%{transform:scale(2.2) rotate(-8deg);opacity:0}60%{transform:scale(.9) rotate(-8deg);opacity:1}100%{transform:scale(1) rotate(-8deg)}}.rp-stamp{animation:rpStamp .35s ease-out}
+.rp-bet-board{display:flex;flex-direction:column;margin-top:16px}
+.rp-bet-box{background:#FAF8F3;border:1.5px solid #1E1E1E;border-radius:14px;padding:16px 14px;min-width:0}
+.rp-bet-who{font-size:14px;font-weight:700;text-align:center;margin-bottom:12px}
+.rp-vs-divider{display:flex;justify-content:center;align-items:center;height:16px;position:relative;z-index:2}
+.rp-vs-badge{background:#1E1E1E;color:#FAF8F3;font-size:12px;font-weight:800;letter-spacing:.06em;padding:4px 12px;border-radius:999px;border:2px solid #FAF8F3}
+.rp-bet-btns{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.rp-keycap{position:relative;min-height:50px;border:1.5px solid #1E1E1E;border-bottom:5px solid #1E1E1E;border-radius:12px;font-size:15px;font-weight:700;color:#1E1E1E;cursor:pointer;transition:transform .08s ease,border-bottom-width .08s ease,background-color .15s ease;box-shadow:none;word-break:keep-all}
+.rp-keycap.rp-boy{background:#EDF4F8}.rp-keycap.rp-girl{background:#FDF0EB}
+.rp-keycap:active{transform:translateY(2px);border-bottom-width:3px}
+.rp-keycap.is-selected{transform:translateY(2px);border-bottom-width:2px}
+.rp-keycap.rp-boy.is-selected{background:#A9C2D1;color:#1E1E1E}
+.rp-keycap.rp-girl.is-selected{background:#D15B2E;color:#FAF8F3}
+.rp-pick-stamp{position:absolute;top:-10px;right:8px;background:#FAF8F3;color:#D15B2E;border:1.5px solid #D15B2E;border-radius:999px;font-size:11px;font-weight:800;padding:1px 8px;transform:rotate(-8deg)}
+.rp-cta{border:1.5px solid #1E1E1E;border-bottom:4px solid #1E1E1E;border-radius:12px;padding:12px;font-weight:800;transition:transform .08s ease,border-bottom-width .08s ease}
+.rp-cta:active:not(:disabled){transform:translateY(2px);border-bottom-width:2px}`}</style>
       <div className={`grid grid-cols-2 md:grid-cols-4 border border-[#1E1E1E] rounded-lg overflow-hidden bg-[#FAF8F3]`}>
         {TABS.map((t, i) => (
           <button key={t} onClick={() => setTab(i)} className={`py-3 px-1.5 text-[13px] border-[#1E1E1E] ${i % 2 === 0 ? 'border-r' : 'md:border-r'} ${i < 2 ? 'border-b md:border-b-0' : ''} ${i === 3 ? 'md:border-r-0' : ''} ${tab === i ? 'bg-[#F6E596] font-extrabold' : 'font-bold'}`}>{t}</button>
@@ -229,9 +244,10 @@ const GenderHub = () => {
       <section className={`${box} p-5`}>
         <span className="inline-block bg-[#F6E596] border border-[#1E1E1E] rounded-full px-2.5 py-0.5 text-xs font-extrabold">우리 집 성별 내기</span>
         <h3 className="mt-2 font-extrabold text-[17px]">엄마·아빠 예상 남기고 카톡으로 보내 두기</h3>
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 mt-3">
-          <div className="min-w-0 border border-[#1E1E1E] rounded-md p-3 bg-white text-center"><div className="text-[13px] font-bold">엄마의 직감</div>{pick(mom, setMom)}</div>
-          <div className="min-w-0 border border-[#1E1E1E] rounded-md p-3 bg-white text-center"><div className="text-[13px] font-bold">아빠의 직감</div>{pick(dad, setDad)}</div>
+        <div className="rp-bet-board">
+          <div className="rp-bet-box"><div className="rp-bet-who">엄마의 직감</div>{pick(mom, setMom)}</div>
+          <div className="rp-vs-divider" aria-hidden="true"><span className="rp-vs-badge">VS</span></div>
+          <div className="rp-bet-box"><div className="rp-bet-who">아빠의 직감</div>{pick(dad, setDad)}</div>
         </div>
         {mom && dad && <p className="mt-3 text-center text-sm font-bold">{mom === dad ? `엄마·아빠 둘 다 ${mom}! 결과 나오면 다시 확인해 봐요.` : `엄마는 ${mom}, 아빠는 ${dad}. 누가 맞을지 남겨 두세요!`}</p>}
         <div className="flex flex-wrap items-center gap-2 mt-3">
@@ -242,8 +258,8 @@ const GenderHub = () => {
           <span className="text-xs text-[#666]">주 차 기록 (비워 두면 날짜만 표시돼요)</span>
         </div>
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 mt-3">
-          <button onClick={saveCard} disabled={!mom || !dad} className="bg-[#D15B2E] text-white border border-[#1E1E1E] rounded-md py-3 font-extrabold disabled:opacity-50">도장 티켓 이미지 저장 (PNG)</button>
-          <button onClick={share} disabled={!mom || !dad} className="bg-[#F6E596] border border-[#1E1E1E] rounded-md py-3 font-extrabold disabled:opacity-50">카톡으로 링크 공유</button>
+          <button onClick={saveCard} disabled={!mom || !dad} className="rp-cta bg-[#D15B2E] text-white disabled:opacity-50">도장 티켓 이미지 저장 (PNG)</button>
+          <button onClick={share} disabled={!mom || !dad} className="rp-cta bg-[#F6E596] disabled:opacity-50">카톡으로 링크 공유</button>
         </div>
         {card && (
           <div className="fixed inset-0 z-50 bg-black/70 flex items-center justify-center p-4" onClick={() => setCard(null)}>
