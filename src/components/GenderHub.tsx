@@ -1,0 +1,170 @@
+import { useState } from 'react';
+
+const box = 'bg-[#FAF8F3] border border-[#1E1E1E] rounded-lg';
+const res = 'mt-4 p-4 bg-[#A9C2D1] border border-[#1E1E1E] rounded-lg text-center';
+const opt = (on: boolean) => `p-2.5 border border-[#1E1E1E] rounded-md text-[13px] font-semibold ${on ? 'bg-[#F6E596] font-extrabold' : 'bg-white'}`;
+const TABS = ['01 중국식 달력', '02 속설 5문답', '03 태몽 해몽', '04 각도법 측정기'];
+
+const QUIZ: [string, string, string][] = [
+  ['요즘 더 당기는 음식은?', '고기·짠맛·매운맛', '과일·신맛·단 음식'],
+  ['배 모양이나 느낌은?', '앞으로 뾰족하게 나온 편', '옆으로 둥글게 퍼진 편'],
+  ['최근 피부 상태는?', '오히려 맑아진 편', '트러블이 늘어난 편'],
+  ['태아 심박수(기억난다면)?', '140bpm 미만 쪽', '140bpm 이상 쪽'],
+  ['입덧 정도는?', '비교적 무난한 편', '초기부터 꽤 심한 편'],
+];
+
+const DREAMS: [string, string][] = [
+  ['호랑이·사자', '옛날부터 아들 태몽으로 많이 꼽혀요. 요즘은 씩씩한 딸 태몽으로도 자주 이야기해요.'],
+  ['복숭아·딸기', '탐스러운 과일은 딸 태몽으로 자주 풀이돼요.'],
+  ['용·큰 뱀', '큰 인물이 될 아기 태몽으로 유명해요. 성별과 상관없는 길몽으로 보기도 해요.'],
+  ['꽃·나비', '곱고 섬세한 기운이라 딸 태몽으로 많이 풀이돼요.'],
+  ['금반지·보석', '금붙이는 아들, 반짝이는 보석·귀걸이는 딸이라는 속설이 있어요.'],
+  ['거북이·잉어', '건강하고 오래 사는 기운이라 듬직한 아들 태몽으로 자주 이야기돼요.'],
+  ['고추·무', '전통 속설에서 대표적인 아들 태몽이에요.'],
+  ['달·별·무지개', '맑고 밝은 기운이라 딸 태몽으로 많이 풀이돼요.'],
+];
+
+const Chinese = () => {
+  const [age, setAge] = useState(30);
+  const [mon, setMon] = useState(1);
+  const [done, setDone] = useState(false);
+  const sum = age + mon, boy = sum % 2 === 1;
+  return (
+    <>
+      <label className="block text-[13px] font-bold mt-2 mb-1.5">엄마 한국 나이: {age}세</label>
+      <input type="range" min={18} max={45} value={age} onChange={e => { setAge(+e.target.value); setDone(false); }} className="w-full accent-[#D15B2E]" />
+      <label className="block text-[13px] font-bold mt-3 mb-1.5">임신한 달 (음력 기준)</label>
+      <select value={mon} onChange={e => { setMon(+e.target.value); setDone(false); }} className="w-full p-2.5 border border-[#1E1E1E] rounded-md bg-white">
+        {Array.from({ length: 12 }, (_, i) => <option key={i} value={i + 1}>{i + 1}월</option>)}
+      </select>
+      <button onClick={() => setDone(true)} className="w-full mt-4 p-3 bg-[#D15B2E] text-white border border-[#1E1E1E] rounded-md font-extrabold">결과 보기 →</button>
+      {done && <div className={res}><b className="block text-xl">속설로는 {boy ? '아들' : '딸'} 기운이에요</b><span className="text-[13px]">나이 {age} + 임신한 달 {mon} = {sum} ({boy ? '홀수 → 아들' : '짝수 → 딸'})</span></div>}
+    </>
+  );
+};
+
+const Quiz = () => {
+  const [ans, setAns] = useState<Record<number, 'b' | 'g'>>({});
+  const v = Object.values(ans), n = v.length, g = v.filter(x => x === 'g').length;
+  const gp = n ? Math.round(g / n * 100) : 0;
+  return (
+    <>
+      {QUIZ.map(([q, b, gl], i) => (
+        <div key={q} className={`py-3 ${i ? 'border-t border-[#D8D1C5]' : ''}`}>
+          <div className="text-sm font-bold mb-2">{i + 1}. {q}</div>
+          <div className="grid grid-cols-2 gap-2">
+            <button className={opt(ans[i] === 'b')} onClick={() => setAns({ ...ans, [i]: 'b' })}>{b}</button>
+            <button className={opt(ans[i] === 'g')} onClick={() => setAns({ ...ans, [i]: 'g' })}>{gl}</button>
+          </div>
+        </div>
+      ))}
+      <div className={res}>
+        {n ? <><b className="block text-xl">딸 기운 {gp}% · 아들 기운 {100 - gp}%</b><span className="text-[13px]">{n}/5개 선택 · 속설 기준 재미 비율이에요</span></>
+          : <><b className="block text-lg">위 5가지를 눌러 보세요</b><span className="text-[13px]">고를 때마다 비율이 바로 바뀌어요</span></>}
+      </div>
+    </>
+  );
+};
+
+const Dream = () => {
+  const [k, setK] = useState(-1);
+  return (
+    <>
+      <div className="grid grid-cols-2 md:grid-cols-4 gap-2">
+        {DREAMS.map(([t], i) => <button key={t} className={opt(k === i)} onClick={() => setK(i)}>{t}</button>)}
+      </div>
+      <div className={res}>
+        {k < 0 ? <><b className="block text-lg">태몽 키워드를 골라 보세요</b><span className="text-[13px]">옛 속설 풀이를 보여 드려요</span></>
+          : <><b className="block text-xl">{DREAMS[k][0]} 태몽</b><span className="text-[13px]">{DREAMS[k][1]}</span></>}
+      </div>
+    </>
+  );
+};
+
+const Nub = () => {
+  const [src, setSrc] = useState('');
+  const [sp, setSp] = useState(0);
+  const [nb, setNb] = useState(-32);
+  const diff = Math.abs(sp - nb);
+  const line = 'absolute left-[22%] bottom-[42%] w-[56%] h-[3px] origin-left pointer-events-none';
+  return (
+    <>
+      <input type="file" accept="image/*" className="text-sm" onChange={e => { const f = e.target.files?.[0]; if (f) { if (src) URL.revokeObjectURL(src); setSrc(URL.createObjectURL(f)); } }} />
+      <div className="relative w-full h-[250px] mt-2.5 bg-[#1E1E1E] border border-[#1E1E1E] rounded-md overflow-hidden flex items-center justify-center text-[#ddd] text-sm text-center px-4">
+        {src ? <img src={src} alt="초음파 미리보기" className="w-full h-full object-contain" /> : <span>11~14주 초음파 옆모습 사진을 골라 주세요</span>}
+        <div className={`${line} bg-[#6EE7B7]`} style={{ transform: `rotate(${sp}deg)` }} />
+        <div className={`${line} bg-[#F6E596]`} style={{ transform: `rotate(${nb}deg)` }} />
+      </div>
+      <label className="block text-[13px] font-bold mt-3 mb-1.5">초록선(아기 척추 기준선): {sp}°</label>
+      <input type="range" min={-45} max={45} value={sp} onChange={e => setSp(+e.target.value)} className="w-full accent-[#00704A]" />
+      <label className="block text-[13px] font-bold mt-3 mb-1.5">노란선(결절 방향): {nb}°</label>
+      <input type="range" min={-65} max={25} value={nb} onChange={e => setNb(+e.target.value)} className="w-full accent-[#D15B2E]" />
+      <p className="mt-2 text-[13px] font-bold text-[#00704A]">
+        두 선의 각도 차이 {diff}° → {diff >= 30 ? "30° 이상 위로 향하면 '아들 각도'로 보는 편이에요." : "척추와 거의 나란하면(30° 미만) '딸 각도'로 보는 편이에요."}
+      </p>
+      <p className="mt-1 text-xs text-[#555]">사진은 이 기기 안에서만 보여요. 서버로 보내거나 저장하지 않아요.</p>
+    </>
+  );
+};
+
+const SUBS = [
+  ['중국식 성별 달력', '엄마 한국 나이와 임신한 달을 더해 홀수면 아들, 짝수면 딸로 보는 속설이에요.'],
+  ['입덧·배 모양 속설 5문답', '요즘 느끼는 증상을 고르면 속설 기준 비율로 보여 드려요.'],
+  ['태몽 키워드 해몽', '꿈에서 가장 기억에 남는 대상을 골라 보세요.'],
+  ['12~13주 각도법 셀프 측정기', '초음파 사진 위에 척추선과 결절선을 직접 맞춰 보는 도구예요.'],
+];
+
+const GenderHub = () => {
+  const [tab, setTab] = useState(0);
+  const [mom, setMom] = useState('');
+  const [dad, setDad] = useState('');
+  const Panel = [Chinese, Quiz, Dream, Nub][tab];
+  const pick = (v: string, set: (s: string) => void) => (
+    <div className="grid grid-cols-2 gap-1.5 mt-2">
+      {['아들', '딸'].map(x => <button key={x} className={opt(v === x)} onClick={() => set(x)}>{x}</button>)}
+    </div>
+  );
+  return (
+    <div className="space-y-4">
+      <div className={`grid grid-cols-2 md:grid-cols-4 border border-[#1E1E1E] rounded-lg overflow-hidden bg-[#FAF8F3]`}>
+        {TABS.map((t, i) => (
+          <button key={t} onClick={() => setTab(i)} className={`py-3 px-1.5 text-[13px] border-[#1E1E1E] ${i % 2 === 0 ? 'border-r' : 'md:border-r'} ${i < 2 ? 'border-b md:border-b-0' : ''} ${i === 3 ? 'md:border-r-0' : ''} ${tab === i ? 'bg-[#F6E596] font-extrabold' : 'font-bold'}`}>{t}</button>
+        ))}
+      </div>
+      <section className={`${box} p-5`}>
+        <h2 className="text-lg font-extrabold">{SUBS[tab][0]}</h2>
+        <p className="text-[13px] text-[#555] mt-1 mb-3">{SUBS[tab][1]}</p>
+        <Panel />
+      </section>
+
+      <section className={`${box} p-5`}>
+        <span className="inline-block bg-[#F6E596] border border-[#1E1E1E] rounded-full px-2.5 py-0.5 text-xs font-extrabold">우리 집 성별 내기</span>
+        <h3 className="mt-2 font-extrabold text-[17px]">엄마·아빠 예상 남기고 화면 캡처해 두기</h3>
+        <div className="grid grid-cols-2 gap-2.5 mt-3">
+          <div className="border border-[#1E1E1E] rounded-md p-3 bg-white text-center"><div className="text-[13px] font-bold">엄마의 직감</div>{pick(mom, setMom)}</div>
+          <div className="border border-[#1E1E1E] rounded-md p-3 bg-white text-center"><div className="text-[13px] font-bold">아빠의 직감</div>{pick(dad, setDad)}</div>
+        </div>
+        {mom && dad && <p className="mt-3 text-center text-sm font-bold">{mom === dad ? `엄마·아빠 둘 다 ${mom}! 결과 나오면 다시 확인해 봐요.` : `엄마는 ${mom}, 아빠는 ${dad}. 누가 맞을지 캡처해 두세요!`}</p>}
+      </section>
+
+      <section className="bg-[#A9C2D1] border border-[#1E1E1E] rounded-lg p-5 flex flex-wrap items-center justify-between gap-3.5">
+        <div>
+          <span className="inline-block bg-[#F6E596] border border-[#1E1E1E] rounded-full px-2.5 py-0.5 text-xs font-extrabold">아기연구소</span>
+          <h3 className="mt-1.5 font-extrabold text-lg">아들이든 딸이든, 우리 아기 누구 닮았을까?</h3>
+          <p className="text-[13px] mt-1">엄마·아빠 정보로 우리 가족 관계와 아기 이름을 무료로 살펴보세요.</p>
+        </div>
+        <a href="https://agi-lab.agi-lab-server.workers.dev/?ref=therealpick" target="_blank" rel="noopener" className="bg-[#D15B2E] text-white border border-[#1E1E1E] rounded-md px-4 py-2.5 font-extrabold text-sm">무료로 보기 →</a>
+      </section>
+
+      <section className={`${box} p-5 text-[14px] leading-7 text-[#333]`}>
+        <h3 className="font-extrabold text-base text-[#1E1E1E] mb-2">성별 속설과 각도법, 실제로 얼마나 맞을까?</h3>
+        <p>중국식 성별 달력은 엄마 나이와 임신한 달을 더해 아들·딸을 점치는 오래된 이야기예요. 나라마다 표가 조금씩 다르고, 한국 나이와 음력 달을 쓰는지에 따라서도 결과가 바뀌어요. 과학적으로 맞는다는 근거는 확인되지 않았어요.</p>
+        <p className="mt-2">입덧 세기, 당기는 음식, 배 모양, 피부 변화 같은 속설도 마찬가지예요. 이런 변화는 임신 중 호르몬, 엄마의 체형, 첫째인지 둘째인지, 아기 위치 등 여러 이유로 생겨서 성별과 바로 연결하기 어려워요. 태아 심박수가 140회보다 빠르면 딸이라는 이야기도 널리 퍼져 있지만, 심박수는 주수와 측정 시점에 따라 계속 바뀌어요.</p>
+        <p className="mt-2">태몽은 아기를 기다리는 가족의 마음이 담긴 문화예요. 같은 꿈도 집안과 지역마다 풀이가 다르니 정답을 찾기보다 이야기 나누는 재미로 즐겨 주세요.</p>
+        <p className="mt-2">각도법(넙 이론)은 11~14주 초음파 옆모습에서 생식기 결절이 척추와 이루는 각도를 보는 방법이에요. 아기 자세, 사진 각도, 화질에 따라 선을 긋는 위치가 달라지기 쉬워서 같은 사진도 사람마다 다르게 볼 수 있어요. 정확한 성별은 병원 진료에서 확인하는 것이 가장 확실해요.</p>
+        <p className="mt-3 text-xs text-[#666]">※ 이 페이지의 모든 테스트와 측정기는 재미와 참고용이며, 의학적 진단이 아니에요.</p>
+      </section>
+    </div>
+  );
+};
+export default GenderHub;

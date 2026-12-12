@@ -1,7 +1,8 @@
 import { useParams } from 'react-router-dom';
-import { DueDate, BabyAge, GenderFun } from '@/components/HomeTools';
+import { DueDate, BabyAge } from '@/components/HomeTools';
 import HomeExtras from '@/components/HomeExtras';
 import NameCheck from '@/components/NameCheck';
+import GenderHub from '@/components/GenderHub';
 import tools from '@/content/tools.json';
 import content from '@/content/posts.json';
 
@@ -22,7 +23,7 @@ const ToolPage = () => {
   const { id = '' } = useParams();
   const all = tools as Record<string, Info>;
   const info = all[id] || all['baby-age'];
-  const Tool = id === 'due-date' ? DueDate : id === 'gender' ? GenderFun : id === 'benefit' ? Benefit : id === 'naming' ? NameCheck : id === 'month' ? Month : BabyAge;
+  const Tool = id === 'due-date' ? DueDate : id === 'gender' ? GenderHub : id === 'benefit' ? Benefit : id === 'naming' ? NameCheck : id === 'month' ? Month : BabyAge;
   const related = info.related.map(s => content.posts.find(p => p.slug === s)).filter(Boolean) as typeof content.posts;
   return (
     <div className="min-h-screen bg-[#F3EFE7] text-[#1E1E1E] [word-break:keep-all]">
@@ -34,7 +35,8 @@ const ToolPage = () => {
           </nav>
         </div>
       </header>
-      <main className={`${id === 'month' ? 'max-w-4xl' : 'max-w-xl'} mx-auto px-4 py-6 space-y-6`}>
+      <main className={`${id === 'month' ? 'max-w-4xl' : id === 'gender' ? 'max-w-3xl' : 'max-w-xl'} mx-auto px-4 py-6 space-y-6`}>
+        <a href="/" className="inline-block text-sm font-bold">← 더리얼픽</a>
         <div>
           <h1 className="text-2xl md:text-3xl font-bold">{info.title}</h1>
           <p className="mt-2 text-[15px] text-[#333]">{info.desc}</p>
