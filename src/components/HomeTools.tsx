@@ -103,6 +103,7 @@ export function DueDate() {
     const due = new Date(d.getTime() + (280 + cycle - 28) * DAY);
     const days = Math.floor((today().getTime() - d.getTime()) / DAY);
     const left = Math.ceil((due.getTime() - today().getTime()) / DAY);
+    if (days >= 28 && days <= 300) try { localStorage.setItem('rp_preg_week', String(Math.floor(days / 7))); localStorage.setItem('rp_preg_week_at', String(Date.now())); } catch { /* 저장 안 돼도 계산은 그대로 */ }
     out = days < 0 || days > 300 ? <p className="text-sm text-[#e53935] mt-3">날짜를 다시 확인해 주세요.</p> : (
       <div className="mt-4 bg-[#F6E596] border border-[#1E1E1E] rounded-md p-4">
         <Row k="출산 예정일" v={fmt(due)} />

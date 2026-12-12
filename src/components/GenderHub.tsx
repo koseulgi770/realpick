@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useState, useRef } from 'react';
 
 const box = 'bg-[#FAF8F3] border border-[#1E1E1E] rounded-lg';
 const res = 'mt-4 p-4 bg-[#A9C2D1] border border-[#1E1E1E] rounded-lg text-center';
@@ -85,16 +85,37 @@ const Nub = () => {
   const [src, setSrc] = useState('');
   const [sp, setSp] = useState(0);
   const [nb, setNb] = useState(-32);
+  const [pt, setPt] = useState({ x: 30, y: 60 });
+  const [flip, setFlip] = useState(false);
+  const stage = useRef<HTMLDivElement>(null);
+  const drag = useRef(false);
   const diff = Math.abs(sp - nb);
-  const line = 'absolute left-[22%] bottom-[42%] w-[56%] h-[3px] origin-left pointer-events-none';
+  const move = (e: React.PointerEvent) => {
+    if (!drag.current || !stage.current) return;
+    const r = stage.current.getBoundingClientRect();
+    setPt({ x: Math.min(95, Math.max(5, (e.clientX - r.left) / r.width * 100)), y: Math.min(95, Math.max(5, (e.clientY - r.top) / r.height * 100)) });
+  };
+  const line = 'absolute left-0 top-0 w-[160px] h-[3px] origin-left -translate-y-1/2';
   return (
     <>
-      <input type="file" accept="image/*" className="text-sm" onChange={e => { const f = e.target.files?.[0]; if (f) { if (src) URL.revokeObjectURL(src); setSrc(URL.createObjectURL(f)); } }} />
-      <div className="relative w-full h-[250px] mt-2.5 bg-[#1E1E1E] border border-[#1E1E1E] rounded-md overflow-hidden flex items-center justify-center text-[#ddd] text-sm text-center px-4">
-        {src ? <img src={src} alt="초음파 미리보기" className="w-full h-full object-contain" /> : <span>11~14주 초음파 옆모습 사진을 골라 주세요</span>}
-        <div className={`${line} bg-[#6EE7B7]`} style={{ transform: `rotate(${sp}deg)` }} />
-        <div className={`${line} bg-[#F6E596]`} style={{ transform: `rotate(${nb}deg)` }} />
+      <div className="flex flex-wrap gap-2">
+        <label className="cursor-pointer bg-[#F6E596] border border-[#1E1E1E] rounded-md px-4 py-2 text-sm font-extrabold">
+          초음파 사진 고르기
+          <input type="file" accept="image/*" className="hidden" onChange={e => { const f = e.target.files?.[0]; if (f) { if (src) URL.revokeObjectURL(src); setSrc(URL.createObjectURL(f)); } }} />
+        </label>
+        <button onClick={() => setFlip(!flip)} className="bg-[#FAF8F3] border border-[#1E1E1E] rounded-md px-4 py-2 text-sm font-bold">아기 방향 좌우 반전 ⇄</button>
       </div>
+      <div ref={stage} onPointerMove={move} onPointerUp={() => (drag.current = false)} onPointerLeave={() => (drag.current = false)}
+        className="relative w-full h-[260px] mt-2.5 bg-[#1E1E1E] border border-[#1E1E1E] rounded-md overflow-hidden flex items-center justify-center text-[#ddd] text-sm text-center px-4 touch-none select-none">
+        {src ? <img src={src} alt="초음파 미리보기" draggable={false} className="w-full h-full object-contain pointer-events-none" /> : <span>11~14주 초음파 옆모습 사진을 골라 주세요</span>}
+        <div className="absolute" style={{ left: `${pt.x}%`, top: `${pt.y}%`, transform: flip ? 'scaleX(-1)' : undefined }}>
+          <div className={`${line} bg-[#6EE7B7] pointer-events-none`} style={{ transform: `rotate(${sp}deg)` }} />
+          <div className={`${line} bg-[#F6E596] pointer-events-none`} style={{ transform: `rotate(${nb}deg)` }} />
+          <div onPointerDown={e => { drag.current = true; (e.target as HTMLElement).releasePointerCapture?.(e.pointerId); }}
+            className="absolute -left-3 -top-3 w-6 h-6 rounded-full bg-white border-2 border-[#D15B2E] cursor-move" />
+        </div>
+      </div>
+      <p className="mt-1.5 text-xs text-[#555]">흰 점을 끌어서 기준점을 옮기고, 아기가 반대쪽을 보면 좌우 반전을 눌러요.</p>
       <label className="block text-[13px] font-bold mt-3 mb-1.5">초록선(아기 척추 기준선): {sp}°</label>
       <input type="range" min={-45} max={45} value={sp} onChange={e => setSp(+e.target.value)} className="w-full accent-[#00704A]" />
       <label className="block text-[13px] font-bold mt-3 mb-1.5">노란선(결절 방향): {nb}°</label>
@@ -116,16 +137,75 @@ const SUBS = [
 
 const GenderHub = () => {
   const [tab, setTab] = useState(0);
-  const [mom, setMom] = useState('');
-  const [dad, setDad] = useState('');
+  const q = typeof location !== 'undefined' ? new URLSearchParams(location.search) : null;
+  const fromQ = (k: string) => ({ boy: '아들', girl: '딸' } as Record<string, string>)[q?.get(k) || ''] || '';
+  const [mom, setMom] = useState(() => fromQ('mom'));
+  const [dad, setDad] = useState(() => fromQ('dad'));
+  const [note, setNote] = useState('');
+  const [week, setWeek] = useState(() => {
+    if (q?.get('w')) return q.get('w')!;
+    try {
+      const w = +(localStorage.getItem('rp_preg_week') || 0), at = +(localStorage.getItem('rp_preg_week_at') || 0);
+      const now = w + Math.floor((Date.now() - at) / (7 * 86400000));
+      return w && at && now >= 4 && now <= 42 ? String(now) : '';
+    } catch { return ''; }
+  });
+  const code = (v: string) => (v === '아들' ? 'boy' : 'girl');
+  const saveCard = () => {
+    const W = 1200, H = 675, c = document.createElement('canvas'); c.width = W; c.height = H;
+    const x = c.getContext('2d')!, INK = '#3B2F2A', sans = '"Pretendard","Apple SD Gothic Neo","Malgun Gothic",sans-serif';
+    const d = new Date(), no = `${d.getFullYear()}${String(d.getMonth() + 1).padStart(2, '0')}${String(d.getDate()).padStart(2, '0')}`;
+    x.fillStyle = '#F6F0E4'; x.fillRect(0, 0, W, H);
+    x.strokeStyle = INK; x.lineWidth = 3; x.strokeRect(34, 34, W - 68, H - 68);
+    x.lineWidth = 1.5; x.strokeRect(48, 48, W - 96, H - 96);
+    x.fillStyle = '#F6F0E4'; for (const cx of [34, W - 34]) { x.beginPath(); x.arc(cx, H / 2, 34, 0, Math.PI * 2); x.fill(); x.lineWidth = 3; x.stroke(); }
+    x.setLineDash([3, 7]); x.lineWidth = 2; x.beginPath(); x.moveTo(92, 60); x.lineTo(92, H - 60); x.moveTo(W - 92, 60); x.lineTo(W - 92, H - 60); x.moveTo(150, 555); x.lineTo(W - 150, 555); x.stroke(); x.setLineDash([]);
+    x.textAlign = 'center'; x.fillStyle = INK;
+    x.font = '500 26px Georgia,"Times New Roman",serif'; x.fillText(`BABY PREDICTION TICKET · ${no.slice(0, 4)}.${no.slice(4, 6)}.${no.slice(6)} 발급${week ? ` · 임신 ${week}주` : ''}`, W / 2, 105);
+    x.font = `900 60px ${sans}`; x.fillText('우리 집 성별 내기 기록표', W / 2, 180);
+    x.lineWidth = 1.5; x.beginPath(); x.moveTo(470, 212); x.lineTo(570, 212); x.moveTo(630, 212); x.lineTo(730, 212); x.stroke();
+    x.font = `26px ${sans}`; x.fillText('✦', W / 2, 222);
+    const panel = (px: number, col: string, who: string, v: string) => {
+      x.strokeStyle = col; x.lineWidth = 4; x.strokeRect(px, 262, 420, 255); x.lineWidth = 1.5; x.strokeRect(px + 12, 274, 396, 231);
+      x.beginPath(); x.moveTo(px + 12, 335); x.lineTo(px + 408, 335); x.stroke();
+      x.fillStyle = col; x.font = `800 36px ${sans}`; x.fillText(`${who} 예상`, px + 210, 318);
+      ['아들', '딸'].forEach((t, k) => {
+        const bx = px + 32 + k * 190, on = v === t;
+        x.globalAlpha = on ? 1 : 0.35; x.strokeStyle = col; x.lineWidth = 2;
+        x.beginPath(); x.roundRect(bx, 352, 166, 134, 12); x.stroke();
+        x.fillStyle = col; x.font = `900 ${on ? 62 : 54}px ${sans}`; x.fillText(t, bx + 83, 440);
+        if (on) {
+          x.lineWidth = 4; x.beginPath(); x.arc(bx + 83, 419, 70, 0, Math.PI * 2); x.stroke();
+          x.lineWidth = 1.5; x.beginPath(); x.arc(bx + 83, 419, 62, 0, Math.PI * 2); x.stroke();
+          x.save(); x.translate(bx + 83, 470); x.rotate(-0.12); x.fillStyle = '#F6F0E4'; x.fillRect(-60, -18, 120, 26);
+          x.fillStyle = col; x.font = `800 18px ${sans}`; x.fillText(`★ ${who} PICK ★`, 0, 0); x.restore();
+        }
+        x.globalAlpha = 1;
+      });
+    };
+    panel(150, '#2E5A7B', '엄마', mom); panel(630, '#C0463B', '아빠', dad);
+    x.fillStyle = INK; x.font = `600 28px ${sans}`; x.fillText('출산 후 성지순례 예약 · 더리얼픽 (therealpick.com)', W / 2, 598);
+    const a = document.createElement('a'); a.download = `우리집-성별내기-${no}.png`; a.href = c.toDataURL('image/png'); a.click();
+  };
+  const share = async () => {
+    const u = new URL(location.href); u.search = '';
+    if (mom) u.searchParams.set('mom', code(mom)); if (dad) u.searchParams.set('dad', code(dad)); if (week) u.searchParams.set('w', week);
+    const url = u.toString();
+    try {
+      if (navigator.share) { await navigator.share({ title: '우리 집 성별 내기', text: `엄마는 ${mom || '?'}, 아빠는 ${dad || '?'}! 결과 나오면 확인해요`, url }); return; }
+    } catch { return; }
+    await navigator.clipboard?.writeText(url); setNote('링크가 복사되었습니다. 카톡 대화창에 붙여 넣어 주세요.');
+  };
   const Panel = [Chinese, Quiz, Dream, Nub][tab];
   const pick = (v: string, set: (s: string) => void) => (
     <div className="grid grid-cols-2 gap-1.5 mt-2">
-      {['아들', '딸'].map(x => <button key={x} className={opt(v === x)} onClick={() => set(x)}>{x}</button>)}
+      {['아들', '딸'].map(x => <button key={x} className={`relative ${opt(v === x)}`} onClick={() => set(x)}>{x}
+        {v === x && <span className="rp-stamp absolute -top-2 -right-1 rotate-[-12deg] rounded-full border-2 border-[#D15B2E] bg-[#FAF8F3] px-1.5 text-[10px] font-extrabold text-[#D15B2E]">PICK</span>}</button>)}
     </div>
   );
   return (
     <div className="space-y-4">
+      <style>{`@keyframes rpStamp{0%{transform:scale(2.2) rotate(-12deg);opacity:0}60%{transform:scale(.9) rotate(-12deg);opacity:1}100%{transform:scale(1) rotate(-12deg)}}.rp-stamp{animation:rpStamp .35s ease-out}`}</style>
       <div className={`grid grid-cols-2 md:grid-cols-4 border border-[#1E1E1E] rounded-lg overflow-hidden bg-[#FAF8F3]`}>
         {TABS.map((t, i) => (
           <button key={t} onClick={() => setTab(i)} className={`py-3 px-1.5 text-[13px] border-[#1E1E1E] ${i % 2 === 0 ? 'border-r' : 'md:border-r'} ${i < 2 ? 'border-b md:border-b-0' : ''} ${i === 3 ? 'md:border-r-0' : ''} ${tab === i ? 'bg-[#F6E596] font-extrabold' : 'font-bold'}`}>{t}</button>
@@ -139,12 +219,24 @@ const GenderHub = () => {
 
       <section className={`${box} p-5`}>
         <span className="inline-block bg-[#F6E596] border border-[#1E1E1E] rounded-full px-2.5 py-0.5 text-xs font-extrabold">우리 집 성별 내기</span>
-        <h3 className="mt-2 font-extrabold text-[17px]">엄마·아빠 예상 남기고 화면 캡처해 두기</h3>
-        <div className="grid grid-cols-2 gap-2.5 mt-3">
-          <div className="border border-[#1E1E1E] rounded-md p-3 bg-white text-center"><div className="text-[13px] font-bold">엄마의 직감</div>{pick(mom, setMom)}</div>
-          <div className="border border-[#1E1E1E] rounded-md p-3 bg-white text-center"><div className="text-[13px] font-bold">아빠의 직감</div>{pick(dad, setDad)}</div>
+        <h3 className="mt-2 font-extrabold text-[17px]">엄마·아빠 예상 남기고 카톡으로 보내 두기</h3>
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 mt-3">
+          <div className="min-w-0 border border-[#1E1E1E] rounded-md p-3 bg-white text-center"><div className="text-[13px] font-bold">엄마의 직감</div>{pick(mom, setMom)}</div>
+          <div className="min-w-0 border border-[#1E1E1E] rounded-md p-3 bg-white text-center"><div className="text-[13px] font-bold">아빠의 직감</div>{pick(dad, setDad)}</div>
         </div>
-        {mom && dad && <p className="mt-3 text-center text-sm font-bold">{mom === dad ? `엄마·아빠 둘 다 ${mom}! 결과 나오면 다시 확인해 봐요.` : `엄마는 ${mom}, 아빠는 ${dad}. 누가 맞을지 캡처해 두세요!`}</p>}
+        {mom && dad && <p className="mt-3 text-center text-sm font-bold">{mom === dad ? `엄마·아빠 둘 다 ${mom}! 결과 나오면 다시 확인해 봐요.` : `엄마는 ${mom}, 아빠는 ${dad}. 누가 맞을지 남겨 두세요!`}</p>}
+        <div className="flex flex-wrap items-center gap-2 mt-3">
+          <label htmlFor="rpPregWeek" className="text-[13px] font-bold">임신 주수 (선택)</label>
+          <input id="rpPregWeek" type="number" min={4} max={42} placeholder="예: 12" value={week}
+            onChange={e => setWeek(e.target.value === '' ? '' : String(Math.min(42, Math.max(4, +e.target.value))))}
+            className="w-[90px] px-2.5 py-2 border border-[#1E1E1E] rounded-md bg-white text-[13px]" />
+          <span className="text-xs text-[#666]">주 차 기록 (비워 두면 날짜만 표시돼요)</span>
+        </div>
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 mt-3">
+          <button onClick={saveCard} disabled={!mom || !dad} className="bg-[#D15B2E] text-white border border-[#1E1E1E] rounded-md py-3 font-extrabold disabled:opacity-50">도장 티켓 이미지 저장 (PNG)</button>
+          <button onClick={share} disabled={!mom || !dad} className="bg-[#F6E596] border border-[#1E1E1E] rounded-md py-3 font-extrabold disabled:opacity-50">카톡으로 링크 공유</button>
+        </div>
+        {note && <p className="mt-2 text-center text-[13px] text-[#00704A] font-bold">{note}</p>}
       </section>
 
       <section className="bg-[#A9C2D1] border border-[#1E1E1E] rounded-lg p-5 flex flex-wrap items-center justify-between gap-3.5">
