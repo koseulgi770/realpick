@@ -11,7 +11,7 @@ import { calculateBenefits, regions, type UserInput } from '@/lib/benefits-data'
 const stepLabels = ['지역', '자녀', '태아', '고용', '소득', '주거', '특이사항'];
 
 const Index = () => {
-  const [step, setStep] = useState(0); // 0 = intro
+  const [step, setStep] = useState(() => (typeof location !== 'undefined' && new URLSearchParams(location.search).get('start') === '1' ? 1 : 0)); // 0 = intro
   const [showResults, setShowResults] = useState(false);
   const [input, setInput] = useState<UserInput>({
     region: '',
@@ -82,7 +82,6 @@ const Index = () => {
         <header className="border-b border-[#1E1E1E] bg-[#F3EFE7]">
           <div className="max-w-6xl mx-auto px-5 pt-4 md:py-4 flex flex-wrap items-center justify-between gap-y-0 gap-x-7">
             <a href="/" className="font-black text-[28px] md:text-[26px] text-[#1E1E1E]">더리얼픽<span className="font-normal text-xs ml-1.5">육아정보</span></a>
-            <span className="md:order-3 text-xl tracking-[10px]">⌕ ☰</span>
             <nav className="order-3 md:order-2 w-[calc(100%+40px)] md:w-auto -mx-5 md:mx-0 mt-3 md:mt-0 px-5 md:px-0 py-3 md:py-0 border-t md:border-t-0 border-[#1E1E1E] flex overflow-x-auto whitespace-nowrap text-[15px] [scrollbar-width:none]">
               {[['/','혜택 계산기'],['/info/','육아 정보'],['/column/','육아 칼럼'],['/item/','육아템'],['/naming/','이름 짓기']].map(([h,t],k) => (
                 <a key={h} href={h} className={k === 0 ? 'font-extrabold underline underline-offset-[6px] decoration-2' : ''}>{k > 0 && <span className="mx-2.5 font-bold no-underline">·</span>}{t}</a>
@@ -92,7 +91,7 @@ const Index = () => {
         </header>
 
         <main className="max-w-6xl mx-auto px-4 py-6 space-y-8">
-          <HomeTools onStart={() => setStep(1)} namingUrl={'/naming/'} />
+          <HomeTools onStart={() => setStep(1)} namingUrl={'/naming/'} mapUrl={content.site.agilabUrl || undefined} />
           <h1 className="sr-only">우리 아기 맞이, 챙길 것만 쉽게 - 임신·출산 혜택 계산기</h1>
 
           <div className="flex flex-wrap gap-2">
@@ -157,6 +156,7 @@ const Index = () => {
   return (
     <div className="min-h-screen p-4 py-8">
       <div className="max-w-lg mx-auto">
+        <a href="/" className="inline-block mb-4 text-sm font-bold">← 메인으로</a>
         {!showResults && (
           <>
             <StepIndicator currentStep={step} totalSteps={7} labels={stepLabels} />

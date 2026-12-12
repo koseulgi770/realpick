@@ -86,7 +86,7 @@ a{color:inherit}header{border-bottom:1px solid #1E1E1E}
 .logo{font-weight:900;font-size:26px;text-decoration:none}.logo small{font-size:12px;font-weight:400;margin-left:6px}nav{display:flex;flex-wrap:wrap;gap:4px 16px}nav{gap:4px 0}nav a{font-size:15px;font-weight:500;text-decoration:none;padding-bottom:16px;margin-bottom:-19px}nav a+a:before{content:"·";margin:0 10px;font-weight:700}nav a.on{font-weight:800;box-shadow:inset 0 -3px #1E1E1E}
 main{padding:28px 0 48px}h1{font-size:28px;line-height:1.35;margin:6px 0 14px;font-weight:900}h2{font-size:21px;margin:32px 0 8px}h3{font-size:17px;margin:24px 0 6px}
 .cat{display:inline-block;font-size:13px;font-weight:700;background:#D15B2E;color:#fff;border-radius:999px;padding:3px 12px;text-decoration:none}
-.phd{background:#A9C2D1;border-bottom:1px solid #1E1E1E;padding:30px 22px 26px;margin:-28px -20px 0}.phd h1{margin:14px 0 10px;font-size:30px}.phd .d{font-size:14px;color:#333}.sum{display:grid;grid-template-columns:1fr 1fr;border-bottom:1px solid #1E1E1E;margin:0 -20px 24px}.sum div{padding:18px 10px;text-align:center;font-size:14px}.sum div:first-child{background:#F6E596;border-right:1px solid #1E1E1E}.sum b{display:block;font-size:20px;font-weight:900;margin-top:2px}.toc{border:1px solid #1E1E1E;margin:24px 0}.toc h4{margin:0;background:#00704A;color:#fff;padding:12px 18px;font-size:19px;border-bottom:1px solid #1E1E1E}.toc ol{margin:0;padding:14px 18px 14px 40px;line-height:2.1}.toc a{text-decoration:none}
+.phd{background:#A9C2D1;border:1px solid #1E1E1E;border-radius:8px 8px 0 0;padding:30px 22px 26px;margin:0}.phd h1{margin:14px 0 10px;font-size:30px}.phd .d{font-size:14px;color:#333}.sum{display:grid;grid-template-columns:1fr 1fr;border:1px solid #1E1E1E;border-top:0;border-radius:0 0 8px 8px;overflow:hidden;margin:0 0 24px}.sum div{padding:18px 10px;text-align:center;font-size:14px}.sum div:first-child{background:#F6E596;border-right:1px solid #1E1E1E}.sum b{display:block;font-size:20px;font-weight:900;margin-top:2px}.toc{border:1px solid #1E1E1E;margin:24px 0}.toc h4{margin:0;background:#00704A;color:#fff;padding:12px 18px;font-size:19px;border-bottom:1px solid #1E1E1E}.toc ol{margin:0;padding:14px 18px 14px 40px;line-height:2.1}.toc a{text-decoration:none}
 .hero-img{display:block;width:100%;height:auto;border:1px solid #1E1E1E;border-radius:8px;margin:0 0 22px}
 .lhero{display:grid;grid-template-columns:1fr 1fr;border:1px solid #1E1E1E;border-radius:8px;overflow:hidden;margin-bottom:30px}.lhero .t{padding:48px 42px;display:flex;flex-direction:column;justify-content:center;gap:12px;border-right:1px solid #1E1E1E}.lhero h1{margin:0;font-size:36px;line-height:1.3}.lhero p{margin:0}.lhero .cat{align-self:flex-start}.lhero img{width:100%;height:100%;object-fit:cover;display:block;min-height:240px}
 .btn{align-self:flex-start;display:inline-block;padding:10px 20px;border-radius:8px;border:1px solid #1E1E1E;border-radius:6px;font-weight:800;background:#F6E596;text-decoration:none}.btn.o{background:#D15B2E;color:#fff}
@@ -115,7 +115,7 @@ footer{border-top:1px solid #1E1E1E;padding:20px 0;font-size:13px;text-align:cen
 <style>${css}</style>${withAds ? "\n" + ads : ""}
 </head><body>
 <header><div class="wrap top"><a class="logo" href="/">더리얼픽<small>육아정보</small></a>
-<nav>${[["/","혜택 계산기"],["/info/","육아 정보"],["/column/","육아 칼럼"],["/item/","육아템"],["/naming/","이름 짓기"]].map(([h,t])=>`<a href="${h}"${(h!=="/"&&pathName.startsWith(h))||(h==="/naming/"&&/naming|hanja|dollimja|rename/.test(pathName))?' class="on"':""}>${t}</a>`).join("")}</nav><span class="ic">⌕ ☰</span></div></header>
+<nav>${[["/","혜택 계산기"],["/info/","육아 정보"],["/column/","육아 칼럼"],["/item/","육아템"],["/naming/","이름 짓기"]].map(([h,t])=>`<a href="${h}"${(h!=="/"&&pathName.startsWith(h))||(h==="/naming/"&&/naming|hanja|dollimja|rename/.test(pathName))?' class="on"':""}>${t}</a>`).join("")}</nav></div></header>
 <main><div class="wrap">${body}</div></main>
 <footer><div class="wrap"><a href="/about/">소개</a><a href="/contact/">연락처</a><a href="/privacy/">개인정보처리방침</a><br>더리얼픽 © therealpick.com</div></footer>
 </body></html>`;
@@ -152,8 +152,8 @@ footer{border-top:1px solid #1E1E1E;padding:20px 0;font-size:13px;text-align:cen
   const namingPosts = posts.filter((p) => /naming|hanja|dollimja|rename/.test(p.slug));
   write("/naming/", page({
     title: "아기 이름 짓기", description: "아기 이름 짓기와 출생신고 전에 볼 작명 가이드 모음", pathName: "/naming/", withAds: true,
-    body: `<div class="lhero"><div class="t" style="background:#A9C2D1"><span class="cat" style="background:#F6E596;color:#1E1E1E;border:1px solid #1E1E1E">아기연구소 연동</span><h1>우리 아기,<br>누구 닮았을까?</h1><p>엄마·아빠 생년월일로 보는 가족 관계지도와 맞춤 작명</p><a class="btn o" href="${esc(site.agilabUrl || "/column/naming-5-checks/")}">무료 분석 시작 →</a></div><img src="/images/ui/naming-map.jpg" alt=""></div>
-<div class="sec"><h2>작명 &amp; 출생신고 핵심 가이드</h2><a href="/column/">더 보기 →</a></div>${cards(namingPosts)}${site.agilabUrl ? `<a class="banner" href="${esc(site.agilabUrl)}">아기연구소에서 우리 아기 이름 함께 고르기 →</a>` : ""}`,
+    body: `<div class="lhero"><div class="t" style="background:#A9C2D1"><span class="cat" style="background:#F6E596;color:#1E1E1E;border:1px solid #1E1E1E">아기연구소 연동</span><h1>우리 아기,<br>누구 닮았을까?</h1><p>엄마·아빠 생년월일로 보는 가족 관계지도와 맞춤 작명</p><a class="btn o" href="${esc(site.agilabUrl || "/tools/naming/")}">${site.agilabUrl ? "무료 분석 시작 →" : "영문 표기·발음 확인 →"}</a></div><img src="/images/ui/naming-map.jpg" alt=""></div>
+<div class="sec"><h2>작명 &amp; 출생신고 핵심 가이드</h2><a href="/column/">더 보기 →</a></div>${cards(namingPosts)}<a class="banner" href="/tools/naming/">이름 후보, 영문 표기와 붙여 읽은 발음 확인하기 →</a>${site.agilabUrl ? `<a class="banner" href="${esc(site.agilabUrl)}">아기연구소에서 우리 아기 이름 함께 고르기 →</a>` : ""}`,
   }));
 
   const contact = site.contactEmail
@@ -162,16 +162,17 @@ footer{border-top:1px solid #1E1E1E;padding:20px 0;font-size:13px;text-align:cen
   const required = {
     about: ["소개", `<h1>${esc(site.siteName)} 소개</h1>
 <p>${esc(site.siteName)}는 임신과 출산, 신생아를 키우는 부모님이 꼭 챙겨야 할 정보를 정리하는 곳이에요.</p>
-<h2>이런 글을 올려요</h2><ul><li>임신·출산 때 받을 수 있는 혜택을 계산해 보는 혜택 계산기</li><li>출생신고, 신생아 등록, 건강검진, 예방접종 같은 육아 정보</li><li>아기 이름 짓기, 산후조리원 고르기 같은 육아 칼럼</li></ul>
+<h2>이런 글을 올려요</h2><ul><li>임신·출산 때 받을 수 있는 혜택을 계산해 보는 혜택 계산기</li><li>출생신고, 신생아 등록, 건강검진, 예방접종 같은 육아 정보</li><li>아기 이름 짓기, 산후조리원 고르기 같은 육아 칼럼</li><li>직접 써 보고 고른 육아템 리뷰 (광고나 협찬이 있으면 글에 밝혀요)</li><li>이름 영문 표기·발음 확인 도구와, 가족 관계지도·작명을 돕는 아기연구소 연동 서비스</li></ul>
 <h2>글을 쓰는 원칙</h2><p>정부 기관과 공식 사이트에서 확인한 내용을 바탕으로 쓰고, 제도가 바뀌면 글도 고쳐요. 신청 전에는 각 기관의 최신 안내를 한 번 더 확인해 주세요.</p>`],
     contact: ["연락처", `<h1>연락처</h1>${contact}`],
     privacy: ["개인정보처리방침", `<h1>개인정보처리방침</h1>
 <p>${esc(site.siteName)}(이하 "사이트")는 방문자의 개인정보를 소중히 다루며 관련 법령을 지켜요.</p>
-<h2>1. 수집하는 정보</h2><p>사이트는 회원가입을 받지 않아요. 혜택 계산기에 입력한 값은 브라우저 안에서만 계산에 쓰이고 서버에 저장하지 않아요.</p>
+<h2>1. 수집하는 정보</h2><p>사이트는 회원가입을 받지 않아요. 혜택 계산기에 입력한 값은 브라우저 안에서만 계산에 쓰이고 서버에 저장하지 않아요. 출산 준비물 체크리스트에 체크한 내용은 방문자 기기의 브라우저 저장공간(localStorage)에만 남고, 브라우저 데이터를 지우면 함께 지워져요.</p>
 <h2>2. 쿠키와 광고</h2><p>사이트는 Google 애드센스 광고를 싣고 있어요. Google을 포함한 외부 업체는 쿠키를 사용해 방문자가 이 사이트나 다른 사이트를 방문한 기록을 바탕으로 광고를 보여줄 수 있어요. 방문자는 <a href="https://adssettings.google.com" rel="noopener">Google 광고 설정</a>에서 맞춤 광고를 끌 수 있고, <a href="https://policies.google.com/technologies/ads" rel="noopener">Google 광고 정책</a>에서 자세한 내용을 볼 수 있어요.</p>
 <h2>3. 방문 통계</h2><p>사이트 개선을 위해 방문 수, 접속 기기 같은 익명 통계를 볼 수 있어요. 이 정보로 개인을 알아볼 수는 없어요.</p>
 <h2>4. 문의</h2><p>개인정보 관련 문의는 <a href="/contact/">연락처</a> 페이지를 이용해 주세요.</p>
-<p>시행일: 2026년 12월 10일</p>`],
+<h2>5. 정보 이용 안내</h2><p>사이트의 지원금·제도·건강 정보와 계산 결과는 참고용이에요. 실제 지원 여부와 금액은 각 기관에, 아기 건강은 의료진에게 꼭 확인해 주세요. 사이트 정보로 생긴 결정의 책임은 이용자에게 있어요.</p>
+<p>시행일: 2026년 12월 12일</p>`],
   };
   for (const [slug, [title, body]] of Object.entries(required)) {
     write(`/${slug}/`, page({ title, description: `${site.siteName} ${title}`, pathName: `/${slug}/`, withAds: false, body }));
@@ -186,16 +187,17 @@ footer{border-top:1px solid #1E1E1E;padding:20px 0;font-size:13px;text-align:cen
   };
   const staticHome = `<div id="root"><h1>임신·출산 혜택 계산기</h1><p>2026년 최신 정책 기준으로 받을 수 있는 혜택을 계산해 드립니다.</p>${listBlock("info")}${listBlock("column")}${listBlock("item")}<p><a href="/about/">소개</a> <a href="/contact/">연락처</a> <a href="/privacy/">개인정보처리방침</a></p></div>`;
   // Tool pages: SPA shell at their own URL (React Router renders the tool).
-  const TOOLS = { "/tools/due-date/": ["출산 예정일 계산기", "마지막 생리 시작일로 출산 예정일과 임신 주수를 계산합니다."], "/tools/baby-age/": ["아기 월령 계산기", "아기 생일로 오늘 몇 개월 며칠인지, 100일과 첫돌 날짜를 계산합니다."], "/tools/gender/": ["재미로 보는 아들·딸", "엄마 나이와 임신한 달로 보는 옛 속설, 재미로 보는 아들·딸 예측입니다."] };
-  for (const [rel, [t, d]] of Object.entries(TOOLS)) {
+  const TOOLINFO = JSON.parse(fs.readFileSync(path.join(root, "src/content/tools.json"), "utf8"));
+  const TOOLS = Object.fromEntries(Object.entries(TOOLINFO).map(([k, v]) => [`/tools/${k}/`, [v.title, v.desc, `<h1>${esc(v.title)}</h1><p>${esc(v.desc)}</p><h2>이렇게 계산해요</h2><p>${esc(v.intro)}</p><h2>자주 묻는 질문</h2>${v.faq.map(([q, a]) => `<h3>${esc(q)}</h3><p>${esc(a)}</p>`).join("")}`]]));
+  for (const [rel, [t, d, html]] of Object.entries(TOOLS)) {
     const f = path.join(dist, rel, "index.html");
     fs.mkdirSync(path.dirname(f), { recursive: true });
-    fs.writeFileSync(f, index.replace(/<title>[^<]*<\/title>/, `<title>${t} | 더리얼픽</title>`).replace(/(<meta name="description" content=")[^"]*/, `$1${d}`).replace('<div id="root"></div>', `<div id="root"><h1>${t}</h1><p>${d}</p></div>`));
+    fs.writeFileSync(f, index.replace(/<title>[^<]*<\/title>/, `<title>${t} | 더리얼픽</title>`).replace(/(<meta name="description" content=")[^"]*/, `$1${d}`).replace('<div id="root"></div>', `<div id="root">${html}</div>`));
   }
   index = index.replace('<div id="root"></div>', staticHome);
   fs.writeFileSync(indexFile, index);
 
-  const urls = ["/", "/info/", "/naming/", "/column/", "/item/", "/about/", "/contact/", "/privacy/", "/tools/due-date/", "/tools/baby-age/", "/tools/gender/", ...posts.map(url)];
+  const urls = ["/", "/info/", "/naming/", "/column/", "/item/", "/about/", "/contact/", "/privacy/", ...Object.keys(TOOLS), ...posts.map(url)];
   fs.writeFileSync(path.join(dist, "sitemap.xml"), `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 ${urls.map((u) => `<url><loc>${site.siteUrl}${u}</loc></url>`).join("\n")}

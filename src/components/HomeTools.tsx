@@ -25,7 +25,7 @@ const open = (id: string, l: Links) => {
 function Carousel({ l }: { l: Links }) {
   const ref = useRef<HTMLDivElement>(null);
   const [i, setI] = useState(0);
-  const to = (n: number) => { const el = ref.current; if (!el) return; const k = (n + slides.length) % slides.length; const c = el.children[k] as HTMLElement; el.scrollTo({ left: c.offsetLeft, behavior: 'smooth' }); };
+  const to = (n: number) => { const el = ref.current; if (!el) return; const k = (n + slides.length) % slides.length; const c = el.children[k] as HTMLElement; el.scrollTo({ left: c.offsetLeft, behavior: n < 0 || n >= slides.length ? 'auto' : 'smooth' }); };
   useEffect(() => {
     const el = ref.current; if (!el) return;
     const on = () => { const w = (el.firstElementChild as HTMLElement)?.offsetWidth || el.clientWidth; setI(Math.min(slides.length - 1, Math.round(el.scrollLeft / w))); };
@@ -113,7 +113,7 @@ export function DueDate() {
     );
   }
   return (
-    <Box id="tool-due" title="🤰 출산 예정일 계산기">
+    <Box id="tool-due" title="출산 예정일 계산기">
       <label className="text-sm text-[#666]">마지막 생리 시작일</label>
       <input type="date" value={lmp} onChange={e => setLmp(e.target.value)} className={input + ' mt-1 mb-3'} />
       <label className="text-sm text-[#666]">생리 주기 ({cycle}일)</label>
@@ -147,7 +147,7 @@ export function BabyAge() {
     );
   }
   return (
-    <Box id="tool-age" title="👶 아기 월령 계산기">
+    <Box id="tool-age" title="아기 월령 계산기">
       <label className="text-sm text-[#666]">아기 생일</label>
       <input type="date" value={b} onChange={e => setB(e.target.value)} className={input + ' mt-1'} />
       {out}
@@ -196,7 +196,7 @@ export function GenderFun() {
   const [show, setShow] = useState(false);
   const boy = (age + mon) % 2 === 1;
   return (
-    <Box id="tool-gender" title="🎀 재미로 보는 아들·딸">
+    <Box id="tool-gender" title="재미로 보는 아들·딸">
       <label className="text-sm text-[#666]">엄마 나이 (한국 나이, {age}세)</label>
       <input type="range" min={18} max={45} value={age} onChange={e => { setAge(+e.target.value); setShow(false); }} className="w-full accent-[#00704A] mb-3" />
       <label className="text-sm text-[#666]">임신한 달</label>

@@ -1,16 +1,69 @@
 import { useParams } from 'react-router-dom';
 import { DueDate, BabyAge, GenderFun } from '@/components/HomeTools';
+import HomeExtras from '@/components/HomeExtras';
+import NameCheck from '@/components/NameCheck';
+import tools from '@/content/tools.json';
+import content from '@/content/posts.json';
+
+type Info = { title: string; desc: string; intro: string; faq: string[][]; related: string[] };
+
+const Benefit = () => (
+  <section className="bg-[#00704A] border border-[#1E1E1E] rounded-lg p-6 text-white">
+    <h3 className="text-xl font-bold">7가지 질문, 약 2분</h3>
+    <p className="mt-1">지역 · 자녀 · 태아 · 고용 · 소득 · 주거 · 특이사항</p>
+    <a href="/?start=1" className="inline-block mt-4 bg-[#F6E596] text-[#1E1E1E] border border-[#1E1E1E] rounded-md px-5 py-3 font-bold">내 혜택 계산 시작하기 →</a>
+  </section>
+);
+const Month = () => <HomeExtras namingUrl="/naming/" />;
+
+const NAV = [['/', '혜택 계산기'], ['/info/', '육아 정보'], ['/column/', '육아 칼럼'], ['/item/', '육아템'], ['/naming/', '이름 짓기']];
 
 const ToolPage = () => {
-  const { id } = useParams();
-  const Tool = id === 'due-date' ? DueDate : id === 'gender' ? GenderFun : BabyAge;
+  const { id = '' } = useParams();
+  const all = tools as Record<string, Info>;
+  const info = all[id] || all['baby-age'];
+  const Tool = id === 'due-date' ? DueDate : id === 'gender' ? GenderFun : id === 'benefit' ? Benefit : id === 'naming' ? NameCheck : id === 'month' ? Month : BabyAge;
+  const related = info.related.map(s => content.posts.find(p => p.slug === s)).filter(Boolean) as typeof content.posts;
   return (
-    <div className="min-h-screen bg-[#F3EFE7]">
-      <header className="bg-white border-b px-4 py-3"><a href="/" className="font-bold">← 더리얼픽</a></header>
-      <main className="max-w-xl mx-auto px-4 py-6 space-y-4">
+    <div className="min-h-screen bg-[#F3EFE7] text-[#1E1E1E] [word-break:keep-all]">
+      <header className="border-b border-[#1E1E1E]">
+        <div className="max-w-6xl mx-auto px-5 py-4 flex flex-wrap items-center justify-between gap-y-3 gap-x-7">
+          <a href="/" className="font-black text-[26px]">더리얼픽<span className="font-normal text-xs ml-1.5">육아정보</span></a>
+          <nav className="flex overflow-x-auto whitespace-nowrap text-[15px] [scrollbar-width:none]">
+            {NAV.map(([h, t], k) => <a key={h} href={h}>{k > 0 && <span className="mx-2.5 font-bold">·</span>}{t}</a>)}
+          </nav>
+        </div>
+      </header>
+      <main className={`${id === 'month' ? 'max-w-4xl' : 'max-w-xl'} mx-auto px-4 py-6 space-y-6`}>
+        <div>
+          <h1 className="text-2xl md:text-3xl font-bold">{info.title}</h1>
+          <p className="mt-2 text-[15px] text-[#333]">{info.desc}</p>
+        </div>
         <Tool />
+        <section className="bg-[#FAF8F3] border border-[#1E1E1E] rounded-lg p-5">
+          <h2 className="font-bold text-lg mb-2">이렇게 계산해요</h2>
+          <p className="text-[15px] leading-7">{info.intro}</p>
+        </section>
+        <section className="bg-[#FAF8F3] border border-[#1E1E1E] rounded-lg divide-y divide-[#1E1E1E]">
+          <h2 className="font-bold text-lg p-5 pb-3">자주 묻는 질문</h2>
+          {info.faq.map(([q, a]) => (
+            <details key={q} className="px-5 py-4"><summary className="font-bold cursor-pointer">{q}</summary><p className="mt-2 text-[15px] leading-7">{a}</p></details>
+          ))}
+        </section>
+        {related.length > 0 && (
+          <section>
+            <div className="flex justify-between items-center mb-3"><h2 className="font-bold text-lg">같이 보면 좋은 글</h2><a href="/info/" className="text-sm">더 보기 →</a></div>
+            <div className="bg-[#FAF8F3] border border-[#1E1E1E] rounded-lg divide-y divide-[#1E1E1E]">
+              {related.map(p => <a key={p.slug} href={p.url} className="block px-5 py-4"><b>{p.title}</b><div className="text-sm text-[#555] mt-1">{p.summary}</div></a>)}
+            </div>
+          </section>
+        )}
         <a href="/" className="block text-center rounded-md border border-[#1E1E1E] bg-[#FAF8F3] py-3 font-bold">다른 도구 보기</a>
       </main>
+      <footer className="border-t border-[#1E1E1E] mt-8 py-6 text-center text-sm">
+        <a href="/about/">소개</a> · <a href="/contact/">연락처</a> · <a href="/privacy/">개인정보처리방침</a>
+        <p className="mt-2">더리얼픽 © therealpick.com</p>
+      </footer>
     </div>
   );
 };
