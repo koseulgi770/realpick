@@ -88,3 +88,6 @@
     @apply border-primary bg-primary/5;
   }
 }
+
+.rp-kwd{font-weight:700;color:#1E1E1E}
+.rp-hl{font-weight:700;color:#1E1E1E;background:linear-gradient(transparent 52%,#F6E596 52%);padding:0 2px}

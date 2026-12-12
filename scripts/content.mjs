@@ -97,7 +97,7 @@ if (mode === "pre") {
   console.log(`posts.json: ${list.length} posts`);
 } else if (mode === "post") {
   const dist = path.join(root, "dist");
-  const css = `*{box-sizing:border-box}body{margin:0;font-family:Pretendard,'Noto Sans KR',sans-serif;background:#F3EFE7;color:#1E1E1E;line-height:1.8;word-break:keep-all}
+  const css = `*{box-sizing:border-box}.rp-kwd{font-weight:700;color:#1E1E1E}.rp-hl{font-weight:700;color:#1E1E1E;background:linear-gradient(transparent 52%,#F6E596 52%);padding:0 2px}body{margin:0;font-family:Pretendard,'Noto Sans KR',sans-serif;background:#F3EFE7;color:#1E1E1E;line-height:1.8;word-break:keep-all}
 a{color:inherit}header{border-bottom:1px solid #1E1E1E}
 .wrap{max-width:1100px;margin:0 auto;padding:0 20px}.narrow{max-width:760px;margin:0 auto}.top{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px 28px;padding:18px 20px}.ic{font-size:20px;letter-spacing:10px}
 .logo{font-weight:900;font-size:26px;text-decoration:none}.logo small{font-size:12px;font-weight:400;margin-left:6px}nav{display:flex;flex-wrap:wrap;gap:4px 16px}nav{gap:4px 0}nav a{font-size:15px;font-weight:500;text-decoration:none;padding-bottom:16px;margin-bottom:-19px}nav a+a:before{content:"·";margin:0 10px;font-weight:700}nav a.on{font-weight:800;box-shadow:inset 0 -3px #1E1E1E}
