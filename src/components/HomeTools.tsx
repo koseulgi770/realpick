@@ -9,10 +9,10 @@ const today = () => { const t = new Date(); t.setHours(0, 0, 0, 0); return t; };
 type Slide = { id: string; bg: string; art?: string; dark?: boolean; img: string; tag: string; tab: string; title: string; sub: string; cta: string };
 const slides: Slide[] = [
   { id: 'benefit', bg: '#00704A', art: 'linear-gradient(#00704A 62%,#D15B2E 62%)', dark: true, img: 'slide-blocks', tag: '임신부터 출산까지', tab: '혜택 계산기', title: '임신·출산\n혜택 계산기', sub: '7가지 질문, 약 2분이면\n우리 집 혜택이 나와요', cta: '내 혜택 계산하기' },
-  { id: 'due', bg: '#A9C2D1', img: 'slide-due', tag: '일정', tab: '출산 예정일', title: '출산 예정일 계산기', sub: '마지막 생리일만 넣으면 예정일과 임신 주수까지', cta: '확인하기' },
-  { id: 'age', bg: '#F6E596', img: 'slide-age', tag: '성장', tab: '아기 월령', title: '우리 아기 월령 계산기', sub: '몇 개월 며칠인지, 100일·첫돌 날짜까지', cta: '계산하기' },
-  { id: 'gender', bg: '#f2b394', img: 'slide-gender', tag: '재미', tab: '아들·딸 예측', title: '재미로 보는 아들·딸 예측', sub: '엄마 나이와 임신한 달로 가볍게 보는 옛 속설', cta: '예측하기' },
-  { id: 'naming', bg: '#cfe3d6', img: 'slide-naming', tag: '작명', tab: '이름 짓기', title: '아기 이름 짓기', sub: '뜻·발음·한자까지 꼭 보는 5가지', cta: '보러가기' },
+  { id: 'due', bg: '#2E5A7B', cover: true, dark: true, img: 'slide-due', tag: '일정', tab: '출산 예정일', title: '출산 예정일\n계산기', sub: '마지막 생리일만 넣으면 예정일과 임신 주수까지', cta: '확인하기' },
+  { id: 'age', bg: '#D15B2E', cover: true, dark: true, img: 'slide-age', tag: '성장', tab: '아기 월령', title: '우리 아기\n월령 계산기', sub: '몇 개월 며칠인지, 100일·첫돌 날짜까지', cta: '계산하기' },
+  { id: 'gender', bg: '#00704A', cover: true, dark: true, img: 'slide-gender', tag: '재미', tab: '아들·딸 예측', title: '재미로 보는\n아들·딸 예측', sub: '엄마 나이와 임신한 달로 가볍게 보는 옛 속설', cta: '예측하기' },
+  { id: 'naming', bg: '#00704A', cover: true, dark: true, img: 'slide-naming', tag: '작명', tab: '이름 짓기', title: '아기 이름 짓기', sub: '뜻·발음·한자까지 꼭 보는 5가지', cta: '보러가기' },
 ];
 
 type Links = { onStart: () => void; namingUrl: string; mapUrl?: string };
@@ -49,8 +49,8 @@ function Carousel({ l }: { l: Links }) {
               <p className={`mt-2 text-[13px] md:text-[16px] whitespace-pre-line [word-break:keep-all] ${s.dark ? 'text-white' : 'text-[#1E1E1E]'}`}>{s.sub}</p>
               <button onClick={() => open(s.id, l)} className="self-start mt-5 bg-[#F6E596] border border-[#1E1E1E] text-[#1E1E1E] rounded-md px-4 py-2 text-sm md:text-base font-bold">{s.cta} →</button>
             </div>
-            <div style={{ background: s.art || s.bg }} className="w-[40%] md:w-[42%] shrink-0 flex items-end justify-center overflow-hidden">
-              <img src={`/images/ui/${s.img}.jpg`} alt="" className={`w-full max-h-full object-contain ${s.dark ? '' : 'mix-blend-multiply'}`} />
+            <div style={{ background: s.art || s.bg }} className="relative w-[40%] md:w-[42%] shrink-0 flex items-end justify-center overflow-hidden">
+              <img src={`/images/ui/${s.img}.jpg`} alt="" className={s.cover ? "absolute inset-0 w-full h-full object-cover" : `w-full max-h-full object-contain ${s.dark ? "" : "mix-blend-multiply"}`} />
             </div>
           </div>
         ))}

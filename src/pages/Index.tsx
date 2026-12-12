@@ -92,7 +92,7 @@ const Index = () => {
         </header>
 
         <main className="max-w-6xl mx-auto px-4 py-6 space-y-8">
-          <HomeTools onStart={() => setStep(1)} namingUrl={content.site.agilabUrl || '/column/naming-5-checks/'} />
+          <HomeTools onStart={() => setStep(1)} namingUrl={'/naming/'} />
           <h1 className="sr-only">우리 아기 맞이, 챙길 것만 쉽게 - 임신·출산 혜택 계산기</h1>
 
           <div className="flex flex-wrap gap-2">
@@ -139,7 +139,7 @@ const Index = () => {
             </section>
           )}
 
-          <HomeExtras namingUrl={content.site.agilabUrl || '/column/naming-5-checks/'} />
+          <HomeExtras namingUrl={'/naming/'} />
         </main>
 
         <footer className="border-t border-[#1E1E1E]">
