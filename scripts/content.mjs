@@ -134,7 +134,7 @@ footer{border-top:1px solid #1E1E1E;padding:20px 0;font-size:13px;text-align:cen
 <header><div class="wrap top"><a class="logo" href="/">더리얼픽<small>육아정보</small></a>
 <nav>${[["/","혜택 계산기"],["/info/","육아 정보"],["/column/","육아 칼럼"],["/item/","육아템"],["/naming/","이름 짓기"]].map(([h,t])=>`<a href="${h}"${(h!=="/"&&pathName.startsWith(h))||(h==="/naming/"&&/naming|hanja|dollimja|rename/.test(pathName))?' class="on"':""}>${t}</a>`).join("")}</nav></div></header>
 <main><div class="wrap">${body}</div></main>
-<footer><div class="wrap"><a href="/about/">소개</a><a href="/contact/">연락처</a><a href="/privacy/">개인정보처리방침</a><br>더리얼픽 © therealpick.com</div></footer>
+<footer><div class="wrap"><a href="/about/">소개</a><a href="/contact/">연락처</a><a href="/privacy/">개인정보처리방침</a><br>상호: 리얼픽 | 사업자번호 492-19-02586 | 문의: iksgi@naver.com<br>더리얼픽 © therealpick.com</div></footer>
 </body></html>`;
 
   const write = (rel, html) => {

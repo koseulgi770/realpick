@@ -10,6 +10,17 @@
   },
   "posts": [
     {
+      "slug": "birth-registration",
+      "title": "출생신고 하는 법과 기한 정리",
+      "category": "info",
+      "summary": "기한, 장소, 준비물까지 한 번에",
+      "order": 1,
+      "published": false,
+      "date": "2026-12-13",
+      "image": "/images/posts/birth-registration.jpg",
+      "url": "/info/birth-registration/"
+    },
+    {
       "slug": "naming-5-checks",
       "title": "아기 이름 지을 때 먼저 볼 5가지",
       "category": "column",
@@ -52,6 +63,17 @@
       "date": "2026-12-12",
       "image": "/images/posts/naming-timing.jpg",
       "url": "/column/naming-timing/"
+    },
+    {
+      "slug": "newborn-registration-order",
+      "title": "신생아 주민등록·건강보험 등록 순서",
+      "category": "info",
+      "summary": "출생신고부터 통장, 여권까지",
+      "order": 8,
+      "published": false,
+      "date": "2026-12-13",
+      "image": "/images/posts/newborn-registration-order.jpg",
+      "url": "/info/newborn-registration-order/"
     },
     {
       "slug": "postpartum-center",

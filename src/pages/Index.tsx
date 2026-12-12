@@ -150,6 +150,7 @@ const Index = () => {
             <a href="/contact/">연락처</a>
             <a href="/privacy/">개인정보처리방침</a>
           </div>
+          <p className="text-center text-sm">상호: 리얼픽 | 사업자번호 492-19-02586 | 문의: iksgi@naver.com</p>
           <p className="pb-6 text-center text-sm">더리얼픽 © therealpick.com</p>
         </footer>
       </div>

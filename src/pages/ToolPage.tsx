@@ -62,7 +62,8 @@ const ToolPage = () => {
       </main>
       <footer className="border-t border-[#1E1E1E] mt-8 py-6 text-center text-sm">
         <a href="/about/">소개</a> · <a href="/contact/">연락처</a> · <a href="/privacy/">개인정보처리방침</a>
-        <p className="mt-2">더리얼픽 © therealpick.com</p>
+        <p className="mt-2">상호: 리얼픽 | 사업자번호 492-19-02586 | 문의: iksgi@naver.com</p>
+        <p>더리얼픽 © therealpick.com</p>
       </footer>
     </div>
   );
