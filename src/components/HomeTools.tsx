@@ -9,10 +9,9 @@ const today = () => { const t = new Date(); t.setHours(0, 0, 0, 0); return t; };
 type Slide = { id: string; bg: string; art?: string; dark?: boolean; img: string; tag: string; tab: string; title: string; sub: string; cta: string };
 const slides: Slide[] = [
   { id: 'benefit', bg: '#00704A', art: 'linear-gradient(#00704A 62%,#D15B2E 62%)', dark: true, img: 'slide-blocks', tag: '임신부터 출산까지', tab: '혜택 계산기', title: '임신·출산\n혜택 계산기', sub: '7가지 질문, 약 2분이면\n우리 집 혜택이 나와요', cta: '내 혜택 계산하기' },
-  { id: 'due', bg: '#2E5A7B', cover: true, dark: true, img: 'slide-due', tag: '일정', tab: '출산 예정일', title: '출산 예정일\n계산기', sub: '마지막 생리일만 넣으면 예정일과 임신 주수까지', cta: '확인하기' },
-  { id: 'age', bg: '#D15B2E', cover: true, dark: true, img: 'slide-age', tag: '성장', tab: '아기 월령', title: '우리 아기\n월령 계산기', sub: '몇 개월 며칠인지, 100일·첫돌 날짜까지', cta: '계산하기' },
   { id: 'gender', bg: '#00704A', cover: true, dark: true, img: 'slide-gender', tag: '재미', tab: '아들·딸 예측', title: '재미로 보는\n아들·딸 예측', sub: '엄마 나이와 임신한 달로 가볍게 보는 옛 속설', cta: '예측하기' },
   { id: 'naming', bg: '#00704A', cover: true, dark: true, img: 'slide-naming', tag: '작명', tab: '이름 짓기', title: '아기 이름 짓기', sub: '뜻·발음·한자까지 꼭 보는 5가지', cta: '보러가기' },
+  { id: 'age', bg: '#D15B2E', cover: true, dark: true, img: 'slide-age', tag: '성장', tab: '아기 월령', title: '우리 아기\n월령 계산기', sub: '몇 개월 며칠인지, 100일·첫돌 날짜까지', cta: '계산하기' },
 ];
 
 type Links = { onStart: () => void; namingUrl: string; mapUrl?: string };
@@ -57,7 +56,7 @@ function Carousel({ l }: { l: Links }) {
       </div>
       <div className="flex border-t border-[#1E1E1E] text-[11px] md:text-sm">
         <button aria-label="이전" onClick={() => to(i - 1)} className="px-2 md:px-4 bg-[#FAF8F3] border-r border-[#1E1E1E]"><ChevronLeft size={16} /></button>
-        <div className="flex-1 grid grid-cols-5">
+        <div className="flex-1 grid grid-cols-4">
           {slides.map((s, k) => <button key={s.id} onClick={() => to(k)} className={`py-2 px-0.5 leading-tight [word-break:keep-all] ${k ? 'border-l border-[#1E1E1E]' : ''} ${k === i ? 'bg-[#F6E596] font-bold' : 'bg-[#FAF8F3]'}`}><span className="hidden md:inline">0{k + 1} </span>{s.tab}</button>)}
         </div>
         <button aria-label="다음" onClick={() => to(i + 1)} className="px-2 md:px-4 bg-[#FAF8F3] border-l border-[#1E1E1E]"><ChevronRight size={16} /></button>
