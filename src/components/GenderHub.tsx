@@ -142,6 +142,15 @@ const GenderHub = () => {
   const [mom, setMom] = useState(() => fromQ('mom'));
   const [dad, setDad] = useState(() => fromQ('dad'));
   const [note, setNote] = useState('');
+  const [card, setCard] = useState<{ url: string; name: string } | null>(null);
+  const saveFile = async () => {
+    if (!card) return;
+    try {
+      const f = new File([await (await fetch(card.url)).blob()], card.name, { type: 'image/png' });
+      if (navigator.canShare?.({ files: [f] })) { await navigator.share({ files: [f], title: '우리 집 성별 내기' }); return; }
+    } catch { /* 공유 취소 */ return; }
+    const a = document.createElement('a'); a.download = card.name; a.href = card.url; a.click();
+  };
   const [week, setWeek] = useState(() => {
     if (q?.get('w')) return q.get('w')!;
     try {
@@ -185,7 +194,7 @@ const GenderHub = () => {
     };
     panel(150, '#2E5A7B', '엄마', mom); panel(630, '#C0463B', '아빠', dad);
     x.fillStyle = INK; x.font = `600 28px ${sans}`; x.fillText('출산 후 성지순례 예약 · 더리얼픽 (therealpick.com)', W / 2, 598);
-    const a = document.createElement('a'); a.download = `우리집-성별내기-${no}.png`; a.href = c.toDataURL('image/png'); a.click();
+    setCard({ url: c.toDataURL('image/png'), name: `우리집-성별내기-${no}.png` });
   };
   const share = async () => {
     const u = new URL(location.href); u.search = '';
@@ -236,6 +245,18 @@ const GenderHub = () => {
           <button onClick={saveCard} disabled={!mom || !dad} className="bg-[#D15B2E] text-white border border-[#1E1E1E] rounded-md py-3 font-extrabold disabled:opacity-50">도장 티켓 이미지 저장 (PNG)</button>
           <button onClick={share} disabled={!mom || !dad} className="bg-[#F6E596] border border-[#1E1E1E] rounded-md py-3 font-extrabold disabled:opacity-50">카톡으로 링크 공유</button>
         </div>
+        {card && (
+          <div className="fixed inset-0 z-50 bg-black/70 flex items-center justify-center p-4" onClick={() => setCard(null)}>
+            <div className="bg-[#FAF8F3] border border-[#1E1E1E] rounded-lg p-4 w-full max-w-xl" onClick={e => e.stopPropagation()}>
+              <img src={card.url} alt="우리 집 성별 내기 도장 티켓" className="w-full border border-[#1E1E1E] rounded" />
+              <p className="mt-2 text-center text-[13px] text-[#555]">휴대폰은 사진을 길게 눌러 '사진에 저장'해도 돼요.</p>
+              <div className="grid grid-cols-2 gap-2 mt-3">
+                <button onClick={saveFile} className="bg-[#D15B2E] text-white border border-[#1E1E1E] rounded-md py-3 font-extrabold">저장·공유하기</button>
+                <button onClick={() => setCard(null)} className="bg-[#FAF8F3] border border-[#1E1E1E] rounded-md py-3 font-bold">닫기</button>
+              </div>
+            </div>
+          </div>
+        )}
         {note && <p className="mt-2 text-center text-[13px] text-[#00704A] font-bold">{note}</p>}
       </section>
 
