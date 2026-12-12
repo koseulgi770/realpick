@@ -5,7 +5,7 @@ category: info
 summary: 태어나자마자부터 돌 전후까지
 order: 12
 published: false
-date: 2026-12-14
+date: 2026-12-15
 ---
 국가예방접종은 정해진 시기에 무료로 맞을 수 있어요. 시기를 놓치지 않는 게 가장 중요해요.
 

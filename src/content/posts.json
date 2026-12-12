@@ -43,6 +43,39 @@
       "url": "/column/hangul-vs-hanja/"
     },
     {
+      "slug": "naming-timing",
+      "title": "출생신고 전에 이름 정하는 시기",
+      "category": "column",
+      "summary": "임신 후기 후보, 출산 후 2주 안 결정",
+      "order": 6,
+      "published": false,
+      "date": "2026-12-12",
+      "image": "/images/posts/naming-timing.jpg",
+      "url": "/column/naming-timing/"
+    },
+    {
+      "slug": "postpartum-center",
+      "title": "산후조리원 고를 때 확인할 것",
+      "category": "column",
+      "summary": "신생아실·비용·환불 규정 체크",
+      "order": 9,
+      "published": false,
+      "date": "2026-12-12",
+      "image": "/images/posts/postpartum-center.jpg",
+      "url": "/column/postpartum-center/"
+    },
+    {
+      "slug": "newborn-first-month",
+      "title": "신생아 첫 달 준비물 정리",
+      "category": "info",
+      "summary": "수유, 기저귀, 옷, 외출 순서로",
+      "order": 10,
+      "published": false,
+      "date": "2026-12-12",
+      "image": "/images/posts/newborn-first-month.jpg",
+      "url": "/info/newborn-first-month/"
+    },
+    {
       "slug": "snack-10month",
       "title": "10개월 아기 간식, 질감 올리는 순서와 손가락 음식",
       "category": "info",

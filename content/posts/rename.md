@@ -5,7 +5,7 @@ category: info
 summary: 신청 장소, 준비물, 허가 후 할 일
 order: 7
 published: false
-date: 2026-12-14
+date: 2026-12-15
 ---
 이름을 지은 뒤에도 바꿀 수 있는 길이 있어요. 아이 이름을 다시 고민하는 부모님도 많아요.
 
