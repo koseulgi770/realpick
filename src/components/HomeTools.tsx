@@ -115,7 +115,8 @@ export function DueDate() {
   return (
     <Box id="tool-due" title="출산 예정일 계산기">
       <label className="text-sm text-[#666]">마지막 생리 시작일</label>
-      <input type="date" value={lmp} onChange={e => setLmp(e.target.value)} className={input + ' mt-1 mb-3'} />
+      <input type="date" lang="ko" value={lmp} onChange={e => setLmp(e.target.value)} className={input + ' mt-1'} />
+      <p className="text-xs text-[#666] mt-1 mb-3">예: 2026-05-01 (달력에서 골라도 돼요)</p>
       <label className="text-sm text-[#666]">생리 주기 ({cycle}일)</label>
       <input type="range" min={21} max={35} value={cycle} onChange={e => setCycle(+e.target.value)} className="w-full accent-[#00704A]" />
       {out}
@@ -149,7 +150,8 @@ export function BabyAge() {
   return (
     <Box id="tool-age" title="아기 월령 계산기">
       <label className="text-sm text-[#666]">아기 생일</label>
-      <input type="date" value={b} onChange={e => setB(e.target.value)} className={input + ' mt-1'} />
+      <input type="date" lang="ko" value={b} onChange={e => setB(e.target.value)} className={input + ' mt-1'} />
+      <p className="text-xs text-[#666] mt-1">예: 2026-05-01 (달력에서 골라도 돼요)</p>
       {out}
       <p className="text-xs text-[#999] mt-3">100일은 태어난 날을 1일로 세는 우리나라 방식이에요.</p>
     </Box>

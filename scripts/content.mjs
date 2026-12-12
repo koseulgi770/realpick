@@ -188,7 +188,9 @@ footer{border-top:1px solid #1E1E1E;padding:20px 0;font-size:13px;text-align:cen
 <h2>2. 쿠키와 광고</h2><p>사이트는 Google 애드센스 광고를 싣고 있어요. Google을 포함한 외부 업체는 쿠키를 사용해 방문자가 이 사이트나 다른 사이트를 방문한 기록을 바탕으로 광고를 보여줄 수 있어요. 방문자는 <a href="https://adssettings.google.com" rel="noopener">Google 광고 설정</a>에서 맞춤 광고를 끌 수 있고, <a href="https://policies.google.com/technologies/ads" rel="noopener">Google 광고 정책</a>에서 자세한 내용을 볼 수 있어요.</p>
 <h2>3. 방문 통계</h2><p>사이트 개선을 위해 방문 수, 접속 기기 같은 익명 통계를 볼 수 있어요. 이 정보로 개인을 알아볼 수는 없어요.</p>
 <h2>4. 문의</h2><p>개인정보 관련 문의는 <a href="/contact/">연락처</a> 페이지를 이용해 주세요.</p>
-<h2>5. 정보 이용 안내</h2><p>사이트의 지원금·제도·건강 정보와 계산 결과는 참고용이에요. 실제 지원 여부와 금액은 각 기관에, 아기 건강은 의료진에게 꼭 확인해 주세요. 사이트 정보로 생긴 결정의 책임은 이용자에게 있어요.</p>
+<h2>5. 기기 저장소(localStorage) 이용 안내</h2><p>출산 준비물 체크리스트 선택 내역, 임신 주수 기록 같은 편의 기능 데이터는 서버로 보내거나 수집하지 않아요. 이용자 기기의 브라우저 저장소(localStorage)에만 저장되고, 브라우저 기록이나 사이트 데이터를 지우면 초기화돼요.</p>
+<h2>6. 도구에서 고른 사진 처리 안내</h2><p>'각도법 셀프 측정기' 등에서 이용자가 고른 초음파 사진 같은 이미지 파일은 이용자 기기의 브라우저 안에서만 화면에 보여 줘요. 외부 서버로 올리거나 저장하지 않아요.</p>
+<h2>7. 정보 이용 안내</h2><p>사이트의 지원금·제도·건강 정보와 계산 결과는 참고용이에요. 실제 지원 여부와 금액은 각 기관에, 아기 건강은 의료진에게 꼭 확인해 주세요. 사이트 정보로 생긴 결정의 책임은 이용자에게 있어요.</p>
 <p>시행일: 2026년 12월 12일</p>`],
   };
   for (const [slug, [title, body]] of Object.entries(required)) {
@@ -205,7 +207,7 @@ footer{border-top:1px solid #1E1E1E;padding:20px 0;font-size:13px;text-align:cen
   const staticHome = `<div id="root"><h1>임신·출산 혜택 계산기</h1><p>2026년 최신 정책 기준으로 받을 수 있는 혜택을 계산해 드립니다.</p>${listBlock("info")}${listBlock("column")}${listBlock("item")}<p><a href="/about/">소개</a> <a href="/contact/">연락처</a> <a href="/privacy/">개인정보처리방침</a></p></div>`;
   // Tool pages: SPA shell at their own URL (React Router renders the tool).
   const TOOLINFO = JSON.parse(fs.readFileSync(path.join(root, "src/content/tools.json"), "utf8"));
-  const TOOLS = Object.fromEntries(Object.entries(TOOLINFO).map(([k, v]) => [`/tools/${k}/`, [v.title, v.desc, `<h1>${esc(v.title)}</h1><p>${esc(v.desc)}</p><h2>이렇게 계산해요</h2><p>${esc(v.intro)}</p><h2>자주 묻는 질문</h2>${v.faq.map(([q, a]) => `<h3>${esc(q)}</h3><p>${esc(a)}</p>`).join("")}`]]));
+  const TOOLS = Object.fromEntries(Object.entries(TOOLINFO).map(([k, v]) => [`/tools/${k}/`, [v.title, v.desc, `<h1>${esc(v.title)}</h1><p>${esc(v.desc)}</p><h2>이렇게 계산해요</h2><p>${esc(v.intro)}</p>${v.guide ? `<h2>${esc(v.guideTitle)}</h2>${v.guide.map(g => `<p>${esc(g).replace(/\*\*([^*]+)\*\*/g, '<span class="rp-kwd">$1</span>').replace(/==([^=]+)==/g, '<span class="rp-hl">$1</span>')}</p>`).join("")}<p><small>${esc(v.note || "")}</small></p>` : ""}<h2>자주 묻는 질문</h2>${v.faq.map(([q, a]) => `<h3>${esc(q)}</h3><p>${esc(a)}</p>`).join("")}`]]));
   for (const [rel, [t, d, html]] of Object.entries(TOOLS)) {
     const f = path.join(dist, rel, "index.html");
     fs.mkdirSync(path.dirname(f), { recursive: true });

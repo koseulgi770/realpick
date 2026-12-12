@@ -6,7 +6,13 @@ import GenderHub from '@/components/GenderHub';
 import tools from '@/content/tools.json';
 import content from '@/content/posts.json';
 
-type Info = { title: string; desc: string; intro: string; faq: string[][]; related: string[] };
+type Info = { title: string; desc: string; intro: string; faq: string[][]; related: string[]; guideTitle?: string; guide?: string[]; note?: string };
+
+const Rich = ({ t }: { t: string }) => (
+  <>{t.split(/(\*\*[^*]+\*\*|==[^=]+==)/).map((x, k) =>
+    x.startsWith('**') ? <span key={k} className="rp-kwd">{x.slice(2, -2)}</span>
+      : x.startsWith('==') ? <span key={k} className="rp-hl">{x.slice(2, -2)}</span> : x)}</>
+);
 
 const Benefit = () => (
   <section className="bg-[#00704A] border border-[#1E1E1E] rounded-lg p-6 text-white">
@@ -46,6 +52,13 @@ const ToolPage = () => {
           <h2 className="font-bold text-lg mb-2">이렇게 계산해요</h2>
           <p className="text-[15px] leading-7">{info.intro}</p>
         </section>
+        {info.guide && (
+          <section className="bg-[#FAF8F3] border-[1.5px] border-[#1E1E1E] rounded-lg p-5 text-[15px] leading-7 text-[#333]">
+            <h2 className="font-bold text-lg text-[#1E1E1E] mb-2">{info.guideTitle}</h2>
+            {info.guide.map((g, k) => <p key={k} className={k ? 'mt-3' : ''}><Rich t={g} /></p>)}
+            {info.note && <p className="mt-4 text-xs text-[#666]">{info.note}</p>}
+          </section>
+        )}
         <section className="bg-[#FAF8F3] border border-[#1E1E1E] rounded-lg divide-y divide-[#1E1E1E]">
           <h2 className="font-bold text-lg p-5 pb-3">자주 묻는 질문</h2>
           {info.faq.map(([q, a]) => (
