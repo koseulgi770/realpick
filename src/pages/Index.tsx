@@ -106,12 +106,15 @@ const Index = () => {
                 <h2 className="text-lg font-extrabold">육아 정보</h2>
                 <a href="/info/" className="text-sm">더 보기 →</a>
               </div>
-              <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-2.5 md:gap-3.5">
                 {info.map(p => (
-                  <a key={p.slug} href={p.url} className="bg-[#FAF8F3] border border-[#1E1E1E] rounded-lg overflow-hidden">
-                    {p.image ? <img src={p.image} alt="" loading="lazy" className="w-full aspect-[16/10] object-cover border-b border-[#1E1E1E]" /> : <div className="h-16 bg-secondary" />}
-                    <p className="px-4 pt-3 font-semibold leading-snug">{p.title}</p>
-                    <p className="px-4 pb-4 pt-1 text-xs text-[#00704A]">육아 정보</p>
+                  <a key={p.slug} href={p.url} className="grid grid-cols-[108px_1fr] md:grid-cols-[132px_1fr] min-h-[112px] bg-[#FAF8F3] hover:bg-[#F6E596] border border-[#1E1E1E] rounded-md overflow-hidden">
+                    <span className="border-r border-[#1E1E1E] bg-[#EFECE6]">{p.image && <img src={p.image} alt={p.title} loading="lazy" className="w-full h-full object-cover" />}</span>
+                    <span className="flex flex-col justify-center min-w-0 px-3.5 py-3 md:px-4 md:py-3.5">
+                      <span className="text-xs font-bold text-[#00704A] mb-1">육아 정보 · {Math.max(2, Math.round(((p as { body?: string }).body || '').length / 500))}분 읽기</span>
+                      <b className="text-[15px] md:text-base font-extrabold leading-snug [word-break:keep-all] line-clamp-2">{p.title}</b>
+                      <span className="mt-1 text-[13px] text-[#555] truncate">{p.summary}</span>
+                    </span>
                   </a>
                 ))}
               </div>
