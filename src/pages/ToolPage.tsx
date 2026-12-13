@@ -23,6 +23,16 @@ const Benefit = () => (
 );
 const Month = () => <HomeExtras namingUrl="/naming/" />;
 
+const NEXT = [['/tools/due-date/', '출산 예정일 계산기', '임신 주수·분만 예정일 바로 확인'], ['/?start=1', '2027 출산·육아 혜택 계산기', '우리 집 지원금 미리 계산'], ['/info/newborn-first-month/', '신생아 첫 달 준비물 정리', '조리원 퇴소 전 필수 체크']];
+const Explore = () => (
+  <section className="pt-4">
+    <p className="text-[13px] font-extrabold text-[#555]">이어서 확인해 보세요</p>
+    <div className="mt-2 border-t border-[#1E1E1E]">
+      {NEXT.map(([h, t, d]) => <a key={h} href={h} className="flex items-center justify-between gap-3 py-4 border-b border-[#1E1E1E] bg-transparent"><span><b className="block text-[16px]">{t}</b><span className="block text-[13px] text-[#555] mt-0.5">{d}</span></span><span className="text-lg font-bold">→</span></a>)}
+    </div>
+  </section>
+);
+
 const NAV = [['/', '혜택 계산기'], ['/info/', '육아 정보'], ['/column/', '육아 칼럼'], ['/item/', '육아템'], ['/naming/', '이름 짓기']];
 
 const ToolPage = () => {
@@ -48,6 +58,7 @@ const ToolPage = () => {
           <p className="mt-2 text-[15px] text-[#333]">{info.desc}</p>
         </div>
         <Tool />
+        {id === 'gender' ? <Explore /> : <>
         <section className="bg-[#FAF8F3] border border-[#1E1E1E] rounded-lg p-5">
           <h2 className="font-bold text-lg mb-2">이렇게 계산해요</h2>
           <p className="text-[15px] leading-7">{info.intro}</p>
@@ -74,6 +85,7 @@ const ToolPage = () => {
           </section>
         )}
         <a href="/" className="block text-center rounded-md border border-[#1E1E1E] bg-[#FAF8F3] py-3 font-bold">다른 도구 보기</a>
+        </>}
       </main>
       <footer className="border-t border-[#1E1E1E] mt-8 py-6 text-center text-sm">
         <a href="/about/">소개</a> · <a href="/contact/">연락처</a> · <a href="/privacy/">개인정보처리방침</a>

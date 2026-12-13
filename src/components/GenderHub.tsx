@@ -135,6 +135,26 @@ const SUBS = [
   ['12~13주 각도법 셀프 측정기', '초음파 사진 위에 척추선과 결절선을 직접 맞춰 보는 도구예요.'],
 ];
 
+const TIPS: { t: string; faq: string[][] }[] = [
+  { t: '엄마 나이와 임신한 달을 더해 아들·딸을 점쳐 보는 오래된 표예요. ==의학적 근거는 없으니 재미로만 즐겨 주세요.==',
+    faq: [['맞을 확률이 높나요?', '아니요. 근거가 확인되지 않은 속설이라 반반 정도로 생각하면 돼요.'],
+      ['성별은 언제 알 수 있나요?', '병원 초음파나 검사로 알 수 있어요. 시기는 담당 의사와 상의해 보세요.'],
+      ['나이는 만 나이로 넣나요?', '옛 속설이라 한국 나이로 넣는 방식이에요.']] },
+  { t: '입덧, 배 모양, 음식 취향 등 임신 중 몸의 변화로 성별을 추측하는 대표적인 속설을 모았어요. ==호르몬과 체형 영향이 커서 재미로만 확인해 주세요.==',
+    faq: [['입덧이 심하면 정말 딸인가요?', '입덧 정도는 사람마다, 임신마다 크게 달라요. 성별을 판단할 근거로 보기는 어려워요.'],
+      ['배 모양이 뾰족하면 아들인가요?', '배 모양은 엄마 체형과 근육, 아기 위치에 따라 달라져요. 성별과의 관계는 확인되지 않았어요.'],
+      ['태아 심박수로도 구분할 수 있나요?', '심박수는 주수와 측정 시점에 따라 계속 바뀌어서 성별을 구분하는 기준이 되지 못해요.']] },
+  { t: '예로부터 전해지는 과일·동물·자연물 태몽 풀이를 바탕으로 가볍게 풀어보는 해몽이에요. ==집안과 지역마다 해석이 다를 수 있어요.==',
+    faq: [['태몽은 꼭 엄마만 꾸나요?', '아니요. 아빠나 할머니 등 가족이 꾼 꿈도 태몽으로 이야기하는 경우가 많아요.'],
+      ['태몽이 아예 없으면 어떡하나요?', '태몽을 꾸지 않거나 기억나지 않는 경우도 흔해요. 아기와는 아무 관계가 없으니 걱정하지 않아도 돼요.'],
+      ['같은 꿈도 상황에 따라 풀이가 다른가요?', '네. 꿈의 분위기, 색깔, 집안 풀이 방식에 따라 다르게 보기도 해요.']] },
+  { t: '11~14주 초음파 옆모습에서 생식기 결절(넙)이 척추와 이루는 각도가 30도 이상이면 아들, 그 아래면 딸로 보는 이론이에요. ==초음파 각도에 따라 오차가 큽니다.==',
+    faq: [['몇 주 차 초음파 사진이 가장 잘 보이나요?', '이 이론은 11~14주 옆모습 사진을 기준으로 해요. 아기 몸 전체가 옆으로 또렷하게 보이는 사진이 좋아요.'],
+      ['아기가 반대쪽을 보고 있으면 어떻게 하나요?', '측정기의 \'아기 방향 좌우 반전\' 버튼을 누르면 사진을 뒤집어서 맞출 수 있어요.'],
+      ['올린 초음파 사진은 서버에 저장되나요?', '아니요. 사진은 내 기기 화면 안에서만 보여요. 서버로 보내거나 저장하지 않아요.']] },
+];
+const rich = (t: string) => t.split(/(==[^=]+==)/).map((x, k) => x.startsWith('==') ? <span key={k} className="rp-hl">{x.slice(2, -2)}</span> : x);
+
 const GenderHub = () => {
   const [tab, setTab] = useState(0);
   const q = typeof location !== 'undefined' ? new URLSearchParams(location.search) : null;
@@ -276,6 +296,25 @@ const GenderHub = () => {
         {note && <p className="mt-2 text-center text-[13px] text-[#00704A] font-bold">{note}</p>}
       </section>
 
+      <section className={`${box} p-5`}>
+        <span className="inline-block bg-[#F6E596] border border-[#1E1E1E] rounded-full px-2.5 py-0.5 text-xs font-extrabold">{TABS[tab]}</span>
+        <h2 className="mt-2 font-extrabold text-lg">이렇게 계산해요</h2>
+        <p className="mt-1 text-[15px] leading-7 text-[#333]">{rich(TIPS[tab].t)}</p>
+        <h3 className="mt-5 font-extrabold text-[16px]">자주 묻는 질문</h3>
+        <div className="mt-1 divide-y divide-[#1E1E1E] border-y border-[#1E1E1E]">
+          {TIPS[tab].faq.map(([q2, a2]) => (
+            <details key={q2} className="py-3"><summary className="font-bold text-[15px] cursor-pointer">{q2}</summary><p className="mt-1.5 text-[14px] leading-7">{a2}</p></details>
+          ))}
+        </div>
+      </section>
+      <section className={`${box} p-5 text-[14px] leading-7 text-[#333]`}>
+        <h3 className="font-extrabold text-base text-[#1E1E1E] mb-2">성별 속설과 각도법, 실제로 얼마나 맞을까?</h3>
+        <p><span className="rp-kwd">중국식 성별 달력</span>은 엄마 나이와 임신한 달을 더해 아들·딸을 점치는 오래된 이야기예요. 나라마다 표가 조금씩 다르고, 한국 나이와 음력 달을 쓰는지에 따라서도 결과가 바뀌어요. <span className="rp-hl">과학적으로 맞는다는 근거는 확인되지 않았어요.</span></p>
+        <p className="mt-2"><span className="rp-kwd">입덧 세기, 당기는 음식, 배 모양, 피부 변화</span> 같은 속설도 마찬가지예요. 이런 변화는 임신 중 호르몬, 엄마의 체형, 첫째인지 둘째인지, 아기 위치 등 여러 이유로 생겨서 성별과 바로 연결하기 어려워요. 태아 심박수가 140회보다 빠르면 딸이라는 이야기도 널리 퍼져 있지만, <span className="rp-hl">심박수는 주수와 측정 시점에 따라 계속 바뀌어요.</span></p>
+        <p className="mt-2"><span className="rp-kwd">태몽</span>은 아기를 기다리는 가족의 마음이 담긴 문화예요. 같은 꿈도 집안과 지역마다 풀이가 다르니 <span className="rp-hl">정답을 찾기보다 이야기 나누는 재미로 즐겨 주세요.</span></p>
+        <p className="mt-2"><span className="rp-kwd">각도법(넙 이론)</span>은 11~14주 초음파 옆모습에서 생식기 결절이 척추와 이루는 각도를 보는 방법이에요. 아기 자세, 사진 각도, 화질에 따라 선을 긋는 위치가 달라지기 쉬워서 같은 사진도 사람마다 다르게 볼 수 있어요. <span className="rp-hl">정확한 성별은 병원 진료에서 확인하는 것이 가장 확실해요.</span></p>
+        <p className="mt-3 text-xs text-[#666]">※ 이 페이지의 모든 테스트와 측정기는 재미와 참고용이며, 의학적 진단이 아니에요.</p>
+      </section>
       <section className="bg-[#A9C2D1] border border-[#1E1E1E] rounded-lg p-5 flex flex-wrap items-center justify-between gap-3.5">
         <div>
           <span className="inline-block bg-[#F6E596] border border-[#1E1E1E] rounded-full px-2.5 py-0.5 text-xs font-extrabold">아기연구소</span>
@@ -285,14 +324,6 @@ const GenderHub = () => {
         <a href="https://agi-lab.agi-lab-server.workers.dev/?ref=therealpick" target="_blank" rel="noopener" className="bg-[#D15B2E] text-white border border-[#1E1E1E] rounded-md px-4 py-2.5 font-extrabold text-sm">무료로 보기 →</a>
       </section>
 
-      <section className={`${box} p-5 text-[14px] leading-7 text-[#333]`}>
-        <h3 className="font-extrabold text-base text-[#1E1E1E] mb-2">성별 속설과 각도법, 실제로 얼마나 맞을까?</h3>
-        <p><span className="rp-kwd">중국식 성별 달력</span>은 엄마 나이와 임신한 달을 더해 아들·딸을 점치는 오래된 이야기예요. 나라마다 표가 조금씩 다르고, 한국 나이와 음력 달을 쓰는지에 따라서도 결과가 바뀌어요. <span className="rp-hl">과학적으로 맞는다는 근거는 확인되지 않았어요.</span></p>
-        <p className="mt-2"><span className="rp-kwd">입덧 세기, 당기는 음식, 배 모양, 피부 변화</span> 같은 속설도 마찬가지예요. 이런 변화는 임신 중 호르몬, 엄마의 체형, 첫째인지 둘째인지, 아기 위치 등 여러 이유로 생겨서 성별과 바로 연결하기 어려워요. 태아 심박수가 140회보다 빠르면 딸이라는 이야기도 널리 퍼져 있지만, <span className="rp-hl">심박수는 주수와 측정 시점에 따라 계속 바뀌어요.</span></p>
-        <p className="mt-2"><span className="rp-kwd">태몽</span>은 아기를 기다리는 가족의 마음이 담긴 문화예요. 같은 꿈도 집안과 지역마다 풀이가 다르니 <span className="rp-hl">정답을 찾기보다 이야기 나누는 재미로 즐겨 주세요.</span></p>
-        <p className="mt-2"><span className="rp-kwd">각도법(넙 이론)</span>은 11~14주 초음파 옆모습에서 생식기 결절이 척추와 이루는 각도를 보는 방법이에요. 아기 자세, 사진 각도, 화질에 따라 선을 긋는 위치가 달라지기 쉬워서 같은 사진도 사람마다 다르게 볼 수 있어요. <span className="rp-hl">정확한 성별은 병원 진료에서 확인하는 것이 가장 확실해요.</span></p>
-        <p className="mt-3 text-xs text-[#666]">※ 이 페이지의 모든 테스트와 측정기는 재미와 참고용이며, 의학적 진단이 아니에요.</p>
-      </section>
     </div>
   );
 };
