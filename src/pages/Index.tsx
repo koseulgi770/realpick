@@ -95,7 +95,7 @@ const Index = () => {
           <h1 className="sr-only">우리 아기 맞이, 챙길 것만 쉽게 - 임신·출산 혜택 계산기</h1>
 
           <div className="flex flex-wrap gap-2">
-            {[['출생신고','/info/'],['이름 짓기','/column/'],['신생아 준비','/info/'],['검진·접종','/info/'],['산후조리','/info/']].map(([t,u]) => (
+            {[['출생신고','/info/birth-registration/'],['이름 짓기','/column/naming-5-checks/'],['신생아 준비','/info/newborn-first-month/'],['검진·접종','/info/'],['산후조리','/column/postpartum-center/']].map(([t,u]) => (
               <a key={t} href={u} className="border border-[#1E1E1E] bg-[#FAF8F3] rounded-md px-4 py-1 text-sm hover:bg-[#F6E596]">{t}</a>
             ))}
           </div>
