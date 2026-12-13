@@ -39,7 +39,7 @@ function md(body) {
   let list = null;
   let para = [];
   let table = [];
-  const inl = (x) => esc(x).replace(/\*\*(.+?)\*\*/g, "<b>$1</b>");
+  const inl = (x) => esc(x).replace(/\*\*(.+?)\*\*/g, "<b>$1</b>").replace(/==(.+?)==/g, "<span class=\"rp-hl\">$1</span>").replace(/\[([^\]]+)\]\((\/[^)\s]*)\)/g, "<a href=\"$2\">$1</a>");
   const endTable = () => {
     if (!table.length) return;
     const rows = table.filter((r) => !/^\|?\s*:?-{2,}/.test(r)).map((r) => r.replace(/^\||\|$/g, "").split("|").map((c) => c.trim()));
