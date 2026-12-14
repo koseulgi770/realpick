@@ -32,6 +32,17 @@
       "url": "/column/naming-5-checks/"
     },
     {
+      "slug": "name-hanja",
+      "title": "대법원 인명용 한자, 이름에 못 쓰는 글자",
+      "category": "info",
+      "summary": "출생신고에 쓸 수 있는 한자 확인하는 법",
+      "order": 3,
+      "published": false,
+      "date": "2026-12-14",
+      "image": "/images/posts/name-hanja.jpg",
+      "url": "/info/name-hanja/"
+    },
+    {
       "slug": "dollimja",
       "title": "돌림자, 꼭 따라야 할까",
       "category": "column",
@@ -96,6 +107,17 @@
       "date": "2026-12-12",
       "image": "/images/posts/newborn-first-month.jpg",
       "url": "/info/newborn-first-month/"
+    },
+    {
+      "slug": "infant-checkup",
+      "title": "영유아 건강검진 시기와 받는 법",
+      "category": "info",
+      "summary": "무엇을 보고, 어디서, 놓치지 않는 법",
+      "order": 11,
+      "published": false,
+      "date": "2026-12-14",
+      "image": "/images/posts/infant-checkup.jpg",
+      "url": "/info/infant-checkup/"
     },
     {
       "slug": "snack-10month",
