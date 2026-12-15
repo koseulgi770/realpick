@@ -76,6 +76,17 @@
       "url": "/column/naming-timing/"
     },
     {
+      "slug": "rename",
+      "title": "아이 개명은 언제, 어떻게 하나",
+      "category": "info",
+      "summary": "신청 장소, 준비물, 허가 후 할 일",
+      "order": 7,
+      "published": false,
+      "date": "2026-12-15",
+      "image": "/images/posts/rename.jpg",
+      "url": "/info/rename/"
+    },
+    {
       "slug": "newborn-registration-order",
       "title": "신생아 주민등록·건강보험 등록 순서",
       "category": "info",
@@ -118,6 +129,17 @@
       "date": "2026-12-14",
       "image": "/images/posts/infant-checkup.jpg",
       "url": "/info/infant-checkup/"
+    },
+    {
+      "slug": "vaccination-schedule",
+      "title": "아기 예방접종 일정 한눈에 보기",
+      "category": "info",
+      "summary": "태어나자마자부터 돌 전후까지",
+      "order": 12,
+      "published": false,
+      "date": "2026-12-15",
+      "image": "/images/posts/vaccination-schedule.jpg",
+      "url": "/info/vaccination-schedule/"
     },
     {
       "slug": "snack-10month",
