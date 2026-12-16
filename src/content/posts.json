@@ -195,6 +195,61 @@
       "date": "2026-12-11",
       "image": "/images/posts/baby-heat-rash.jpg",
       "url": "/info/baby-heat-rash/"
+    },
+    {
+      "slug": "stroller-guide",
+      "title": "신생아 유모차 고르는 법, 디럭스·절충형·휴대용 비교",
+      "category": "item",
+      "summary": "유형별 차이, 구매 전 체크 4가지, 사는 시기",
+      "order": 24,
+      "published": false,
+      "date": "2026-12-17",
+      "image": "/images/posts/stroller-guide.jpg",
+      "url": "/item/stroller-guide/"
+    },
+    {
+      "slug": "carseat-guide",
+      "title": "신생아 카시트 고르는 법, 바구니형과 회전형 비교",
+      "category": "item",
+      "summary": "설치 방식 확인, 안전 인증, 중고 주의점",
+      "order": 25,
+      "published": false,
+      "date": "2026-12-17",
+      "image": "/images/posts/carseat-guide.jpg",
+      "url": "/item/carseat-guide/"
+    },
+    {
+      "slug": "baby-bottle-guide",
+      "title": "젖병·젖꼭지 준비, 유리·PPSU·실리콘 무엇이 좋을까",
+      "category": "item",
+      "summary": "소재별 차이, 용량과 개수, 젖꼭지 단계",
+      "order": 26,
+      "published": false,
+      "date": "2026-12-17",
+      "image": "/images/posts/baby-bottle-guide.jpg",
+      "url": "/item/baby-bottle-guide/"
+    },
+    {
+      "slug": "postpartum-helper",
+      "title": "산후도우미 정부 지원, 신청 시기와 준비 서류",
+      "category": "column",
+      "summary": "신청 기간, 서류, 도와주는 일과 아닌 일",
+      "order": 36,
+      "published": false,
+      "date": "2026-12-17",
+      "image": "/images/posts/postpartum-helper.jpg",
+      "url": "/column/postpartum-helper/"
+    },
+    {
+      "slug": "postpartum-center-prep",
+      "title": "산후조리원 들어가기 전, 준비물과 환불 기준 확인",
+      "category": "column",
+      "summary": "준비물, 환불 기준, 가족 예방접종",
+      "order": 37,
+      "published": false,
+      "date": "2026-12-17",
+      "image": "/images/posts/postpartum-center-prep.jpg",
+      "url": "/column/postpartum-center-prep/"
     }
   ]
 }

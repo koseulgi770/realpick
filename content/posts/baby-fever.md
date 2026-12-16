@@ -5,7 +5,7 @@ category: info
 summary: 체온 재는 법, 바로 병원 가야 할 때
 order: 18
 published: false
-date: 2026-12-17
+date: 2026-12-19
 ---
 > 아기 열은 숫자보다 아기 상태가 더 중요하고, 어린 아기일수록 열이 나면 바로 진료를 받는 게 원칙이에요.
 

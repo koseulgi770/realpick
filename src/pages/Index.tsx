@@ -254,13 +254,13 @@ const Index = () => {
               {step === 5 && (
                 <div>
                   <h2 className="section-title">가구 소득 수준을 선택해주세요</h2>
-                  <p className="text-sm text-muted-foreground mb-4">중위소득 기준 (2026년 4인가구 기준 약 609만원)</p>
+                  <p className="text-sm text-muted-foreground mb-4">중위소득 기준 (2026년 4인가구 기준 월 약 649만원)</p>
                   <div className="space-y-3">
                     {[
                       { value: 'under50' as const, label: '중위소득 50% 이하', desc: '기초생활수급·차상위' },
-                      { value: 'under100' as const, label: '중위소득 100% 이하', desc: '약 609만원 이하' },
-                      { value: 'under150' as const, label: '중위소득 150% 이하', desc: '약 914만원 이하' },
-                      { value: 'over150' as const, label: '중위소득 150% 초과', desc: '약 914만원 초과' },
+                      { value: 'under100' as const, label: '중위소득 100% 이하', desc: '4인 가구 월 약 649만원 이하' },
+                      { value: 'under150' as const, label: '중위소득 150% 이하', desc: '4인 가구 월 약 974만원 이하' },
+                      { value: 'over150' as const, label: '중위소득 150% 초과', desc: '4인 가구 월 약 974만원 초과' },
                     ].map(opt => (
                       <OptionButton
                         key={opt.value}
@@ -304,7 +304,7 @@ const Index = () => {
                   <div className="space-y-3">
                     {[
                       { value: 'highRisk', label: '고위험 임산부', desc: '임신 합병증 등 고위험 진단' },
-                      { value: 'youngParent', label: '청년 임산부 (만 34세 이하)', desc: '청년 특별 지원 대상' },
+                      { value: 'teenMother', label: '청소년산모 (만 19세 이하)', desc: '임신 확인일 기준' },
                     ].map(opt => (
                       <OptionButton
                         key={opt.value}
@@ -345,7 +345,6 @@ const Index = () => {
             benefits={results.benefits}
             totalEstimate={results.totalEstimate}
             onReset={handleReset}
-            region={input.region}
           />
         )}
       </div>

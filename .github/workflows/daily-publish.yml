@@ -1,10 +1,13 @@
-# Every day at 00:05 KST: if a post's date has come, record it and commit,
+# GitHub often starts scheduled runs many hours late, so ask several times a day.
+# A run with nothing new changes nothing. KST 00:17, 03:17, ... every 3 hours. If a post's date has come, record it and commit,
 # so Netlify rebuilds the site and the post goes live.
 name: daily-publish
 on:
   schedule:
-    - cron: "5 15 * * *"
+    - cron: "17 */3 * * *"
   workflow_dispatch:
+concurrency:
+  group: daily-publish
 permissions:
   contents: write
 jobs:

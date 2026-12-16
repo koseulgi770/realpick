@@ -6,7 +6,6 @@ interface BenefitResultsProps {
   benefits: Benefit[];
   totalEstimate: string;
   onReset: () => void;
-  region?: string;
 }
 
 const categoryIcons: Record<string, React.ReactNode> = {
@@ -25,31 +24,19 @@ const categoryColors: Record<string, string> = {
   '지자체 특화': 'bg-sage/30 text-foreground',
 };
 
-// 지역별 블로그 글 매핑
-const regionalBlogPosts: Record<string, { title: string; url: string; desc: string }> = {
-  '부산': {
-    title: '부산출산혜택 2026 최신판 1000만원 진짜 줄까?',
-    url: 'https://iksgi77.blogspot.com/2026/05/2026-1000.html',
-    desc: '부산 중구 천만원 출산장려금 실제 받는 방법',
-  },
-  '광주': {
-    title: '광주임산부혜택 2026 최신판 출산지원금',
-    url: 'https://iksgi77.blogspot.com/2026/05/2026_0919592916.html',
-    desc: '광주시 출산지원금 50만원 상생카드 받는 방법',
-  },
-  '인천': {
-    title: '인천임산부혜택 2026 최신판 출산지원금 1억?',
-    url: 'https://iksgi77.blogspot.com/2026/05/2026-1.html',
-    desc: '인천 출산지원금 최대 1억 실제로 받을 수 있을까',
-  },
-};
+// 결과와 이어지는 사이트 안의 글
+const relatedPosts = [
+  { title: '출생신고 준비물과 기한', url: '/info/birth-registration/', desc: '지원금 신청의 첫 단계' },
+  { title: '출생신고 다음에 할 일 순서', url: '/info/newborn-registration-order/', desc: '건강보험, 지원금, 통장, 여권' },
+  { title: '산후조리원 고를 때 확인할 것', url: '/column/postpartum-center/', desc: '신생아실, 비용, 환불 규정' },
+];
 
-// 제휴/공식 신청 링크
+// 공식 신청 링크
 const affiliateLinks = [
   {
-    name: '국민행복카드 발급 신청방법',
-    desc: '임신 바우처 100만원 받는 필수 카드',
-    url: 'https://iksgi77.blogspot.com/2026/05/blog-post_26.html',
+    name: '국민행복카드 바우처 안내',
+    desc: '국민건강보험공단 임신·출산 진료비 지원',
+    url: 'https://www.nhis.or.kr',
     emoji: '💳',
     highlight: true,
   },
@@ -76,7 +63,7 @@ const affiliateLinks = [
   },
 ];
 
-const BenefitResults = ({ benefits, totalEstimate, onReset, region = '' }: BenefitResultsProps) => {
+const BenefitResults = ({ benefits, totalEstimate, onReset }: BenefitResultsProps) => {
   const categories = [...new Set(benefits.map(b => b.category))];
 
   // 카카오톡 공유
@@ -98,17 +85,16 @@ const BenefitResults = ({ benefits, totalEstimate, onReset, region = '' }: Benef
     alert('링크가 복사됐어요! 친구에게 공유해보세요 😊');
   };
 
-  // 지역별 관련 글
-  const matchedPost = Object.entries(regionalBlogPosts).find(([r]) => region.includes(r));
-
   return (
     <div className="space-y-8 animate-in fade-in duration-500">
       {/* Total */}
       <div className="text-center bg-primary/5 rounded-2xl p-8 border border-primary/20">
-        <p className="text-muted-foreground mb-2">예상 최대 수령 총액</p>
+        <p className="text-muted-foreground mb-2">예상 최대 지원 총액</p>
         <p className="text-4xl font-bold text-primary">{totalEstimate}</p>
         <p className="text-sm text-muted-foreground mt-2">
-          * 실제 수령액은 개인 상황에 따라 달라질 수 있습니다
+          2026년 출생아 기준으로, 조건을 모두 채워 최대로 받는 경우예요. 바우처와 할인 금액도 들어 있어요.<br />
+          2027년 출생아는 2027년 7월부터 지원 제도가 바뀔 예정이라 금액이 달라질 수 있어요.<br />
+          확인일 2026년 12월 16일. 신청 전에 주민센터나 복지로에서 꼭 확인해 주세요.
         </p>
       </div>
 
@@ -184,56 +170,20 @@ const BenefitResults = ({ benefits, totalEstimate, onReset, region = '' }: Benef
         </div>
       </div>
 
-      {/* 지역별 관련 글 */}
-      {matchedPost && (
-        <div>
-          <h2 className="section-title">📖 {matchedPost[0]} 지역 상세 정보</h2>
-          <a
-            href={matchedPost[1].url}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="benefit-card hover:border-primary/50 group block transition-all"
-          >
-            <div className="flex items-start gap-3">
-              <span className="text-2xl">📝</span>
-              <div className="flex-1">
-                <p className="font-semibold text-foreground group-hover:text-primary transition-colors text-sm">{matchedPost[1].title}</p>
-                <p className="text-xs text-muted-foreground mt-1">{matchedPost[1].desc}</p>
-              </div>
-              <ExternalLink className="w-4 h-4 text-muted-foreground group-hover:text-primary transition-colors shrink-0" />
-            </div>
-          </a>
-        </div>
-      )}
-
-      {/* 블로그 더보기 */}
+      {/* 관련 글 */}
       <div>
-        <h2 className="section-title">📚 관련 글 더보기</h2>
+        <h2 className="section-title">📚 같이 보면 좋은 글</h2>
         <div className="space-y-3">
-          {Object.entries(regionalBlogPosts).map(([region, post]) => (
+          {relatedPosts.map(post => (
             <a
-              key={region}
+              key={post.url}
               href={post.url}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="benefit-card flex items-center gap-3 hover:border-primary/50 group transition-all"
+              className="benefit-card hover:border-primary/50 group block transition-all"
             >
-              <span className="text-2xl">📍</span>
-              <div className="flex-1">
-                <p className="font-semibold text-foreground group-hover:text-primary transition-colors text-sm">{post.title}</p>
-                <p className="text-xs text-muted-foreground mt-0.5">{post.desc}</p>
-              </div>
-              <ExternalLink className="w-4 h-4 text-muted-foreground group-hover:text-primary transition-colors shrink-0" />
+              <p className="font-semibold text-foreground group-hover:text-primary transition-colors text-sm">{post.title}</p>
+              <p className="text-xs text-muted-foreground mt-0.5">{post.desc}</p>
             </a>
           ))}
-          <a
-            href="https://iksgi77.blogspot.com"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="benefit-card flex items-center justify-center gap-2 hover:border-primary/50 group transition-all text-sm font-semibold text-primary"
-          >
-            블로그에서 글 더보기 →
-          </a>
         </div>
       </div>
 

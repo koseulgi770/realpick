@@ -39,7 +39,7 @@ function md(body) {
   let list = null;
   let para = [];
   let table = [];
-  const inl = (x) => esc(x).replace(/\*\*(.+?)\*\*/g, "<b>$1</b>").replace(/==(.+?)==/g, "<span class=\"rp-hl\">$1</span>").replace(/\[([^\]]+)\]\((\/[^)\s]*)\)/g, "<a href=\"$2\">$1</a>");
+  const inl = (x) => esc(x).replace(/\*\*(.+?)\*\*/g, "<b>$1</b>").replace(/==(.+?)==/g, "<span class=\"rp-hl\">$1</span>").replace(/\[([^\]]+)\]\((\/[^)\s]*)\)/g, "<a href=\"$2\">$1</a>").replace(/\[([^\]]+)\]\((https:\/\/[^)\s]+)\)/g, "<a href=\"$2\" target=\"_blank\" rel=\"noopener\">$1</a>");
   const endTable = () => {
     if (!table.length) return;
     const rows = table.filter((r) => !/^\|?\s*:?-{2,}/.test(r)).map((r) => r.replace(/^\||\|$/g, "").split("|").map((c) => c.trim()));
@@ -147,7 +147,7 @@ footer{border-top:1px solid #1E1E1E;padding:20px 0;font-size:13px;text-align:cen
   const chipJs = `<script>document.querySelectorAll('.chips span').forEach(c=>c.onclick=()=>{document.querySelectorAll('.chips span').forEach(x=>x.classList.toggle('on',x===c));c.scrollIntoView({behavior:'smooth',inline:'center',block:'nearest'});const r=c.dataset.k&&new RegExp(c.dataset.k);document.querySelectorAll('.cards li').forEach(li=>li.style.display=!r||r.test(li.textContent)?'':'none')})</script>`;
   const monthBar = `<div class="mbar"><div class="mtop"><b id="mv">전체 보기</b><span id="mall">전체</span></div><input id="mr" type="range" min="0" max="12" step="1" value="0"><div class="mtick"><span>0</span><span>3</span><span>6</span><span>9</span><span>12개월</span></div></div>`;
   const monthJs = `<script>(()=>{const r=document.getElementById('mr'),v=document.getElementById('mv'),a=document.getElementById('mall');const G=[[3,'신생아','0~3개월 신생아'],[6,'이유식|간식','4~6개월 이유식'],[12,'돌|세이펜|놀이','7~12개월 놀이']];let on=false;const f=()=>{const m=+r.value;const g=G.find(x=>m<=x[0]);v.textContent=on?m+'개월 · '+g[2]:'전체 보기';a.classList.toggle('on',!on);const re=on&&new RegExp(g[1]);document.querySelectorAll('.cards li').forEach(li=>li.style.display=!re||re.test(li.textContent)?'':'none')};r.oninput=()=>{on=true;f()};a.onclick=()=>{on=false;r.value=0;f()};f()})()</script>`;
-  const HERO = { info: ["#A9C2D1", "EDITOR PICK", "가이드 읽기"], column: ["#f2b394", "육아 칼럼", "칼럼 읽기"], item: ["#F6E596", "직접 써 보고 고른", "자세히 보기"] };
+  const HERO = { info: ["#A9C2D1", "EDITOR PICK", "가이드 읽기"], column: ["#f2b394", "육아 칼럼", "칼럼 읽기"], item: ["#F6E596", "고르는 기준", "자세히 보기"] };
 
   for (const p of posts) {
     const others = posts.filter((o) => o.category === p.category && o.slug !== p.slug).slice(0, 3);
@@ -179,8 +179,8 @@ footer{border-top:1px solid #1E1E1E;padding:20px 0;font-size:13px;text-align:cen
   const required = {
     about: ["소개", `<h1>${esc(site.siteName)} 소개</h1>
 <p>${esc(site.siteName)}는 임신과 출산, 신생아를 키우는 부모님이 꼭 챙겨야 할 정보를 정리하는 곳이에요.</p>
-<h2>이런 글을 올려요</h2><ul><li>임신·출산 때 받을 수 있는 혜택을 계산해 보는 혜택 계산기</li><li>출생신고, 신생아 등록, 건강검진, 예방접종 같은 육아 정보</li><li>아기 이름 짓기, 산후조리원 고르기 같은 육아 칼럼</li><li>직접 써 보고 고른 육아템 리뷰 (광고나 협찬이 있으면 글에 밝혀요)</li><li>이름 영문 표기·발음 확인 도구와, 가족 관계지도·작명을 돕는 아기연구소 연동 서비스</li></ul>
-<h2>글을 쓰는 원칙</h2><p>정부 기관과 공식 사이트에서 확인한 내용을 바탕으로 쓰고, 제도가 바뀌면 글도 고쳐요. 신청 전에는 각 기관의 최신 안내를 한 번 더 확인해 주세요.</p>`],
+<h2>이런 글을 올려요</h2><ul><li>임신·출산 때 받을 수 있는 혜택을 계산해 보는 혜택 계산기</li><li>출생신고, 신생아 등록, 건강검진, 예방접종 같은 육아 정보</li><li>아기 이름 짓기, 산후조리원 고르기 같은 육아 칼럼</li><li>육아템을 고르는 기준과 종류별 비교 (광고나 협찬이 있으면 글에 밝혀요)</li><li>이름 영문 표기·발음 확인 도구와, 가족 관계지도·작명을 돕는 아기연구소 연동 서비스</li></ul>
+<h2>글을 쓰는 원칙</h2><p>제도와 건강 정보는 정부 기관과 의료기관 안내를 참고하고, 확인한 자료는 글 아래에 적어 가고 있어요. 제도가 바뀌면 글도 고쳐요. 신청 전에는 각 기관의 최신 안내를 한 번 더 확인해 주세요.</p>`],
     contact: ["연락처", `<h1>연락처</h1>${contact}`],
     privacy: ["개인정보처리방침", `<h1>개인정보처리방침</h1>
 <p>${esc(site.siteName)}(이하 "사이트")는 방문자의 개인정보를 소중히 다루며 관련 법령을 지켜요.</p>
@@ -204,7 +204,7 @@ footer{border-top:1px solid #1E1E1E;padding:20px 0;font-size:13px;text-align:cen
     const list = posts.filter((p) => p.category === cat).slice(0, 4);
     return list.length ? `<h2>${CATEGORY[cat]}</h2><ul>${list.map((p) => `<li><a href="${url(p)}">${esc(p.title)}</a> - ${esc(p.summary)}</li>`).join("")}</ul>` : "";
   };
-  const staticHome = `<div id="root"><h1>임신·출산 혜택 계산기</h1><p>2026년 최신 정책 기준으로 받을 수 있는 혜택을 계산해 드립니다.</p>${listBlock("info")}${listBlock("column")}${listBlock("item")}<p><a href="/about/">소개</a> <a href="/contact/">연락처</a> <a href="/privacy/">개인정보처리방침</a></p></div>`;
+  const staticHome = `<div id="root"><h1>임신·출산 혜택 계산기</h1><p>2026년 출생아 기준으로 받을 수 있는 혜택을 미리 계산해 봐요. 신청 전에는 주민센터나 복지로에서 확인해 주세요.</p>${listBlock("info")}${listBlock("column")}${listBlock("item")}<p><a href="/about/">소개</a> <a href="/contact/">연락처</a> <a href="/privacy/">개인정보처리방침</a></p></div>`;
   // Tool pages: SPA shell at their own URL (React Router renders the tool).
   const TOOLINFO = JSON.parse(fs.readFileSync(path.join(root, "src/content/tools.json"), "utf8"));
   const TOOLS = Object.fromEntries(Object.entries(TOOLINFO).map(([k, v]) => [`/tools/${k}/`, [v.title, v.desc, `<h1>${esc(v.title)}</h1><p>${esc(v.desc)}</p><h2>이렇게 계산해요</h2><p>${esc(v.intro)}</p>${v.guide ? `<h2>${esc(v.guideTitle)}</h2>${v.guide.map(g => `<p>${esc(g).replace(/\*\*([^*]+)\*\*/g, '<span class="rp-kwd">$1</span>').replace(/==([^=]+)==/g, '<span class="rp-hl">$1</span>')}</p>`).join("")}<p><small>${esc(v.note || "")}</small></p>` : ""}<h2>자주 묻는 질문</h2>${v.faq.map(([q, a]) => `<h3>${esc(q)}</h3><p>${esc(a)}</p>`).join("")}`]]));
