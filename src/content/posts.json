@@ -142,6 +142,28 @@
       "url": "/info/vaccination-schedule/"
     },
     {
+      "slug": "newborn-bath",
+      "title": "신생아 목욕, 처음 할 때 순서",
+      "category": "info",
+      "summary": "준비물, 물 온도 확인, 씻기는 순서",
+      "order": 16,
+      "published": false,
+      "date": "2026-12-16",
+      "image": "/images/posts/newborn-bath.jpg",
+      "url": "/info/newborn-bath/"
+    },
+    {
+      "slug": "first-teeth-care",
+      "title": "아기 첫 이, 언제부터 어떻게 닦을까",
+      "category": "info",
+      "summary": "이 나기 전부터 할 수 있는 관리",
+      "order": 17,
+      "published": false,
+      "date": "2026-12-16",
+      "image": "/images/posts/first-teeth-care.jpg",
+      "url": "/info/first-teeth-care/"
+    },
+    {
       "slug": "snack-10month",
       "title": "10개월 아기 간식, 질감 올리는 순서와 손가락 음식",
       "category": "info",
