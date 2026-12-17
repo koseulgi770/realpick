@@ -230,6 +230,39 @@
       "url": "/item/baby-bottle-guide/"
     },
     {
+      "slug": "newborn-sleep-gear",
+      "title": "역류방지쿠션·아기침대·바운서, 퇴소 전 꼭 필요한 것",
+      "category": "item",
+      "summary": "먼저 살 것과 나중에 살 것, 쿠션 안전 수칙",
+      "order": 28,
+      "published": false,
+      "date": "2026-12-18",
+      "image": "/images/posts/newborn-sleep-gear.jpg",
+      "url": "/item/newborn-sleep-gear/"
+    },
+    {
+      "slug": "diaper-guide",
+      "title": "신생아 기저귀 고르는 법, 밴드형과 팬티형 언제 바꿀까",
+      "category": "item",
+      "summary": "밴드형·팬티형 차이, 사이즈 신호, 고를 때 4가지",
+      "order": 29,
+      "published": false,
+      "date": "2026-12-18",
+      "image": "/images/posts/diaper-guide.jpg",
+      "url": "/item/diaper-guide/"
+    },
+    {
+      "slug": "formula-maker-guide",
+      "title": "분유 포트와 분유 제조기, 꼭 필요할까",
+      "category": "item",
+      "summary": "둘의 차이, 고를 때 볼 것, 미뤄도 되는 경우",
+      "order": 33,
+      "published": false,
+      "date": "2026-12-18",
+      "image": "/images/posts/formula-maker-guide.jpg",
+      "url": "/item/formula-maker-guide/"
+    },
+    {
       "slug": "postpartum-helper",
       "title": "산후도우미 정부 지원, 신청 시기와 준비 서류",
       "category": "column",
@@ -250,6 +283,28 @@
       "date": "2026-12-17",
       "image": "/images/posts/postpartum-center-prep.jpg",
       "url": "/column/postpartum-center-prep/"
+    },
+    {
+      "slug": "postpartum-home-care",
+      "title": "집에서 산후조리할 때, 회복 순서와 병원에 갈 신호",
+      "category": "column",
+      "summary": "첫 6주 회복, 집안일 나누기, 위험 신호",
+      "order": 38,
+      "published": false,
+      "date": "2026-12-18",
+      "image": "/images/posts/postpartum-home-care.jpg",
+      "url": "/column/postpartum-home-care/"
+    },
+    {
+      "slug": "postpartum-blues",
+      "title": "산후 우울감과 산후우울증, 차이와 도움받을 곳",
+      "category": "column",
+      "summary": "2주 기준, 가족이 할 일, 상담 전화",
+      "order": 39,
+      "published": false,
+      "date": "2026-12-18",
+      "image": "/images/posts/postpartum-blues.jpg",
+      "url": "/column/postpartum-blues/"
     }
   ]
 }
