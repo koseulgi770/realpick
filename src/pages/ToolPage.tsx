@@ -33,7 +33,7 @@ const Explore = () => (
   </section>
 );
 
-const NAV = [['/', '혜택 계산기'], ['/info/', '육아 정보'], ['/column/', '육아 칼럼'], ['/item/', '육아템'], ['/naming/', '이름 짓기']];
+const NAV = [['/', '정부 지원금'], ['/info/', '육아 가이드'], ['/item/', '월령별 놀이·템'], ['/naming/', '아기 작명']];
 
 const ToolPage = () => {
   const { id = '' } = useParams();

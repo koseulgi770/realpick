@@ -83,7 +83,7 @@ const Index = () => {
           <div className="max-w-6xl mx-auto px-5 pt-4 md:py-4 flex flex-wrap items-center justify-between gap-y-0 gap-x-7">
             <a href="/" className="font-black text-[28px] md:text-[26px] text-[#1E1E1E]">더리얼픽<span className="font-normal text-xs ml-1.5">육아정보</span></a>
             <nav className="order-3 md:order-2 w-[calc(100%+40px)] md:w-auto -mx-5 md:mx-0 mt-3 md:mt-0 px-5 md:px-0 py-3 md:py-0 border-t md:border-t-0 border-[#1E1E1E] flex overflow-x-auto whitespace-nowrap text-[15px] [scrollbar-width:none]">
-              {[['/','혜택 계산기'],['/info/','육아 정보'],['/column/','육아 칼럼'],['/item/','육아템'],['/naming/','이름 짓기']].map(([h,t],k) => (
+              {[['/','정부 지원금'],['/info/','육아 가이드'],['/item/','월령별 놀이·템'],['/naming/','아기 작명']].map(([h,t],k) => (
                 <a key={h} href={h} className={k === 0 ? 'font-extrabold underline underline-offset-[6px] decoration-2' : ''}>{k > 0 && <span className="mx-2.5 font-bold no-underline">·</span>}{t}</a>
               ))}
             </nav>
@@ -103,7 +103,7 @@ const Index = () => {
           {info.length > 0 && (
             <section>
               <div className="flex items-baseline justify-between mb-3">
-                <h2 className="text-lg font-extrabold">육아 정보</h2>
+                <h2 className="text-lg font-extrabold">육아 가이드</h2>
                 <a href="/info/" className="text-sm">더 보기 →</a>
               </div>
               <div className="grid grid-cols-1 md:grid-cols-2 gap-2.5 md:gap-3.5">
@@ -111,7 +111,7 @@ const Index = () => {
                   <a key={p.slug} href={p.url} className="grid grid-cols-[108px_1fr] md:grid-cols-[132px_1fr] min-h-[112px] bg-[#FAF8F3] hover:bg-[#F6E596] border border-[#1E1E1E] rounded-md overflow-hidden">
                     <span className="border-r border-[#1E1E1E] bg-[#EFECE6]">{p.image && <img src={p.image} alt={p.title} loading="lazy" className="w-full h-full object-cover" />}</span>
                     <span className="flex flex-col justify-center min-w-0 px-3.5 py-3 md:px-4 md:py-3.5">
-                      <span className="text-xs font-bold text-[#00704A] mb-1">육아 정보 · {Math.max(2, Math.round(((p as { body?: string }).body || '').length / 500))}분 읽기</span>
+                      <span className="text-xs font-bold text-[#00704A] mb-1">육아 가이드 · {Math.max(2, Math.round(((p as { body?: string }).body || '').length / 500))}분 읽기</span>
                       <b className="text-[15px] md:text-base font-extrabold leading-snug [word-break:keep-all] line-clamp-2">{p.title}</b>
                       <span className="mt-1 text-[13px] text-[#555] truncate">{p.summary}</span>
                     </span>
@@ -124,8 +124,8 @@ const Index = () => {
           {columns.length > 0 && (
             <section>
               <div className="flex items-baseline justify-between mb-3">
-                <h2 className="text-lg font-bold">육아 칼럼</h2>
-                <a href="/column/" className="text-sm">더 보기 →</a>
+                <h2 className="text-lg font-bold">해외·전문가 이야기</h2>
+                <a href="/info/" className="text-sm">더 보기 →</a>
               </div>
               <div className="bg-[#FAF8F3] border border-[#1E1E1E] rounded-lg divide-y divide-[#1E1E1E]">
                 {columns.map(p => (
