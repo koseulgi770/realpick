@@ -164,6 +164,28 @@
       "url": "/info/first-teeth-care/"
     },
     {
+      "slug": "baby-fever",
+      "title": "아기가 열이 날 때 집에서 확인할 것",
+      "category": "info",
+      "summary": "체온 재는 법, 바로 병원 가야 할 때",
+      "order": 18,
+      "published": false,
+      "date": "2026-12-19",
+      "image": "/images/posts/baby-fever.jpg",
+      "url": "/info/baby-fever/"
+    },
+    {
+      "slug": "newborn-jaundice",
+      "title": "신생아 황달, 지켜봐도 될 때와 병원 갈 때",
+      "category": "info",
+      "summary": "흔한 황달과 진료가 필요한 신호 구분",
+      "order": 19,
+      "published": false,
+      "date": "2026-12-19",
+      "image": "/images/posts/newborn-jaundice.jpg",
+      "url": "/info/newborn-jaundice/"
+    },
+    {
       "slug": "snack-10month",
       "title": "10개월 아기 간식, 질감 올리는 순서와 손가락 음식",
       "category": "info",
@@ -305,6 +327,17 @@
       "date": "2026-12-18",
       "image": "/images/posts/postpartum-blues.jpg",
       "url": "/column/postpartum-blues/"
+    },
+    {
+      "slug": "birth-benefits-2026",
+      "title": "2026 출산·육아 지원금 한눈에, 첫만남이용권·부모급여·아동수당",
+      "category": "info",
+      "summary": "아기 한 명 기준 받는 돈, 받는 때, 신청하는 곳",
+      "order": 40,
+      "published": false,
+      "date": "2026-12-19",
+      "image": "/images/posts/birth-benefits-2026.jpg",
+      "url": "/info/birth-benefits-2026/"
     }
   ]
 }
