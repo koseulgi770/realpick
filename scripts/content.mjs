@@ -113,7 +113,7 @@ main{padding:28px 0 48px}h1{font-size:28px;line-height:1.35;margin:6px 0 14px;fo
 .banner{display:block;margin:36px 0 0;padding:16px 18px;border:1px solid #1E1E1E;border-radius:8px;background:#00704A;color:#fff;text-decoration:none;font-weight:700;text-align:center}
 .calc{display:block;margin:28px 0 0;padding:14px 18px;border:1px solid #1E1E1E;border-radius:8px;background:#F6E596;text-decoration:none;font-weight:700}
 .sec a{font-size:14px;text-decoration:none}.sec{display:flex;justify-content:space-between;align-items:center;margin:34px 0 14px}.sec h2{margin:0}
-footer{border-top:1px solid #1E1E1E;padding:20px 0;font-size:13px;text-align:center}footer a{margin:0 7px}
+footer{border-top:1px solid #1E1E1E;padding:20px 0;font-size:13px;text-align:center}footer a{margin:0 7px}footer .disc{color:#555}.eb{border:1px solid #1E1E1E;border-radius:8px;background:#FAF8F3;padding:16px 18px;margin:32px 0 0;font-size:14px;line-height:1.7}.eb b{display:block;font-size:15px;margin-bottom:4px}.eb a{color:#00704A}
 @media(max-width:760px){.top{padding:14px 20px 0;gap:0}.logo{font-size:28px}.ic{order:2}nav{order:3;width:calc(100% + 40px);margin:12px -20px 0;padding:12px 20px;border-top:1px solid #1E1E1E;flex-wrap:nowrap;overflow-x:auto;white-space:nowrap}nav a{padding-bottom:0;margin-bottom:0}nav a.on{box-shadow:none;text-decoration:underline;text-underline-offset:6px;text-decoration-thickness:2px}.lhero{grid-template-columns:1fr}.lhero .t{border-right:0;border-bottom:1px solid #1E1E1E;padding:24px}.lhero h1{font-size:25px}.cards{grid-template-columns:1fr 1fr;gap:12px}h1{font-size:24px}}
 @media(max-width:480px){.cards{grid-template-columns:1fr}}`;
 
@@ -134,7 +134,7 @@ footer{border-top:1px solid #1E1E1E;padding:20px 0;font-size:13px;text-align:cen
 <header><div class="wrap top"><a class="logo" href="/">더리얼픽<small>육아정보</small></a>
 <nav>${[["/","혜택 계산기"],["/info/","육아 정보"],["/column/","육아 칼럼"],["/item/","육아템"],["/naming/","이름 짓기"]].map(([h,t])=>`<a href="${h}"${(h!=="/"&&pathName.startsWith(h))||(h==="/naming/"&&/naming|hanja|dollimja|rename/.test(pathName))?' class="on"':""}>${t}</a>`).join("")}</nav></div></header>
 <main><div class="wrap">${body}</div></main>
-<footer><div class="wrap"><a href="/about/">소개</a><a href="/contact/">연락처</a><a href="/privacy/">개인정보처리방침</a><br>상호: 리얼픽 | 사업자번호 492-19-02586 | 문의: iksgi@naver.com<br>더리얼픽 © therealpick.com</div></footer>
+<footer><div class="wrap"><a href="/about/">소개</a><a href="/contact/">연락처</a><a href="/privacy/">개인정보처리방침</a><a href="/terms/">이용약관·면책</a><br><span class="disc">지원금·건강 정보와 계산 결과는 참고용이에요. 실제 지원은 주민센터·복지로에서, 아기 건강은 소아청소년과 전문의와 확인해 주세요.</span><br>상호: 리얼픽 | 사업자번호 492-19-02586 | 문의: iksgi@naver.com<br>더리얼픽 © therealpick.com</div></footer>
 </body></html>`;
 
   const write = (rel, html) => {
@@ -154,6 +154,7 @@ footer{border-top:1px solid #1E1E1E;padding:20px 0;font-size:13px;text-align:cen
     write(url(p), page({
       title: p.title, description: p.summary || p.title, pathName: url(p), withAds: true,
       body: `<div class="narrow"><div class="phd"><a class="cat" href="/${p.category}/">${CATEGORY[p.category]}${p.tag ? " · " + esc(p.tag) : ""}</a><h1>${esc(p.title)}</h1><div class="d">${p.date ? "작성일 " + p.date.replace(/-/g, ".") : ""}</div></div>${p.summary ? `<div class="sum"><div>한눈에 보기<b>${esc(p.summary.split(/[,·]/)[0])}</b></div><div>읽는 시간<b>${Math.max(2, Math.round(p.body.length / 500))}분</b></div></div>` : ""}${(() => { const hs = [...p.body.matchAll(/^## (.*)$/gm)].map((m) => m[1]); return hs.length > 1 ? `<div class="toc"><h4>목차</h4><ol>${hs.map((h, i) => `<li><a href="#s${i + 1}">${esc(h)}</a></li>`).join("")}</ol></div>` : ""; })()}${p.image ? `<img class="hero-img" src="${p.image}" alt="${esc(p.title)}" width="1200" height="670">` : ""}${md(p.body)}
+<div class="eb"><b>더리얼픽 편집팀</b>정부·공공기관과 의료기관이 낸 공식 자료를 확인해 정리하고, 확인한 자료는 글 아래에 남겨요. 제도가 바뀌면 글을 고쳐요. 이 글은 참고용 정보예요. <a href="/about/#policy">글을 쓰는 원칙 보기</a></div>
 <a class="calc" href="/">받을 수 있는 임신·출산 혜택이 궁금하다면 → 혜택 계산기</a>${banner}
 </div>${others.length ? `<div class="sec"><h2>같이 보면 좋은 글</h2><a href="/${p.category}/">더 보기 →</a></div>${cards(others)}` : ""}`,
     }));
@@ -180,7 +181,15 @@ footer{border-top:1px solid #1E1E1E;padding:20px 0;font-size:13px;text-align:cen
     about: ["소개", `<h1>${esc(site.siteName)} 소개</h1>
 <p>${esc(site.siteName)}는 임신과 출산, 신생아를 키우는 부모님이 꼭 챙겨야 할 정보를 정리하는 곳이에요.</p>
 <h2>이런 글을 올려요</h2><ul><li>임신·출산 때 받을 수 있는 혜택을 계산해 보는 혜택 계산기</li><li>출생신고, 신생아 등록, 건강검진, 예방접종 같은 육아 정보</li><li>아기 이름 짓기, 산후조리원 고르기 같은 육아 칼럼</li><li>육아템을 고르는 기준과 종류별 비교 (광고나 협찬이 있으면 글에 밝혀요)</li><li>이름 영문 표기·발음 확인 도구와, 가족 관계지도·작명을 돕는 아기연구소 연동 서비스</li></ul>
-<h2>글을 쓰는 원칙</h2><p>제도와 건강 정보는 정부 기관과 의료기관 안내를 참고하고, 확인한 자료는 글 아래에 적어 가고 있어요. 제도가 바뀌면 글도 고쳐요. 신청 전에는 각 기관의 최신 안내를 한 번 더 확인해 주세요.</p>`],
+<h2 id="policy">글을 쓰는 원칙</h2><ul><li><b>공식 자료 먼저:</b> 지원금·출생신고·검진·접종 같은 제도 정보는 복지로, 정부24, 국민건강보험공단, 질병관리청, 대법원 전자가족관계등록시스템 같은 공식 안내를 기준으로 써요.</li><li><b>출처와 확인일 표시:</b> 글 아래에 확인한 자료 링크와 확인한 날짜를 적어요. 확인하지 못한 금액이나 수치는 쓰지 않아요.</li><li><b>해외 자료는 출처째로:</b> 해외 기관·전문가의 권고를 소개할 때는 원문 링크를 달고, 우리나라 상황과 다른 점을 함께 적어요.</li><li><b>바뀌면 고치기:</b> 제도가 바뀌거나 틀린 내용을 제보받으면 확인 뒤 글을 고쳐요.</li><li><b>광고·제휴 표시:</b> 광고나 제휴 링크가 들어간 글은 글 안에 밝혀요.</li></ul><p>신청 전에는 각 기관의 최신 안내를 한 번 더 확인해 주세요. 아기 건강에 관한 판단은 꼭 의료진과 상의해 주세요.</p>
+<h2>운영 정보</h2><ul><li>상호: 리얼픽</li><li>사업자등록번호: 492-19-02586</li><li>문의: <a href="/contact/">연락처</a> 페이지</li></ul>`],
+    terms: ["이용약관·면책", `<h1>이용약관·면책 안내</h1>
+<h2>1. 정보의 성격</h2><p>사이트의 지원금·제도·발달·건강 정보와 계산기 결과는 이해를 돕기 위한 참고용이에요. 실제 지원 대상과 금액은 주민센터·복지로 같은 담당 기관에서, 아기 건강은 소아청소년과 전문의에게 꼭 확인해 주세요.</p>
+<h2>2. 정확성과 수정</h2><p>글을 쓸 때 공식 자료를 확인하지만, 제도는 바뀔 수 있어요. 틀린 내용을 발견하면 <a href="/contact/">연락처</a>로 알려 주세요. 확인 뒤 고쳐요.</p>
+<h2>3. 광고와 제휴 링크</h2><p>사이트에는 Google 애드센스 광고가 실려요. 일부 글에는 쿠팡 파트너스 같은 제휴 링크가 들어갈 수 있고, 그 경우 "이 글에는 제휴 링크가 있으며 구매 시 일정액의 수수료를 받을 수 있어요"처럼 글 안에 밝혀요.</p>
+<h2>4. 외부 링크</h2><p>글에 연결된 외부 사이트의 내용과 운영은 그 사이트의 책임이에요.</p>
+<h2>5. 저작권</h2><p>사이트의 글과 사진을 허락 없이 그대로 옮겨 쓰지 말아 주세요. 출처를 밝힌 짧은 인용과 링크 공유는 괜찮아요.</p>
+<p>시행일: 2026년 12월 18일</p>`],
     contact: ["연락처", `<h1>연락처</h1>${contact}`],
     privacy: ["개인정보처리방침", `<h1>개인정보처리방침</h1>
 <p>${esc(site.siteName)}(이하 "사이트")는 방문자의 개인정보를 소중히 다루며 관련 법령을 지켜요.</p>
@@ -216,7 +225,7 @@ footer{border-top:1px solid #1E1E1E;padding:20px 0;font-size:13px;text-align:cen
   index = index.replace('<div id="root"></div>', staticHome);
   fs.writeFileSync(indexFile, index);
 
-  const urls = ["/", "/info/", "/naming/", "/column/", "/item/", "/about/", "/contact/", "/privacy/", ...Object.keys(TOOLS), ...posts.map(url)];
+  const urls = ["/", "/info/", "/naming/", "/column/", "/item/", "/about/", "/contact/", "/privacy/", "/terms/", ...Object.keys(TOOLS), ...posts.map(url)];
   fs.writeFileSync(path.join(dist, "sitemap.xml"), `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 ${urls.map((u) => `<url><loc>${site.siteUrl}${u}</loc></url>`).join("\n")}
