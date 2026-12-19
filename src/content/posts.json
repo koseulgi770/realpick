@@ -239,13 +239,13 @@
     },
     {
       "slug": "saypen-generations",
-      "title": "세이펜 4세대와 5세대, 돌 무렵엔 무엇을 고를까",
+      "title": "세이펜 4세대와 5세대 차이, 사용연령부터 확인하세요",
       "category": "item",
-      "summary": "세대 구분법, 아기 손에 맞는 펜, 중고 확인 3가지",
+      "summary": "세대별 차이, 사용연령 3세 이상 경고, 중고 확인 3가지",
       "order": 21,
       "published": true,
       "date": "2026-12-11",
-      "age": "13-24",
+      "age": "",
       "image": "/images/posts/saypen-generations.jpg",
       "url": "/item/saypen-generations/"
     },
