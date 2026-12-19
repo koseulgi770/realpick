@@ -8,6 +8,7 @@ import path from "node:path";
 const root = path.resolve(path.dirname(new URL(import.meta.url).pathname.replace(/^\/(\w:)/, "$1")), "..");
 const site = JSON.parse(fs.readFileSync(path.join(root, "content/site.json"), "utf8"));
 const showDrafts = process.env.SHOW_DRAFTS === "1";
+const AGE = { "0-3": "0~3개월", "4-6": "4~6개월", "7-9": "7~9개월", "10-12": "10~12개월", "13-24": "13~24개월" };
 const CATEGORY = { info: "육아 가이드", column: "육아 가이드", item: "월령별 놀이·템" };
 
 function parse(file) {
@@ -27,6 +28,7 @@ function parse(file) {
     order: Number(meta.order || 0),
     published: meta.published === "true",
     date: meta.date || "",
+    age: meta.age || "",
     image: fs.existsSync(path.join(root, "public/images/posts", `${meta.slug}.jpg`)) ? `/images/posts/${meta.slug}.jpg` : "",
     body: m[2].trim(),
   };
@@ -142,11 +144,11 @@ footer{border-top:1px solid #1E1E1E;padding:20px 0;font-size:13px;text-align:cen
     fs.mkdirSync(path.dirname(file), { recursive: true });
     fs.writeFileSync(file, html);
   };
-  const cards = (list) => `<ul class="cards hl">${list.map((p) => `<li><a class="rc" href="${url(p)}"><span class="th">${p.image ? `<img src="${p.image}" alt="${esc(p.title)}" loading="lazy">` : ""}</span><span class="bd"><span class="mt">${p.category === "item" ? "에디터 추천" : CATEGORY[p.category]} · ${Math.max(2, Math.round((p.body || "").length / 500))}분 읽기</span><b class="tt">${esc(p.title)}</b><span class="ds">${esc(p.summary || "")}</span></span></a></li>`).join("")}</ul>`;
+  const cards = (list) => `<ul class="cards hl">${list.map((p) => `<li${p.age ? ` data-age="${p.age}"` : ""}><a class="rc" href="${url(p)}"><span class="th">${p.image ? `<img src="${p.image}" alt="${esc(p.title)}" loading="lazy">` : ""}</span><span class="bd"><span class="mt">${p.category === "item" ? (p.age ? AGE[p.age] : "에디터 추천") : CATEGORY[p.category]} · ${Math.max(2, Math.round((p.body || "").length / 500))}분 읽기</span><b class="tt">${esc(p.title)}</b><span class="ds">${esc(p.summary || "")}</span></span></a></li>`).join("")}</ul>`;
   const CHIPS = { info: [["출생신고", "출생|등록|이름"], ["신생아 준비", "신생아|첫 달"], ["검진·접종", "검진|접종"], ["산후조리", "산후"], ["월령별 발달", "개월|간식|발진"], ["해외·전문가", "미국|WHO|해외|전문가"]], column: [["출생신고", "출생|등록|이름"], ["신생아 준비", "신생아|첫 달"], ["검진·접종", "검진|접종"], ["산후조리", "산후"], ["월령별 발달", "개월|간식|발진"], ["해외·전문가", "미국|WHO|해외|전문가"]], item: [["0~3개월 신생아", "신생아"], ["4~6개월 이유식", "이유식|간식"], ["7~12개월 놀이", "돌|세이펜|놀이"], ["산모 케어", "산모|산후"]] };
   const chipJs = `<script>document.querySelectorAll('.chips span').forEach(c=>c.onclick=()=>{document.querySelectorAll('.chips span').forEach(x=>x.classList.toggle('on',x===c));c.scrollIntoView({behavior:'smooth',inline:'center',block:'nearest'});const r=c.dataset.k&&new RegExp(c.dataset.k);document.querySelectorAll('.cards li').forEach(li=>li.style.display=!r||r.test(li.textContent)?'':'none')})</script>`;
-  const monthBar = `<div class="mbar"><div class="mtop"><b id="mv">전체 보기</b><span id="mall">전체</span></div><input id="mr" type="range" min="0" max="12" step="1" value="0"><div class="mtick"><span>0</span><span>3</span><span>6</span><span>9</span><span>12개월</span></div></div>`;
-  const monthJs = `<script>(()=>{const r=document.getElementById('mr'),v=document.getElementById('mv'),a=document.getElementById('mall');const G=[[3,'신생아','0~3개월 신생아'],[6,'이유식|간식','4~6개월 이유식'],[12,'돌|세이펜|놀이','7~12개월 놀이']];let on=false;const f=()=>{const m=+r.value;const g=G.find(x=>m<=x[0]);v.textContent=on?m+'개월 · '+g[2]:'전체 보기';a.classList.toggle('on',!on);const re=on&&new RegExp(g[1]);document.querySelectorAll('.cards li').forEach(li=>li.style.display=!re||re.test(li.textContent)?'':'none')};r.oninput=()=>{on=true;f()};a.onclick=()=>{on=false;r.value=0;f()};f()})()</script>`;
+  const monthBar = `<div class="chips" id="ages"><span class="on" data-a="">전체</span>${Object.entries(AGE).map(([k, t]) => `<span data-a="${k}">${t}</span>`).join("")}</div>`;
+  const monthJs = `<script>(()=>{const c=document.querySelectorAll('#ages span');c.forEach(s=>s.onclick=()=>{c.forEach(x=>x.classList.toggle('on',x===s));const a=s.dataset.a;document.querySelectorAll('.cards li').forEach(li=>li.style.display=!a||li.dataset.age===a?'':'none')})})()</script>`;
   const HERO = { info: ["#A9C2D1", "공식 자료로 확인", "가이드 읽기", "임신부터 첫돌까지, 공식 자료로 확인한 육아 정보와 해외·전문가 이야기를 정리해요."], column: ["#A9C2D1", "공식 자료로 확인", "가이드 읽기", "임신부터 첫돌까지, 공식 자료로 확인한 육아 정보와 해외·전문가 이야기를 정리해요."], item: ["#F6E596", "고르는 기준", "자세히 보기", "개월 수에 맞는 놀이와 육아템, 고르는 기준을 정리해요."] };
 
   for (const p of posts) {
