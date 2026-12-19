@@ -163,14 +163,14 @@ footer{border-top:1px solid #1E1E1E;padding:20px 0;font-size:13px;text-align:cen
     const list = posts.filter((p) => cat === "item" ? p.category === "item" : p.category !== "item");
     write(`/${cat}/`, page({
       title: CATEGORY[cat], description: `${site.siteName} ${CATEGORY[cat]} 글 모음`, pathName: `/${cat}/`, withAds: list.length > 0,
-      body: list.length ? (() => { const [bg, tag, cta, intro] = HERO[cat]; const f = list.find((p) => p.image) || list[0]; return `<div class="lhero"><div class="t" style="background:${bg}"><span class="cat">${tag}</span><h1>${CATEGORY[cat]}</h1><p>${intro}</p><p><b>추천 · ${esc(f.title)}</b></p><a class="btn" href="${url(f)}">${cta} →</a></div>${f.image ? `<img src="${f.image}" alt="">` : ""}</div>${cat === "item" ? monthBar : `<div class="chips"><span class="on" data-k="">전체</span>${(CHIPS[cat] || []).map(([t, k]) => `<span data-k="${k}">${t}</span>`).join("")}</div>`}${cards(list)}${cat === "item" ? monthJs : chipJs}`; })() : `<h1>${CATEGORY[cat]}</h1><p>글을 준비하고 있어요.</p>`,
+      body: list.length ? (() => { const [bg, tag, cta, intro] = HERO[cat]; const f = list.find((p) => p.image) || list[0]; return `<div class="lhero"><div class="t" style="background:${bg}"><span class="cat">${tag}</span><h1>${CATEGORY[cat]}</h1><p>${intro}</p></div>${fs.existsSync(`public/images/ui/hero-${cat === "column" ? "info" : cat}.jpg`) ? `<img src="/images/ui/hero-${cat === "column" ? "info" : cat}.jpg" alt="">` : f.image ? `<img src="${f.image}" alt="">` : ""}</div>${cat === "item" ? monthBar : `<div class="chips"><span class="on" data-k="">전체</span>${(CHIPS[cat] || []).map(([t, k]) => `<span data-k="${k}">${t}</span>`).join("")}</div>`}${cards(list)}${cat === "item" ? monthJs : chipJs}`; })() : `<h1>${CATEGORY[cat]}</h1><p>글을 준비하고 있어요.</p>`,
     }));
   }
 
   const namingPosts = posts.filter((p) => /naming|hanja|dollimja|rename/.test(p.slug));
   write("/naming/", page({
     title: "아기 이름 짓기", description: "아기 이름 짓기와 출생신고 전에 볼 작명 가이드 모음", pathName: "/naming/", withAds: true,
-    body: `<div class="lhero"><div class="t" style="background:#A9C2D1"><span class="cat" style="background:#F6E596;color:#1E1E1E;border:1px solid #1E1E1E">아기연구소 연동</span><h1>우리 아기,<br>누구 닮았을까?</h1><p>엄마·아빠 생년월일로 보는 가족 관계지도와 맞춤 작명</p><a class="btn o" href="${esc(site.agilabUrl || "/tools/naming/")}">${site.agilabUrl ? "무료 분석 시작 →" : "영문 표기·발음 확인 →"}</a></div><img src="/images/ui/naming-map.jpg" alt=""></div>
+    body: `<div class="lhero"><div class="t" style="background:#A9C2D1"><span class="cat" style="background:#F6E596;color:#1E1E1E;border:1px solid #1E1E1E">아기연구소 연동</span><h1>우리 아기,<br>누구 닮았을까?</h1><p>엄마·아빠 생년월일로 보는 가족 관계지도와 맞춤 작명</p><a class="btn o" href="${esc(site.agilabUrl || "/tools/naming/")}">${site.agilabUrl ? "무료 분석 시작 →" : "영문 표기·발음 확인 →"}</a></div><img src="/images/ui/hero-naming.jpg" alt=""></div>
 <div class="sec"><h2>작명 &amp; 출생신고 핵심 가이드</h2><a href="/column/">더 보기 →</a></div>${cards(namingPosts)}<a class="banner" href="/tools/naming/">이름 후보, 영문 표기와 붙여 읽은 발음 확인하기 →</a>${site.agilabUrl ? `<a class="banner" href="${esc(site.agilabUrl)}">아기연구소에서 우리 아기 이름 함께 고르기 →</a>` : ""}`,
   }));
 
