@@ -197,6 +197,28 @@
       "url": "/info/snack-10month/"
     },
     {
+      "slug": "weaning-signs",
+      "title": "이유식 시작 신호, 이렇게 보면 돼요",
+      "category": "info",
+      "summary": "아기가 준비됐는지 확인하는 5가지",
+      "order": 20,
+      "published": false,
+      "date": "2026-12-19",
+      "image": "/images/posts/weaning-signs.jpg",
+      "url": "/info/weaning-signs/"
+    },
+    {
+      "slug": "baby-sleep-routine",
+      "title": "아기 잠 루틴, 매일 같은 순서 만들기",
+      "category": "info",
+      "summary": "밤잠 전 순서와 환경 정리",
+      "order": 21,
+      "published": false,
+      "date": "2026-12-19",
+      "image": "/images/posts/baby-sleep-routine.jpg",
+      "url": "/info/baby-sleep-routine/"
+    },
+    {
       "slug": "saypen-generations",
       "title": "세이펜 4세대와 5세대, 돌 무렵엔 무엇을 고를까",
       "category": "item",
@@ -338,6 +360,17 @@
       "date": "2026-12-19",
       "image": "/images/posts/birth-benefits-2026.jpg",
       "url": "/info/birth-benefits-2026/"
+    },
+    {
+      "slug": "baby-milestones-0-12",
+      "title": "월령별 아기 발달 체크, 0~12개월에 이런 모습이면 괜찮아요",
+      "category": "info",
+      "summary": "2·4·6·9·12개월에 볼 것, 병원에 물어볼 신호",
+      "order": 41,
+      "published": false,
+      "date": "2026-12-19",
+      "image": "/images/posts/baby-milestones-0-12.jpg",
+      "url": "/info/baby-milestones-0-12/"
     }
   ]
 }
