@@ -262,6 +262,30 @@
       "url": "/info/baby-heat-rash/"
     },
     {
+      "slug": "name-english-spelling",
+      "title": "아기 이름 영문 표기, 처음에 정해 두기",
+      "category": "column",
+      "summary": "여권과 서류에 쓰일 로마자 표기 고르는 법",
+      "order": 22,
+      "published": false,
+      "date": "2026-12-21",
+      "age": "",
+      "image": "/images/posts/name-english-spelling.jpg",
+      "url": "/column/name-english-spelling/"
+    },
+    {
+      "slug": "baby-colic",
+      "title": "아기가 저녁마다 우는 이유와 달래는 법",
+      "category": "info",
+      "summary": "배앓이처럼 보일 때 해볼 수 있는 것",
+      "order": 23,
+      "published": false,
+      "date": "2026-12-21",
+      "age": "",
+      "image": "/images/posts/baby-colic.jpg",
+      "url": "/info/baby-colic/"
+    },
+    {
       "slug": "stroller-guide",
       "title": "신생아 유모차 고르는 법, 디럭스·절충형·휴대용 비교",
       "category": "item",
@@ -404,6 +428,18 @@
       "age": "",
       "image": "/images/posts/baby-milestones-0-12.jpg",
       "url": "/info/baby-milestones-0-12/"
+    },
+    {
+      "slug": "screen-time-aap-who",
+      "title": "미국 소아과학회와 WHO가 말하는 아기 영상 시청 기준, 우리 집은?",
+      "category": "column",
+      "summary": "나이별 해외 권고, 두 기관이 같은 점과 다른 점, 집에서 지키는 법",
+      "order": 42,
+      "published": false,
+      "date": "2026-12-21",
+      "age": "",
+      "image": "/images/posts/screen-time-aap-who.jpg",
+      "url": "/column/screen-time-aap-who/"
     }
   ]
 }
