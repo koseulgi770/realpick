@@ -322,6 +322,18 @@
       "url": "/item/baby-bottle-guide/"
     },
     {
+      "slug": "baby-carrier-guide",
+      "title": "신생아 아기띠·슬링 비교, 언제 무엇을 쓸까",
+      "category": "item",
+      "summary": "타입별 차이, M자 자세와 숨길 확인, 하나만 산다면",
+      "order": 27,
+      "published": false,
+      "date": "2026-12-22",
+      "age": "4-6",
+      "image": "/images/posts/baby-carrier-guide.jpg",
+      "url": "/item/baby-carrier-guide/"
+    },
+    {
       "slug": "newborn-sleep-gear",
       "title": "역류방지쿠션·아기침대·바운서, 퇴소 전 꼭 필요한 것",
       "category": "item",
@@ -344,6 +356,18 @@
       "age": "0-3",
       "image": "/images/posts/diaper-guide.jpg",
       "url": "/item/diaper-guide/"
+    },
+    {
+      "slug": "baby-bath-gear",
+      "title": "아기 욕조와 목욕 용품, 처음엔 이것만 준비하세요",
+      "category": "item",
+      "summary": "욕조 종류 비교, 처음 살 것과 나중에 살 것",
+      "order": 31,
+      "published": false,
+      "date": "2026-12-22",
+      "age": "0-3",
+      "image": "/images/posts/baby-bath-gear.jpg",
+      "url": "/item/baby-bath-gear/"
     },
     {
       "slug": "formula-maker-guide",
