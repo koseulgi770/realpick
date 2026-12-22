@@ -387,6 +387,19 @@
       "url": "/item/diaper-guide/"
     },
     {
+      "slug": "bottle-sterilizer-guide",
+      "title": "젖병 소독기, UV와 열탕 무엇이 좋을까",
+      "category": "item",
+      "summary": "방식별 차이, 꼭 필요한지, 고를 때 4가지",
+      "order": 30,
+      "published": false,
+      "date": "2026-12-23",
+      "updated": "",
+      "age": "0-3",
+      "image": "/images/posts/bottle-sterilizer-guide.jpg",
+      "url": "/item/bottle-sterilizer-guide/"
+    },
+    {
       "slug": "baby-bath-gear",
       "title": "아기 욕조와 목욕 용품, 처음엔 이것만 준비하세요",
       "category": "item",
@@ -398,6 +411,19 @@
       "age": "0-3",
       "image": "/images/posts/baby-bath-gear.jpg",
       "url": "/item/baby-bath-gear/"
+    },
+    {
+      "slug": "swaddle-guide",
+      "title": "겉싸개와 속싸개, 계절별로 이렇게 고르세요",
+      "category": "item",
+      "summary": "둘의 차이, 계절별 겉싸개, 안전 수칙",
+      "order": 32,
+      "published": false,
+      "date": "2026-12-23",
+      "updated": "",
+      "age": "0-3",
+      "image": "/images/posts/swaddle-guide.jpg",
+      "url": "/item/swaddle-guide/"
     },
     {
       "slug": "formula-maker-guide",
@@ -530,6 +556,32 @@
       "url": "/info/diaper-rash/"
     },
     {
+      "slug": "baby-diarrhea-dehydration",
+      "title": "아기 설사할 때 탈수 신호 보는 법",
+      "category": "info",
+      "summary": "탈수 신호, 집에서 먹이는 법, 바로 병원 갈 때",
+      "order": 103,
+      "published": false,
+      "date": "2026-12-23",
+      "updated": "",
+      "age": "",
+      "image": "",
+      "url": "/info/baby-diarrhea-dehydration/"
+    },
+    {
+      "slug": "safe-sleep",
+      "title": "영아 돌연사 줄이는 안전한 잠자리",
+      "category": "info",
+      "summary": "등 대고 재우기, 잠자리 정리, 적정 온도",
+      "order": 104,
+      "published": false,
+      "date": "2026-12-23",
+      "updated": "",
+      "age": "",
+      "image": "",
+      "url": "/info/safe-sleep/"
+    },
+    {
       "slug": "parental-leave-pay",
       "title": "2026 육아휴직 급여, 한 달에 얼마나 받을까",
       "category": "column",
@@ -554,6 +606,32 @@
       "age": "",
       "image": "",
       "url": "/column/six-plus-six/"
+    },
+    {
+      "slug": "spouse-maternity-leave",
+      "title": "배우자 출산휴가 20일, 언제부터 쓰고 급여는 얼마일까",
+      "category": "column",
+      "summary": "쓸 수 있는 기간, 나눠 쓰기, 급여 상한",
+      "order": 203,
+      "published": false,
+      "date": "2026-12-23",
+      "updated": "",
+      "age": "",
+      "image": "",
+      "url": "/column/spouse-maternity-leave/"
+    },
+    {
+      "slug": "maternity-leave-pay",
+      "title": "출산전후휴가 90일, 급여는 누가 얼마나 줄까",
+      "category": "column",
+      "summary": "휴가 일수, 회사별 급여 구조, 신청 기한",
+      "order": 204,
+      "published": false,
+      "date": "2026-12-23",
+      "updated": "",
+      "age": "",
+      "image": "",
+      "url": "/column/maternity-leave-pay/"
     }
   ]
 }
