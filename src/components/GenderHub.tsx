@@ -321,7 +321,7 @@ const GenderHub = () => {
           <h3 className="mt-1.5 font-extrabold text-lg">아들이든 딸이든, 우리 아기 누구 닮았을까?</h3>
           <p className="text-[13px] mt-1">엄마·아빠 정보로 우리 가족 관계와 아기 이름을 무료로 살펴보세요.</p>
         </div>
-        <a href="https://agi-lab.agi-lab-server.workers.dev/?ref=therealpick" target="_blank" rel="noopener" className="bg-[#D15B2E] text-white border border-[#1E1E1E] rounded-md px-4 py-2.5 font-extrabold text-sm">무료로 보기 →</a>
+        <a href="/tools/naming/" className="bg-[#D15B2E] text-white border border-[#1E1E1E] rounded-md px-4 py-2.5 font-extrabold text-sm">무료로 보기 →</a>
       </section>
 
     </div>

@@ -464,6 +464,54 @@
       "age": "",
       "image": "/images/posts/screen-time-aap-who.jpg",
       "url": "/column/screen-time-aap-who/"
+    },
+    {
+      "slug": "baby-constipation",
+      "title": "아기 변비, 집에서 볼 것과 병원 갈 때",
+      "category": "info",
+      "summary": "변비 신호, 집에서 도울 것, 진료 받을 때",
+      "order": 101,
+      "published": false,
+      "date": "2026-12-22",
+      "age": "",
+      "image": "",
+      "url": "/info/baby-constipation/"
+    },
+    {
+      "slug": "diaper-rash",
+      "title": "기저귀 발진, 예방과 관리",
+      "category": "info",
+      "summary": "발진 모습, 집에서 관리, 진료 받을 때",
+      "order": 102,
+      "published": false,
+      "date": "2026-12-22",
+      "age": "",
+      "image": "",
+      "url": "/info/diaper-rash/"
+    },
+    {
+      "slug": "parental-leave-pay",
+      "title": "2026 육아휴직 급여, 한 달에 얼마나 받을까",
+      "category": "column",
+      "summary": "구간별 상한, 받는 조건, 신청 시기",
+      "order": 201,
+      "published": false,
+      "date": "2026-12-22",
+      "age": "",
+      "image": "",
+      "url": "/column/parental-leave-pay/"
+    },
+    {
+      "slug": "six-plus-six",
+      "title": "부모가 함께 육아휴직하면 더 받는 6+6 제도",
+      "category": "column",
+      "summary": "받는 조건, 달마다 상한, 신청 순서",
+      "order": 202,
+      "published": false,
+      "date": "2026-12-22",
+      "age": "",
+      "image": "",
+      "url": "/column/six-plus-six/"
     }
   ]
 }
