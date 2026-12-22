@@ -20,13 +20,13 @@ export interface Benefit {
   howToApply: string;
 }
 
-// 시·도에서 주는 지원금. 공식 안내에서 금액을 확인한 곳만 넣어요. (확인일 2026-12-16)
+// 시·도에서 주는 지원금. 공식 안내에서 금액을 확인한 곳만 넣어요. (서울·대구·세종 확인일 2026-12-20, 부산 2026-12-16)
 // 나머지 지역은 금액을 적지 않고 주민센터 확인으로 안내해요.
-const regionalBonuses: Record<string, { name: string; amounts: number[]; perChild?: boolean; notes: string }> = {
-  '서울': { name: '서울시 산후조리경비', amounts: [1000000, 1200000, 1500000], notes: '첫째 100만원, 둘째 120만원, 셋째 이상 150만원' },
+const regionalBonuses: Record<string, { name: string; amounts: number[]; perChild?: boolean; byOrder?: boolean; notes: string }> = {
+  '서울': { name: '서울형 산후조리경비', amounts: [1000000, 1200000, 1500000], byOrder: true, notes: '첫째 100만원, 둘째 120만원, 셋째 이상 150만원. 쌍둥이는 아기마다 출생 순서로 더해요. 서울에 3개월 이상 살아야 하고 출산 후 180일 안에 신청해요' },
   '부산': { name: '부산시 둘째 이상 출산 지원금', amounts: [0, 1000000, 1000000], perChild: true, notes: '2026년 둘째 이상 출생아에게 100만원' },
-  '대구': { name: '대구시 출산축하금', amounts: [0, 1000000, 2000000], notes: '둘째 100만원, 셋째 이상 200만원' },
-  '세종': { name: '세종시 출산축하금', amounts: [1200000, 1200000, 1200000], perChild: true, notes: '출생아 한 명에 120만원(지역화폐)' },
+  '대구': { name: '대구시 출생축하금', amounts: [0, 1000000, 2000000], notes: '둘째 100만원, 셋째 이상 200만원. 쌍둥이 금액은 주민센터에 확인해 주세요' },
+  '세종': { name: '세종시 출생축하금', amounts: [1200000, 1200000, 1200000], perChild: true, notes: '출생아 한 명에 120만원(지역화폐 여민전). 출생신고 후 6개월 안에 신청해요' },
 };
 
 function formatWon(value: number): string {
@@ -222,7 +222,7 @@ export function calculateBenefits(input: UserInput): { benefits: Benefit[]; tota
       name: '서울시 임산부 교통비',
       amount: formatWon(transport),
       amountValue: transport,
-      timing: '임신 중 신청',
+      timing: '임신 3개월 ~ 출산 후 6개월에 신청',
       description: '첫째 70만원, 둘째 80만원, 셋째 이상 100만원. 서울에 3개월 이상 살아야 해요',
       howToApply: '서울시 임산부 교통비 지원 누리집에서 신청',
     });
@@ -230,7 +230,11 @@ export function calculateBenefits(input: UserInput): { benefits: Benefit[]; tota
 
   // 13. 지역 지원금
   const bonus = regionalBonuses[input.region];
-  const bonusVal = bonus ? bonus.amounts[orderIdx] * (bonus.perChild ? babies : 1) : 0;
+  const bonusVal = !bonus
+    ? 0
+    : bonus.byOrder
+      ? Array.from({ length: babies }, (_, i) => bonus.amounts[Math.min(orderIdx + i, 2)]).reduce((a, b) => a + b, 0)
+      : bonus.amounts[orderIdx] * (bonus.perChild ? babies : 1);
   if (bonus && bonusVal > 0) {
     benefits.push({
       category: '지자체 특화',

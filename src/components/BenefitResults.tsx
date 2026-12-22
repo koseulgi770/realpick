@@ -93,8 +93,8 @@ const BenefitResults = ({ benefits, totalEstimate, onReset }: BenefitResultsProp
         <p className="text-4xl font-bold text-primary">{totalEstimate}</p>
         <p className="text-sm text-muted-foreground mt-2">
           2026년 출생아 기준으로, 조건을 모두 채워 최대로 받는 경우예요. 바우처와 할인 금액도 들어 있어요.<br />
-          2027년 출생아는 2027년 7월부터 지원 제도가 바뀔 예정이라 금액이 달라질 수 있어요.<br />
-          확인일 2026년 12월 16일. 신청 전에 주민센터나 복지로에서 꼭 확인해 주세요.
+          2027년 1월 1일 출생아부터는 첫만남이용권·부모급여·아동수당이 아이맞이지원금과 아동기본수당으로 바뀔 예정이라 이 금액과 달라요. 2027년 7월에 시작하고, 1~6월 출생아는 차액을 나중에 받아요.<br />
+          확인일 2026년 12월 16일(서울·대구·세종과 2027년 내용은 12월 20일). 신청 전에 주민센터나 복지로에서 꼭 확인해 주세요.
         </p>
       </div>
 

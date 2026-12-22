@@ -48,7 +48,7 @@ date: 2026-12-14
 
 1. 공단 안내를 받거나 직접 검진 대상 여부를 확인해요.
 2. 검진기관을 찾아 미리 예약해요.
-3. 문진표와 발달선별검사지를 공단 누리집에서 미리 작성해요.
+3. 문진표와 발달선별검사지를 공단 누리집이나 The건강보험 앱에서 미리 작성해요. 아이에게 시켜 보지 않은 발달 문항은 빈칸으로 두지 말고, 집에서 해 본 뒤 적어요.
 4. 검진 후 결과를 듣고, 추가 상담이 필요하면 안내를 받아요.
 
 ## 검진 전 준비 체크리스트
@@ -78,4 +78,5 @@ date: 2026-12-14
 
 - [국민건강보험공단 - 영유아 건강검진 안내(2026년)](https://www.nhis.or.kr/nhis/healthin/wbhaca04800m01.do)
 - [국민건강보험공단 - 영유아 검진일자 조회](https://www.nhis.or.kr/nhis/healthin/retrieveInfntExmdDtInq.do)
+- [질병관리청 국가건강정보포털 - 이달의 건강정보(영유아 건강검진)](https://health.kdca.go.kr/healthinfo/biz/health/ntcnInfo/healthSourc/thtimtCntnts/thtimtCntntsView.do?thtimt_cntnts_sn=131)
 - [보건복지부 - 건강검진(영유아 검진, 발달 정밀검사비 지원)](https://www.mohw.go.kr/menu.es?mid=a10706020200)
