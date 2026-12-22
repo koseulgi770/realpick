@@ -59,6 +59,17 @@ date: 2026-12-19
 
 햇볕을 쬐어 주는 방법은 안전한 치료가 아니라고 미국 소아과학회가 안내해요. 병원에서 정해 준 재방문 날짜가 있다면 꼭 지켜 주세요.
 
+## 자주 묻는 질문
+
+**Q. 황달은 보통 언제쯤 없어져요?**
+NHS는 생후 3일 무렵 가장 노랗게 보이고, 사라지기까지 보통 2주쯤 걸린다고 안내해요. 2주가 지나도 노랗다면 소아과에서 검사를 받아 주세요.
+
+**Q. 창가에서 햇볕을 쬐어 주면 낫나요?**
+미국 소아과학회는 햇볕을 쬐는 방법이 안전한 치료가 아니라고 안내해요. 치료가 필요하면 병원에서 광선치료를 해요.
+
+**Q. 모유 때문에 황달이 생기면 모유를 끊어야 하나요?**
+스스로 끊지 말고 의사와 상의해 주세요. 오히려 자주 먹이는 게 중요하고, 물이나 포도당물은 먹이지 않아요.
+
 ## 참고한 자료
 - [질병관리청 국가건강정보포털 - 신생아 황달](https://health.kdca.go.kr/healthinfo/biz/health/gnrlzHealthInfo/gnrlzHealthInfo/gnrlzHealthInfoView.do?cntnts_sn=5723)
 - [대한소아청소년과학회 - 신생아 황달](https://pediatrics.or.kr/bbs/index.html?category=C&code=disease_info&gubun=&key=&keyfield=&mode=view&number=8942&page=1)

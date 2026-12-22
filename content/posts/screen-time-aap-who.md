@@ -69,6 +69,16 @@ WHO 지침은 ==덜 앉아 있고, 더 움직이고, 충분히 자는 것==을 �
 
 해외 기준은 출발점이에요. 우리 집 상황에서 지킬 수 있는 것부터 하나씩 정해 보세요. 이 글은 2026년 12월 19일에 확인한 내용이고, 기관의 권고는 바뀔 수 있어요.
 
+## 자주 묻는 질문
+**Q. 할머니와 영상 통화하는 것도 화면 시간에 들어가나요?**
+미국 소아과학회는 영상 통화를 관계를 쌓는 시간으로 보고 괜찮다고 설명해요. 대개 짧고 말을 많이 주고받기 때문이에요. 옆에서 어른이 말을 붙여 주면 더 좋아요.
+
+**Q. 두 돌 전인데 밥 먹일 때만 잠깐 틀어 줘도 될까요?**
+WHO는 만 2세 전에는 앉아서 보는 화면 시간을 권하지 않고, 우리나라 검진 문진표도 만 2세 이전 노출을 제한하라고 안내해요. 질병관리청도 식사 때는 TV처럼 주의를 흩뜨리는 것을 치우라고 하니, 밥 시간 영상부터 줄여 보세요.
+
+**Q. 세 살이면 하루 얼마나 괜찮나요?**
+WHO 기준으로 2~4세는 하루 1시간 이내, 적을수록 좋아요. 미국 소아과학회의 2026년 부모용 안내에는 시간 숫자가 없고, 무엇을 누구와 보는지를 더 중요하게 봐요.
+
 ## 참고한 자료
 - [미국 소아과학회(AAP) - 새 미디어 권고 발표, 2026](https://www.healthychildren.org/English/news/Pages/creating-a-child-friendly-digital-world-AAP-releases-new-media-recommendations.aspx)
 - [미국 소아과학회(AAP) - 새 디지털 미디어 정책 부모용 설명](https://www.healthychildren.org/English/family-life/Media/Pages/helping-kids-thrive-in-a-digital-world-AAP-policy-explained.aspx)

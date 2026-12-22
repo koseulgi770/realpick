@@ -68,6 +68,17 @@ date: 2026-12-16
 
 우리나라 영유아 구강검진은 모두 4번이고, 첫 번째는 18~29개월에 받아요. 그 전이라도 이에 하얀 반점이나 갈색 얼룩이 보이면 검진을 기다리지 말고 치과에 가 보세요.
 
+## 자주 묻는 질문
+
+**Q. 아기가 치약을 삼켜요. 괜찮나요?**
+아기는 치약을 삼키기 쉬워서 양을 지키는 게 중요해요. 만 3세 전에는 쌀알 크기만 쓰고, 어른이 직접 짜서 닦아 주세요. 많이 오래 삼키면 치아 불소증이 생길 수 있어요.
+
+**Q. 치발기는 얼려서 줘도 되나요?**
+냉장고에서 시원하게 하는 건 괜찮지만, 얼리면 잇몸이 다칠 수 있어요. 목에 거는 치발기나 목걸이는 쓰지 않아요.
+
+**Q. 이가 나느라 열이 나는 건가요?**
+38℃ 이상 열은 이가 나서 생기는 게 아니에요. 열이 나면 다른 원인이 있는지 진료를 받아 주세요.
+
 ## 참고한 자료
 - [질병관리청 국가건강정보포털 - 충치](https://health.kdca.go.kr/healthinfo/biz/health/gnrlzHealthInfo/gnrlzHealthInfo/gnrlzHealthInfoView.do?cntnts_sn=6891)
 - [질병관리청 국가건강정보포털 - 불소도포](https://health.kdca.go.kr/healthinfo/biz/health/gnrlzHealthInfo/gnrlzHealthInfo/gnrlzHealthInfoView.do?cntnts_sn=6572)
