@@ -17,6 +17,7 @@
       "order": 1,
       "published": false,
       "date": "2026-12-13",
+      "updated": "2026-12-22",
       "age": "",
       "image": "/images/posts/birth-registration.jpg",
       "url": "/info/birth-registration/"
@@ -29,6 +30,7 @@
       "order": 2,
       "published": false,
       "date": "2026-12-11",
+      "updated": "2026-12-22",
       "age": "",
       "image": "/images/posts/naming-5-checks.jpg",
       "url": "/column/naming-5-checks/"
@@ -41,6 +43,7 @@
       "order": 3,
       "published": false,
       "date": "2026-12-14",
+      "updated": "2026-12-22",
       "age": "",
       "image": "/images/posts/name-hanja.jpg",
       "url": "/info/name-hanja/"
@@ -53,6 +56,7 @@
       "order": 4,
       "published": false,
       "date": "2026-12-11",
+      "updated": "2026-12-22",
       "age": "",
       "image": "/images/posts/dollimja.jpg",
       "url": "/column/dollimja/"
@@ -65,6 +69,7 @@
       "order": 5,
       "published": false,
       "date": "2026-12-11",
+      "updated": "2026-12-22",
       "age": "",
       "image": "/images/posts/hangul-vs-hanja.jpg",
       "url": "/column/hangul-vs-hanja/"
@@ -77,6 +82,7 @@
       "order": 6,
       "published": false,
       "date": "2026-12-12",
+      "updated": "2026-12-22",
       "age": "",
       "image": "/images/posts/naming-timing.jpg",
       "url": "/column/naming-timing/"
@@ -89,6 +95,7 @@
       "order": 7,
       "published": false,
       "date": "2026-12-15",
+      "updated": "2026-12-22",
       "age": "",
       "image": "/images/posts/rename.jpg",
       "url": "/info/rename/"
@@ -101,6 +108,7 @@
       "order": 8,
       "published": false,
       "date": "2026-12-13",
+      "updated": "2026-12-22",
       "age": "",
       "image": "/images/posts/newborn-registration-order.jpg",
       "url": "/info/newborn-registration-order/"
@@ -113,6 +121,7 @@
       "order": 9,
       "published": false,
       "date": "2026-12-12",
+      "updated": "2026-12-22",
       "age": "",
       "image": "/images/posts/postpartum-center.jpg",
       "url": "/column/postpartum-center/"
@@ -125,6 +134,7 @@
       "order": 10,
       "published": false,
       "date": "2026-12-12",
+      "updated": "2026-12-22",
       "age": "",
       "image": "/images/posts/newborn-first-month.jpg",
       "url": "/info/newborn-first-month/"
@@ -137,6 +147,7 @@
       "order": 11,
       "published": false,
       "date": "2026-12-14",
+      "updated": "2026-12-22",
       "age": "",
       "image": "/images/posts/infant-checkup.jpg",
       "url": "/info/infant-checkup/"
@@ -149,6 +160,7 @@
       "order": 12,
       "published": false,
       "date": "2026-12-15",
+      "updated": "2026-12-22",
       "age": "",
       "image": "/images/posts/vaccination-schedule.jpg",
       "url": "/info/vaccination-schedule/"
@@ -161,6 +173,7 @@
       "order": 16,
       "published": false,
       "date": "2026-12-16",
+      "updated": "2026-12-22",
       "age": "",
       "image": "/images/posts/newborn-bath.jpg",
       "url": "/info/newborn-bath/"
@@ -173,6 +186,7 @@
       "order": 17,
       "published": false,
       "date": "2026-12-16",
+      "updated": "2026-12-22",
       "age": "",
       "image": "/images/posts/first-teeth-care.jpg",
       "url": "/info/first-teeth-care/"
@@ -185,6 +199,7 @@
       "order": 18,
       "published": false,
       "date": "2026-12-19",
+      "updated": "2026-12-22",
       "age": "",
       "image": "/images/posts/baby-fever.jpg",
       "url": "/info/baby-fever/"
@@ -197,6 +212,7 @@
       "order": 19,
       "published": false,
       "date": "2026-12-19",
+      "updated": "2026-12-22",
       "age": "",
       "image": "/images/posts/newborn-jaundice.jpg",
       "url": "/info/newborn-jaundice/"
@@ -209,6 +225,7 @@
       "order": 20,
       "published": true,
       "date": "2026-12-11",
+      "updated": "2026-12-22",
       "age": "",
       "image": "/images/posts/snack-10month.jpg",
       "url": "/info/snack-10month/"
@@ -221,6 +238,7 @@
       "order": 20,
       "published": false,
       "date": "2026-12-19",
+      "updated": "2026-12-22",
       "age": "",
       "image": "/images/posts/weaning-signs.jpg",
       "url": "/info/weaning-signs/"
@@ -233,6 +251,7 @@
       "order": 21,
       "published": false,
       "date": "2026-12-19",
+      "updated": "2026-12-22",
       "age": "",
       "image": "/images/posts/baby-sleep-routine.jpg",
       "url": "/info/baby-sleep-routine/"
@@ -245,6 +264,7 @@
       "order": 21,
       "published": true,
       "date": "2026-12-11",
+      "updated": "2026-12-22",
       "age": "",
       "image": "/images/posts/saypen-generations.jpg",
       "url": "/item/saypen-generations/"
@@ -257,6 +277,7 @@
       "order": 22,
       "published": true,
       "date": "2026-12-11",
+      "updated": "2026-12-22",
       "age": "",
       "image": "/images/posts/baby-heat-rash.jpg",
       "url": "/info/baby-heat-rash/"
@@ -269,6 +290,7 @@
       "order": 22,
       "published": false,
       "date": "2026-12-21",
+      "updated": "2026-12-22",
       "age": "",
       "image": "/images/posts/name-english-spelling.jpg",
       "url": "/column/name-english-spelling/"
@@ -281,6 +303,7 @@
       "order": 23,
       "published": false,
       "date": "2026-12-21",
+      "updated": "2026-12-22",
       "age": "",
       "image": "/images/posts/baby-colic.jpg",
       "url": "/info/baby-colic/"
@@ -293,6 +316,7 @@
       "order": 24,
       "published": false,
       "date": "2026-12-17",
+      "updated": "",
       "age": "0-3",
       "image": "/images/posts/stroller-guide.jpg",
       "url": "/item/stroller-guide/"
@@ -305,6 +329,7 @@
       "order": 25,
       "published": false,
       "date": "2026-12-17",
+      "updated": "",
       "age": "0-3",
       "image": "/images/posts/carseat-guide.jpg",
       "url": "/item/carseat-guide/"
@@ -317,6 +342,7 @@
       "order": 26,
       "published": false,
       "date": "2026-12-17",
+      "updated": "",
       "age": "0-3",
       "image": "/images/posts/baby-bottle-guide.jpg",
       "url": "/item/baby-bottle-guide/"
@@ -329,6 +355,7 @@
       "order": 27,
       "published": false,
       "date": "2026-12-22",
+      "updated": "",
       "age": "4-6",
       "image": "/images/posts/baby-carrier-guide.jpg",
       "url": "/item/baby-carrier-guide/"
@@ -341,6 +368,7 @@
       "order": 28,
       "published": false,
       "date": "2026-12-18",
+      "updated": "",
       "age": "0-3",
       "image": "/images/posts/newborn-sleep-gear.jpg",
       "url": "/item/newborn-sleep-gear/"
@@ -353,6 +381,7 @@
       "order": 29,
       "published": false,
       "date": "2026-12-18",
+      "updated": "",
       "age": "0-3",
       "image": "/images/posts/diaper-guide.jpg",
       "url": "/item/diaper-guide/"
@@ -365,6 +394,7 @@
       "order": 31,
       "published": false,
       "date": "2026-12-22",
+      "updated": "",
       "age": "0-3",
       "image": "/images/posts/baby-bath-gear.jpg",
       "url": "/item/baby-bath-gear/"
@@ -377,6 +407,7 @@
       "order": 33,
       "published": false,
       "date": "2026-12-18",
+      "updated": "",
       "age": "0-3",
       "image": "/images/posts/formula-maker-guide.jpg",
       "url": "/item/formula-maker-guide/"
@@ -389,6 +420,7 @@
       "order": 36,
       "published": false,
       "date": "2026-12-17",
+      "updated": "2026-12-22",
       "age": "",
       "image": "/images/posts/postpartum-helper.jpg",
       "url": "/column/postpartum-helper/"
@@ -401,6 +433,7 @@
       "order": 37,
       "published": false,
       "date": "2026-12-17",
+      "updated": "2026-12-22",
       "age": "",
       "image": "/images/posts/postpartum-center-prep.jpg",
       "url": "/column/postpartum-center-prep/"
@@ -413,6 +446,7 @@
       "order": 38,
       "published": false,
       "date": "2026-12-18",
+      "updated": "2026-12-22",
       "age": "",
       "image": "/images/posts/postpartum-home-care.jpg",
       "url": "/column/postpartum-home-care/"
@@ -425,6 +459,7 @@
       "order": 39,
       "published": false,
       "date": "2026-12-18",
+      "updated": "2026-12-22",
       "age": "",
       "image": "/images/posts/postpartum-blues.jpg",
       "url": "/column/postpartum-blues/"
@@ -437,6 +472,7 @@
       "order": 40,
       "published": false,
       "date": "2026-12-19",
+      "updated": "2026-12-22",
       "age": "",
       "image": "/images/posts/birth-benefits-2026.jpg",
       "url": "/info/birth-benefits-2026/"
@@ -449,6 +485,7 @@
       "order": 41,
       "published": false,
       "date": "2026-12-19",
+      "updated": "2026-12-22",
       "age": "",
       "image": "/images/posts/baby-milestones-0-12.jpg",
       "url": "/info/baby-milestones-0-12/"
@@ -461,6 +498,7 @@
       "order": 42,
       "published": false,
       "date": "2026-12-21",
+      "updated": "2026-12-22",
       "age": "",
       "image": "/images/posts/screen-time-aap-who.jpg",
       "url": "/column/screen-time-aap-who/"
@@ -473,6 +511,7 @@
       "order": 101,
       "published": false,
       "date": "2026-12-22",
+      "updated": "",
       "age": "",
       "image": "",
       "url": "/info/baby-constipation/"
@@ -485,6 +524,7 @@
       "order": 102,
       "published": false,
       "date": "2026-12-22",
+      "updated": "",
       "age": "",
       "image": "",
       "url": "/info/diaper-rash/"
@@ -497,6 +537,7 @@
       "order": 201,
       "published": false,
       "date": "2026-12-22",
+      "updated": "",
       "age": "",
       "image": "",
       "url": "/column/parental-leave-pay/"
@@ -509,6 +550,7 @@
       "order": 202,
       "published": false,
       "date": "2026-12-22",
+      "updated": "",
       "age": "",
       "image": "",
       "url": "/column/six-plus-six/"

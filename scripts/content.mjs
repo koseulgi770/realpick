@@ -28,6 +28,7 @@ function parse(file) {
     order: Number(meta.order || 0),
     published: meta.published === "true",
     date: meta.date || "",
+    updated: meta.updated || "",
     age: meta.age || "",
     image: fs.existsSync(path.join(root, "public/images/posts", `${meta.slug}.jpg`)) ? `/images/posts/${meta.slug}.jpg` : "",
     body: m[2].trim(),
@@ -155,7 +156,7 @@ footer{border-top:1px solid #1E1E1E;padding:20px 0;font-size:13px;text-align:cen
     const others = posts.filter((o) => o.category === p.category && o.slug !== p.slug).slice(0, 3);
     write(url(p), page({
       title: p.title, description: p.summary || p.title, pathName: url(p), withAds: true,
-      body: `<div class="narrow"><div class="phd"><a class="cat" href="/${p.category}/">${CATEGORY[p.category]}${p.tag ? " · " + esc(p.tag) : ""}</a><h1>${esc(p.title)}</h1><div class="d">${p.date ? "작성일 " + p.date.replace(/-/g, ".") + " · 더리얼픽 편집팀" : ""}</div></div>${p.summary ? `<div class="sum"><div>한눈에 보기<b>${esc(p.summary.split(/[,·]/)[0])}</b></div><div>읽는 시간<b>${Math.max(2, Math.round(p.body.length / 500))}분</b></div></div>` : ""}${(() => { const hs = [...p.body.matchAll(/^## (.*)$/gm)].map((m) => m[1]); return hs.length > 1 ? `<div class="toc"><h4>목차</h4><ol>${hs.map((h, i) => `<li><a href="#s${i + 1}">${esc(h)}</a></li>`).join("")}</ol></div>` : ""; })()}${p.image ? `<img class="hero-img" src="${p.image}" alt="${esc(p.title)}" width="1200" height="670">` : ""}${md(p.body)}
+      body: `<div class="narrow"><div class="phd"><a class="cat" href="/${p.category}/">${CATEGORY[p.category]}${p.tag ? " · " + esc(p.tag) : ""}</a><h1>${esc(p.title)}</h1><div class="d">${p.date ? "작성일 " + p.date.replace(/-/g, ".") + (p.updated && p.updated > p.date ? " · 수정일 " + p.updated.replace(/-/g, ".") : "") + " · 더리얼픽 편집팀" : ""}</div></div>${p.summary ? `<div class="sum"><div>한눈에 보기<b>${esc(p.summary.split(/[,·]/)[0])}</b></div><div>읽는 시간<b>${Math.max(2, Math.round(p.body.length / 500))}분</b></div></div>` : ""}${(() => { const hs = [...p.body.matchAll(/^## (.*)$/gm)].map((m) => m[1]); return hs.length > 1 ? `<div class="toc"><h4>목차</h4><ol>${hs.map((h, i) => `<li><a href="#s${i + 1}">${esc(h)}</a></li>`).join("")}</ol></div>` : ""; })()}${p.image ? `<img class="hero-img" src="${p.image}" alt="${esc(p.title)}" width="1200" height="670">` : ""}${md(p.body)}
 <div class="eb"><b>더리얼픽 편집팀</b>정부·공공기관과 의료기관이 낸 공식 자료를 확인해 정리하고, 확인한 자료는 글 아래에 남겨요. 제도가 바뀌면 글을 고쳐요. 이 글은 참고용 정보예요. <a href="/about/#policy">글을 쓰는 원칙 보기</a></div>
 <a class="calc" href="/">받을 수 있는 임신·출산 혜택이 궁금하다면 → 혜택 계산기</a>${banner}
 </div>${others.length ? `<div class="sec"><h2>같이 보면 좋은 글</h2><a href="/${p.category}/">더 보기 →</a></div>${cards(others)}` : ""}`,

@@ -6,6 +6,7 @@ summary: 덩어리 질감, 새 재료 간격, 마실 것까지
 order: 20
 published: true
 date: 2026-12-11
+updated: 2026-12-22
 ---
 열 달쯤 되면 손으로 음식을 집어 입에 넣는 연습을 할 수 있어요.
 이때 간식은 끼니 사이에 가볍게 주면서 스스로 먹어 보는 시간으로 쓰면 좋아요.
@@ -15,6 +16,16 @@ date: 2026-12-11
 질병관리청은 아이 식욕에 따라 간식을 하루 1~2회 줄 수 있다고 안내해요.
 아이사랑은 9~11개월에 이유식 3회(한 번에 100~150g), 간식 1회를 예로 들어요.
 끼니 양이 줄지 않게 하루 1회부터 가볍게 시작해 보세요.
+
+아이사랑의 후기 이유식 안내를 하루 흐름으로 옮기면 이래요. 몇 시에 줄지는 정해져 있지 않으니 집 생활에 맞춰 순서만 참고해 주세요.
+
+| 하루 흐름 | 아이사랑 안내 |
+|---|---|
+| 이유식 | 하루 3회, 한 번에 100~150g |
+| 간식 | 하루 1회 |
+| 모유·분유 | 하루 2~3회, 모두 합쳐 600~800cc |
+
+NHS도 생후 7개월 무렵부터 아침, 점심, 저녁 하루 세 끼로 조금씩 옮겨 간다고 안내해요. 아이사랑 안내도 이유식 세 번에 간식 한 번이라서, 간식은 끼니와 끼니 사이 한 자리에 넣어 주면 돼요. 정확한 시간표는 공식 자료에 나와 있지 않아서 여기서는 횟수와 양만 정리했어요.
 
 ## 질감은 조금씩 단단하게
 처음의 죽 형태에서 진밥, 밥으로 조금씩 나아가요.
@@ -30,6 +41,17 @@ date: 2026-12-11
 
 한 칸씩 올라갈 때마다 며칠은 같은 질감을 이어 가며 아기 반응을 보면 돼요.
 
+## 헛구역질과 목에 걸린 건 달라요
+NHS는 질식(목에 걸림)과 헛구역질은 다르다고 안내해요. 헛구역질은 아기가 한 번에 씹고 삼킬 수 있는 양을 익혀 가는 과정에서 생겨요.
+
+| 구분 | 이런 모습 | 어떻게 할까 |
+|---|---|---|
+| 헛구역질 | 눈물이 고이고, 혀를 앞으로 내밀고, 웩 하며 음식을 앞으로 밀어내거나 토함 | 옆에서 지켜보기 |
+| 소리 내서 크게 기침 | 걸린 것을 스스로 내보내려는 중 | 계속 기침하게 두고 곁을 떠나지 않기 |
+| 기침 소리가 안 나거나 숨을 제대로 못 들이쉼 | 기도가 막혔을 수 있음 | 바로 도움을 부르고 119에 전화 |
+
+입안에 걸린 게 보이면 꺼내도 되지만, 보이지 않는데 손가락으로 마구 찌르면 더 깊이 들어갈 수 있어요.
+
 ## 손가락 음식은 이렇게
 - 잘 익은 바나나를 작게 자른 조각
 - 잘 익힌 스크램블 에그
@@ -38,6 +60,8 @@ date: 2026-12-11
 - 푹 익혀 곱게 다진 닭고기
 
 기준은 세 가지예요. 부드럽고, 삼키기 쉽고, 작게 잘라야 해요.
+
+NHS는 손가락 음식을 아기가 주먹으로 쥐었을 때 조금 삐져나올 만큼, 어른 손가락 크기 정도로 주면 좋다고 안내해요. 처음에는 입안에서 쉽게 부서지는 것부터 시작해요. 포도나 방울토마토처럼 둥근 음식은 4등분하고, 과일의 딱딱한 씨와 고기·생선의 뼈는 빼 주세요. NHS는 아기가 스스로 집어 먹는다고 해서 숟가락으로 먹일 때보다 목에 걸릴 위험이 더 커지지는 않는다고도 설명해요. 사과나 배처럼 단단한 과일은 설탕 없이 익혀서 무르게 만들면 손가락 음식으로 줄 수 있어요.
 
 ## 이건 아직 주지 마세요
 목에 걸릴 위험이 큰 음식이에요.
@@ -95,4 +119,6 @@ date: 2026-12-11
 - [CDC - When, What, and How to Introduce Solid Foods](https://www.cdc.gov/infant-toddler-nutrition/foods-and-drinks/when-what-and-how-to-introduce-solid-foods.html)
 - [CDC - Choking Hazards](https://www.cdc.gov/infant-toddler-nutrition/foods-and-drinks/choking-hazards.html)
 - [CDC - Foods and Drinks to Avoid or Limit](https://www.cdc.gov/infant-toddler-nutrition/foods-and-drinks/foods-and-drinks-to-avoid-or-limit.html)
+- [NHS - Your baby's first solid foods](https://www.nhs.uk/baby/weaning-and-feeding/babys-first-solid-foods/)
+- [NHS - How to stop a child from choking](https://www.nhs.uk/baby/first-aid-and-safety/first-aid/how-to-stop-a-child-from-choking/)
 - [NHS - 5세 이하 아이가 급히 진료를 받아야 할 때](https://www.nhs.uk/baby/health/is-your-baby-or-toddler-seriously-ill/)
