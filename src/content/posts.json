@@ -478,6 +478,19 @@
       "url": "/column/postpartum-helper/"
     },
     {
+      "slug": "tummy-time-play",
+      "title": "4~6개월 엎드려 놀이와 놀이매트 고르는 법",
+      "category": "item",
+      "summary": "월령별 엎드려 놀이 모습, 집에서 하는 놀이 3가지, 놀이매트 고르는 기준",
+      "order": 36,
+      "published": false,
+      "date": "2026-12-25",
+      "updated": "",
+      "age": "4-6",
+      "image": "/images/posts/tummy-time-play.jpg",
+      "url": "/item/tummy-time-play/"
+    },
+    {
       "slug": "postpartum-center-prep",
       "title": "산후조리원 들어가기 전, 준비물과 환불 기준 확인",
       "category": "column",
@@ -489,6 +502,19 @@
       "age": "",
       "image": "/images/posts/postpartum-center-prep.jpg",
       "url": "/column/postpartum-center-prep/"
+    },
+    {
+      "slug": "teether-guide",
+      "title": "치발기 고르는 법과 이가 날 때 하는 놀이",
+      "category": "item",
+      "summary": "이가 날 무렵 아기 모습, 치발기 소재별 비교, 세척과 안전 기준",
+      "order": 37,
+      "published": false,
+      "date": "2026-12-25",
+      "updated": "",
+      "age": "4-6",
+      "image": "/images/posts/teether-guide.jpg",
+      "url": "/item/teether-guide/"
     },
     {
       "slug": "postpartum-home-care",
@@ -634,6 +660,32 @@
       "url": "/info/rsv-infant/"
     },
     {
+      "slug": "baby-runny-nose",
+      "title": "아기 콧물·코막힘, 집에서 도와주는 법",
+      "category": "info",
+      "summary": "콧물 경과, 집에서 돌보기, 진료 받을 때",
+      "order": 107,
+      "published": false,
+      "date": "2026-12-25",
+      "updated": "",
+      "age": "",
+      "image": "",
+      "url": "/info/baby-runny-nose/"
+    },
+    {
+      "slug": "weaning-allergy-foods",
+      "title": "이유식 알레르기 식품, 언제 어떻게 처음 먹일까",
+      "category": "info",
+      "summary": "시작 시기, 하나씩 먹이는 법, 바로 병원 갈 신호",
+      "order": 108,
+      "published": false,
+      "date": "2026-12-25",
+      "updated": "",
+      "age": "",
+      "image": "",
+      "url": "/info/weaning-allergy-foods/"
+    },
+    {
       "slug": "parental-leave-pay",
       "title": "2026 육아휴직 급여, 한 달에 얼마나 받을까",
       "category": "column",
@@ -710,6 +762,32 @@
       "age": "",
       "image": "",
       "url": "/column/pregnancy-reduced-hours/"
+    },
+    {
+      "slug": "return-to-work",
+      "title": "육아휴직 끝나고 복직 전에 확인할 것",
+      "category": "column",
+      "summary": "복귀 자리, 남은 휴직, 급여 신청 마감",
+      "order": 207,
+      "published": false,
+      "date": "2026-12-25",
+      "updated": "",
+      "age": "",
+      "image": "",
+      "url": "/column/return-to-work/"
+    },
+    {
+      "slug": "idolbom-service",
+      "title": "아이돌봄서비스 신청법과 요금, 2027년에 달라지는 점",
+      "category": "column",
+      "summary": "정부지원 신청, 이용 순서, 요금과 할인",
+      "order": 208,
+      "published": false,
+      "date": "2026-12-25",
+      "updated": "",
+      "age": "",
+      "image": "",
+      "url": "/column/idolbom-service/"
     }
   ]
 }
