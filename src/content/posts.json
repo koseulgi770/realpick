@@ -517,6 +517,19 @@
       "url": "/item/teether-guide/"
     },
     {
+      "slug": "peekaboo-play",
+      "title": "7~9개월 까꿍 놀이와 숨기기 놀이 정리",
+      "category": "item",
+      "summary": "까꿍 놀이가 재미있는 이유, 집에서 하는 숨기기 놀이 3가지, 천 책 고르는 법",
+      "order": 38,
+      "published": false,
+      "date": "2026-12-26",
+      "updated": "",
+      "age": "7-9",
+      "image": "/images/posts/peekaboo-play.jpg",
+      "url": "/item/peekaboo-play/"
+    },
+    {
       "slug": "postpartum-home-care",
       "title": "집에서 산후조리할 때, 회복 순서와 병원에 갈 신호",
       "category": "column",
@@ -541,6 +554,19 @@
       "age": "",
       "image": "/images/posts/postpartum-blues.jpg",
       "url": "/column/postpartum-blues/"
+    },
+    {
+      "slug": "stacking-cups-play",
+      "title": "앉아서 노는 쌓기컵과 블록 놀이 고르는 법",
+      "category": "item",
+      "summary": "앉기 시작한 아기의 손 놀이, 쌓기컵 놀이 3가지, 블록 크기와 소재 기준",
+      "order": 39,
+      "published": false,
+      "date": "2026-12-26",
+      "updated": "",
+      "age": "7-9",
+      "image": "/images/posts/stacking-cups-play.jpg",
+      "url": "/item/stacking-cups-play/"
     },
     {
       "slug": "birth-benefits-2026",
@@ -686,6 +712,32 @@
       "url": "/info/weaning-allergy-foods/"
     },
     {
+      "slug": "vitamin-d-iron",
+      "title": "아기 비타민D·철분, 언제부터 챙겨야 할까",
+      "category": "info",
+      "summary": "모유·분유 아기 차이, 철분 시기, 이유식으로 채우기",
+      "order": 109,
+      "published": false,
+      "date": "2026-12-26",
+      "updated": "",
+      "age": "",
+      "image": "",
+      "url": "/info/vitamin-d-iron/"
+    },
+    {
+      "slug": "car-seat-rules",
+      "title": "카시트 법 기준과 뒤보기 장착, 꼭 알아 둘 것",
+      "category": "info",
+      "summary": "도로교통법 기준, 과태료, 뒤보기 장착 원칙",
+      "order": 110,
+      "published": false,
+      "date": "2026-12-26",
+      "updated": "",
+      "age": "",
+      "image": "",
+      "url": "/info/car-seat-rules/"
+    },
+    {
       "slug": "parental-leave-pay",
       "title": "2026 육아휴직 급여, 한 달에 얼마나 받을까",
       "category": "column",
@@ -788,6 +840,32 @@
       "age": "",
       "image": "",
       "url": "/column/idolbom-service/"
+    },
+    {
+      "slug": "daycare-waitlist",
+      "title": "어린이집 등록대기 신청, 순위와 시기 정리",
+      "category": "column",
+      "summary": "신청 순서, 우선순위 점수, 놓치기 쉬운 연장",
+      "order": 209,
+      "published": false,
+      "date": "2026-12-26",
+      "updated": "",
+      "age": "",
+      "image": "",
+      "url": "/column/daycare-waitlist/"
+    },
+    {
+      "slug": "daycare-choosing",
+      "title": "어린이집 고를 때 확인할 것, 평가 결과와 정보공시 보는 법",
+      "category": "column",
+      "summary": "평가 결과, 정보공시 항목, 위반 공표 조회",
+      "order": 210,
+      "published": false,
+      "date": "2026-12-26",
+      "updated": "",
+      "age": "",
+      "image": "",
+      "url": "/column/daycare-choosing/"
     }
   ]
 }
