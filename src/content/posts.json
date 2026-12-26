@@ -582,6 +582,19 @@
       "url": "/info/birth-benefits-2026/"
     },
     {
+      "slug": "crawling-safety-gear",
+      "title": "기기 시작할 때 놀이 공간과 안전문 준비하기",
+      "category": "item",
+      "summary": "기는 아기의 집 안 놀이 공간, 안전문·모서리 보호대 비교, 설치 전 점검 순서",
+      "order": 40,
+      "published": false,
+      "date": "2026-12-27",
+      "updated": "",
+      "age": "7-9",
+      "image": "/images/posts/crawling-safety-gear.jpg",
+      "url": "/item/crawling-safety-gear/"
+    },
+    {
       "slug": "baby-milestones-0-12",
       "title": "월령별 아기 발달 체크, 0~12개월에 이런 모습이면 괜찮아요",
       "category": "info",
@@ -593,6 +606,19 @@
       "age": "",
       "image": "/images/posts/baby-milestones-0-12.jpg",
       "url": "/info/baby-milestones-0-12/"
+    },
+    {
+      "slug": "baby-music-play",
+      "title": "7~9개월 소리 나는 장난감과 악기 놀이 고르기",
+      "category": "item",
+      "summary": "소리에 반응하는 아기 모습, 집에서 하는 소리 놀이 3가지, 악기 장난감 고르는 기준",
+      "order": 41,
+      "published": false,
+      "date": "2026-12-27",
+      "updated": "",
+      "age": "7-9",
+      "image": "/images/posts/baby-music-play.jpg",
+      "url": "/item/baby-music-play/"
     },
     {
       "slug": "screen-time-aap-who",
@@ -738,6 +764,32 @@
       "url": "/info/car-seat-rules/"
     },
     {
+      "slug": "baby-fall-head",
+      "title": "아기가 침대에서 떨어졌을 때 확인할 것",
+      "category": "info",
+      "summary": "바로 119 부를 신호, 집에서 지켜보는 법, 24시간 관찰",
+      "order": 111,
+      "published": false,
+      "date": "2026-12-27",
+      "updated": "",
+      "age": "",
+      "image": "",
+      "url": "/info/baby-fall-head/"
+    },
+    {
+      "slug": "baby-burn-first-aid",
+      "title": "아기 화상 응급처치, 하면 안 되는 것까지",
+      "category": "info",
+      "summary": "흐르는 물 20분, 바르면 안 되는 것, 병원 가야 할 화상",
+      "order": 112,
+      "published": false,
+      "date": "2026-12-27",
+      "updated": "",
+      "age": "",
+      "image": "",
+      "url": "/info/baby-burn-first-aid/"
+    },
+    {
       "slug": "parental-leave-pay",
       "title": "2026 육아휴직 급여, 한 달에 얼마나 받을까",
       "category": "column",
@@ -866,6 +918,32 @@
       "age": "",
       "image": "",
       "url": "/column/daycare-choosing/"
+    },
+    {
+      "slug": "happy-card-voucher",
+      "title": "임신·출산 진료비 바우처, 국민행복카드로 쓰는 법",
+      "category": "column",
+      "summary": "지원 금액, 신청 방법, 사용 기한",
+      "order": 211,
+      "published": false,
+      "date": "2026-12-27",
+      "updated": "",
+      "age": "",
+      "image": "",
+      "url": "/column/happy-card-voucher/"
+    },
+    {
+      "slug": "multi-child-benefits",
+      "title": "다자녀 혜택, 두 자녀부터 받을 수 있는 것",
+      "category": "column",
+      "summary": "돌봄·보육, 교통·시설, 세금·주거",
+      "order": 212,
+      "published": false,
+      "date": "2026-12-27",
+      "updated": "",
+      "age": "",
+      "image": "",
+      "url": "/column/multi-child-benefits/"
     }
   ]
 }
