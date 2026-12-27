@@ -621,6 +621,19 @@
       "url": "/item/baby-music-play/"
     },
     {
+      "slug": "first-board-books",
+      "title": "첫 보드북 고르기와 아기와 함께 읽는 법",
+      "category": "item",
+      "summary": "이 시기 아기가 책을 즐기는 방식, 보드북 종류 비교, 함께 읽는 방법",
+      "order": 42,
+      "published": false,
+      "date": "2026-12-28",
+      "updated": "",
+      "age": "7-9",
+      "image": "/images/posts/first-board-books.jpg",
+      "url": "/item/first-board-books/"
+    },
+    {
       "slug": "screen-time-aap-who",
       "title": "미국 소아과학회와 WHO가 말하는 아기 영상 시청 기준, 우리 집은?",
       "category": "column",
@@ -632,6 +645,19 @@
       "age": "",
       "image": "/images/posts/screen-time-aap-who.jpg",
       "url": "/column/screen-time-aap-who/"
+    },
+    {
+      "slug": "bath-play-toys",
+      "title": "목욕 물놀이 장난감 고르기와 곰팡이 관리법",
+      "category": "item",
+      "summary": "돌 무렵 아기 물놀이, 목욕 장난감 종류 비교, 곰팡이 막는 세척과 건조",
+      "order": 43,
+      "published": false,
+      "date": "2026-12-28",
+      "updated": "",
+      "age": "10-12",
+      "image": "/images/posts/bath-play-toys.jpg",
+      "url": "/item/bath-play-toys/"
     },
     {
       "slug": "baby-constipation",
@@ -790,6 +816,32 @@
       "url": "/info/baby-burn-first-aid/"
     },
     {
+      "slug": "infant-choking",
+      "title": "영아 기도가 막혔을 때 응급처치 순서",
+      "category": "info",
+      "summary": "등 두드리기, 가슴 밀기, 의식 없을 때",
+      "order": 113,
+      "published": false,
+      "date": "2026-12-28",
+      "updated": "",
+      "age": "",
+      "image": "",
+      "url": "/info/infant-choking/"
+    },
+    {
+      "slug": "rotavirus",
+      "title": "로타바이러스 장염과 예방접종, 시기 놓치지 않기",
+      "category": "info",
+      "summary": "증상과 탈수 신호, 접종 시기, 첫 접종 마감 연령",
+      "order": 114,
+      "published": false,
+      "date": "2026-12-28",
+      "updated": "",
+      "age": "",
+      "image": "",
+      "url": "/info/rotavirus/"
+    },
+    {
       "slug": "parental-leave-pay",
       "title": "2026 육아휴직 급여, 한 달에 얼마나 받을까",
       "category": "column",
@@ -944,6 +996,32 @@
       "age": "",
       "image": "",
       "url": "/column/multi-child-benefits/"
+    },
+    {
+      "slug": "child-passport",
+      "title": "아기 첫 여권 만들기, 준비물과 사진 기준",
+      "category": "column",
+      "summary": "구비 서류, 수수료, 영유아 사진 기준",
+      "order": 213,
+      "published": false,
+      "date": "2026-12-28",
+      "updated": "",
+      "age": "",
+      "image": "",
+      "url": "/column/child-passport/"
+    },
+    {
+      "slug": "child-bank-account",
+      "title": "아기 이름 통장 만들 때 필요한 서류",
+      "category": "column",
+      "summary": "비대면 개설, 창구 서류, 발급 조건",
+      "order": 214,
+      "published": false,
+      "date": "2026-12-28",
+      "updated": "",
+      "age": "",
+      "image": "",
+      "url": "/column/child-bank-account/"
     }
   ]
 }
