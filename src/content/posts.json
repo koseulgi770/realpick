@@ -660,6 +660,32 @@
       "url": "/item/bath-play-toys/"
     },
     {
+      "slug": "push-walker-guide",
+      "title": "걸음마 밀대 장난감, 보행기와 다른 점 정리",
+      "category": "item",
+      "summary": "보행기와 밀대 차이, 집에서 하는 걸음마 놀이, 고를 때 볼 점",
+      "order": 44,
+      "published": false,
+      "date": "2026-12-29",
+      "updated": "",
+      "age": "10-12",
+      "image": "/images/posts/push-walker-guide.jpg",
+      "url": "/item/push-walker-guide/"
+    },
+    {
+      "slug": "shape-sorter-play",
+      "title": "모양 맞추기와 넣고 빼기 놀이, 집에서 하는 법",
+      "category": "item",
+      "summary": "넣고 빼기가 재미있는 이유, 집에서 하는 놀이 3가지, 장난감 고르는 법",
+      "order": 45,
+      "published": false,
+      "date": "2026-12-29",
+      "updated": "",
+      "age": "10-12",
+      "image": "/images/posts/shape-sorter-play.jpg",
+      "url": "/item/shape-sorter-play/"
+    },
+    {
       "slug": "baby-constipation",
       "title": "아기 변비, 집에서 볼 것과 병원 갈 때",
       "category": "info",
