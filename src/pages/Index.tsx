@@ -5,6 +5,7 @@ import OptionButton from '@/components/OptionButton';
 import BenefitResults from '@/components/BenefitResults';
 import HomeExtras from '@/components/HomeExtras';
 import HomeTools from '@/components/HomeTools';
+import Calc2027 from '@/components/Calc2027';
 import content from '@/content/posts.json';
 import { calculateBenefits, regions, type UserInput } from '@/lib/benefits-data';
 
@@ -92,6 +93,7 @@ const Index = () => {
 
         <main className="max-w-6xl mx-auto px-4 py-6 space-y-8">
           <HomeTools onStart={() => setStep(1)} namingUrl={'/naming/'} mapUrl={undefined} />
+          <Calc2027 />
           <h1 className="sr-only">우리 아기 맞이, 챙길 것만 쉽게 - 임신·출산 혜택 계산기</h1>
 
           <div className="flex flex-wrap gap-2">
