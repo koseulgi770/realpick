@@ -126,7 +126,7 @@ const Index = () => {
           {columns.length > 0 && (
             <section>
               <div className="flex items-baseline justify-between mb-3">
-                <h2 className="text-lg font-bold">해외·전문가 이야기</h2>
+                <h2 className="text-lg font-bold">이름 짓기 이야기</h2>
                 <a href="/info/" className="text-sm">더 보기 →</a>
               </div>
               <div className="bg-[#FAF8F3] border border-[#1E1E1E] rounded-lg divide-y divide-[#1E1E1E]">
