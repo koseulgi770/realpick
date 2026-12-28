@@ -31,14 +31,8 @@ function Carousel({ l }: { l: Links }) {
     el.addEventListener('scroll', on, { passive: true });
     return () => el.removeEventListener('scroll', on);
   }, []);
-  const [hold, setHold] = useState(false);
-  useEffect(() => {
-    if (hold || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    const t = setTimeout(() => to(i + 1), 3000);
-    return () => clearTimeout(t);
-  }, [i, hold]);
   return (
-    <div className="border border-[#1E1E1E] rounded-lg overflow-hidden bg-[#FAF8F3]" onMouseEnter={() => setHold(true)} onMouseLeave={() => setHold(false)} onTouchStart={() => setHold(true)} onTouchEnd={() => setTimeout(() => setHold(false), 3000)}>
+    <div className="border border-[#1E1E1E] rounded-lg overflow-hidden bg-[#FAF8F3]">
       <div ref={ref} className="flex overflow-x-auto snap-x snap-mandatory [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
         {slides.map(s => (
           <div key={s.id} className="snap-start shrink-0 w-full flex min-h-[230px] md:min-h-[320px]">
@@ -183,6 +177,7 @@ export default function HomeTools(l: Links) {
       <a href={l.mapUrl || l.namingUrl} className="flex items-center gap-3 rounded-lg bg-[#FAF8F3] border border-[#1E1E1E] p-5 md:px-10 md:py-8">
         <span className="flex-1 min-w-0">
           <span className="inline-block bg-[#F6E596] border border-[#1E1E1E] rounded-full px-3 py-0.5 text-xs font-bold">아기연구소 연동</span>
+          <span className="block mt-2 text-[13px] md:text-sm text-[#555555] [word-break:keep-all]">더리얼픽은 육아정보, 아기연구소는 이름·관계 서비스</span>
           <span className="block mt-2 text-[20px] md:text-[28px] font-bold text-[#1E1E1E] [word-break:keep-all]">우리 아기, 누구 닮았을까?</span>
           <span className="inline-block mt-3 bg-[#D15B2E] text-white border border-[#1E1E1E] rounded-md px-4 py-2 text-sm font-bold">관계지도 만들기 →</span>
         </span>
