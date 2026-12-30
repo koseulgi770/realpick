@@ -712,6 +712,32 @@
       "url": "/item/sippy-cup-guide/"
     },
     {
+      "slug": "crayon-first-drawing",
+      "title": "첫 크레용과 끄적이기 놀이, 시작하는 법 정리",
+      "category": "item",
+      "summary": "이 시기 끄적이기 모습, 집에서 하는 그리기 놀이, 크레용 고르는 법",
+      "order": 48,
+      "published": false,
+      "date": "2026-12-31",
+      "updated": "",
+      "age": "13-24",
+      "image": "/images/posts/crayon-first-drawing.jpg",
+      "url": "/item/crayon-first-drawing/"
+    },
+    {
+      "slug": "ride-on-toy-guide",
+      "title": "붕붕카 같은 타는 장난감, 고르는 법과 안전",
+      "category": "item",
+      "summary": "타는 장난감 종류, 집에서 하는 타기 놀이, 고를 때와 탈 때 안전",
+      "order": 49,
+      "published": false,
+      "date": "2026-12-31",
+      "updated": "",
+      "age": "13-24",
+      "image": "/images/posts/ride-on-toy-guide.jpg",
+      "url": "/item/ride-on-toy-guide/"
+    },
+    {
       "slug": "baby-constipation",
       "title": "아기 변비, 집에서 볼 것과 병원 갈 때",
       "category": "info",
