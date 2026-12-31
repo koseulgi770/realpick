@@ -738,6 +738,32 @@
       "url": "/item/ride-on-toy-guide/"
     },
     {
+      "slug": "pretend-play-kitchen",
+      "title": "소꿉놀이와 역할놀이 장난감, 언제 어떻게 시작할까",
+      "category": "item",
+      "summary": "흉내 내기 놀이가 시작되는 모습, 집에서 하는 소꿉놀이, 장난감 고르는 법",
+      "order": 50,
+      "published": false,
+      "date": "2027-01-01",
+      "updated": "",
+      "age": "13-24",
+      "image": "/images/posts/pretend-play-kitchen.jpg",
+      "url": "/item/pretend-play-kitchen/"
+    },
+    {
+      "slug": "toddler-picture-books",
+      "title": "두 돌 전 그림책 읽기, 책 고르는 법까지 정리",
+      "category": "item",
+      "summary": "이 시기 책 읽기 모습, 집에서 하는 책 놀이, 그림책 고르는 법",
+      "order": 51,
+      "published": false,
+      "date": "2027-01-01",
+      "updated": "",
+      "age": "13-24",
+      "image": "/images/posts/toddler-picture-books.jpg",
+      "url": "/item/toddler-picture-books/"
+    },
+    {
       "slug": "baby-constipation",
       "title": "아기 변비, 집에서 볼 것과 병원 갈 때",
       "category": "info",
