@@ -60,6 +60,7 @@ function md(body) {
     const t = line.trim();
     if (!t) { flush(); continue; }
     let mm;
+    if ((mm = t.match(/^!\[([^\]]*)\]\((\/[^)\s]+)\)$/))) { flush(); out.push(`<div class="tbl"><img src="${mm[2]}" alt="${esc(mm[1])}" loading="lazy" style="display:block;width:100%;min-width:900px;height:auto;border:1px solid #1E1E1E;border-radius:8px"></div>`); continue; }
     if (t.startsWith("|")) { if (para.length || list) flush(); table.push(t); continue; }
     endTable();
     if ((mm = t.match(/^> (.*)$/))) { flush(); out.push(`<div class="key">${inl(mm[1])}</div>`); continue; }
