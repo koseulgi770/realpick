@@ -1126,6 +1126,19 @@
       "age": "",
       "image": "",
       "url": "/column/child-bank-account/"
+    },
+    {
+      "slug": "baby-monthly-checklist-0-12",
+      "title": "아기 월령별 꼭 해야 할 일 0~12개월 표",
+      "category": "info",
+      "summary": "검진·접종·발달·이유식·사진·혜택 신청을 월령별로 한 표에",
+      "order": 215,
+      "published": false,
+      "date": "2027-01-02",
+      "updated": "2027-01-02",
+      "age": "",
+      "image": "",
+      "url": "/info/baby-monthly-checklist-0-12/"
     }
   ]
 }
