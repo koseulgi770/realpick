@@ -25,9 +25,9 @@ const Calc2027 = () => {
       <div className="space-y-3 text-sm">
         <div>
           <p className="font-bold mb-1.5">출산 예정 월 (2027년)</p>
-          <div className="flex flex-wrap gap-1.5">
+          <div className="flex gap-1.5 overflow-x-auto pb-1 snap-x [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
             {Array.from({ length: 12 }, (_, i) => i + 1).map(m => (
-              <button key={m} onClick={() => setMonth(m)} className={btn(month === m)}>{m}월</button>
+              <button key={m} onClick={() => setMonth(m)} className={`${btn(month === m)} shrink-0 whitespace-nowrap snap-start`}>{m}월</button>
             ))}
           </div>
         </div>
